@@ -163,7 +163,7 @@ Progreso por repo: cuántos ADR obtuvieron fecha y qué licencia tiene.
 
 Escribe `fechas_git.csv`. Desde el 08-10, `csv_a_grafo.fechas_manifiesto()` lee este fichero y usa `fecha_registro` como `registrationDate`; si el fichero no existe, vuelve a la fecha del texto.
 
-## 6. Commit del corpus (`sha_corpus`), añadido el 10-10
+## 6. Commit del corpus (`sha_corpus`), añadido el 09-10
 
 ```python
 def commit_del_corpus(d, ruta, local: Path):
@@ -191,7 +191,7 @@ def commit_del_corpus(d, ruta, local: Path):
 ## 7. `descargar_adr.py`: el procedimiento de obtención (O3)
 
 Como los textos no se publican, el repositorio incluye `descargar_adr.py`, que lee `fechas_git.csv` y descarga cada ADR desde `https://raw.githubusercontent.com/<repo>/<sha_corpus>/<ruta>` a `adr/<owner>__<repo>/<fichero>`.
-- Usa `sha_corpus` (y `head_sha` solo si faltara), así que reconstruye **exactamente** la versión anotada. Verificado el 10-10: 140/140 ficheros idénticos a la copia local.
+- Usa `sha_corpus` (y `head_sha` solo si faltara), así que reconstruye **exactamente** la versión anotada. Verificado el 09-10: 140/140 ficheros idénticos a la copia local.
 - Si el fichero ya existe, no lo vuelve a descargar.
 - `raw.githubusercontent.com` no tiene el límite de 60 peticiones por hora de la API; aun así espera 0.1 s entre descargas para no saturar.
 
