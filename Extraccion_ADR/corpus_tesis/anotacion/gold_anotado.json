@@ -4388,12 +4388,6 @@
    "id": "adr_json-schema-org_json-schema-spec__2022-11-stable-spec_part5"
   },
   {
-   "type": "ProblemStatement",
-   "evidenceText": "we need to choose a new specification development process to replace it",
-   "problemDescription": "we need to choose a new specification development process to replace it",
-   "id": "adr_json-schema-org_json-schema-spec__2022-11-stable-spec_problema1"
-  },
-  {
    "type": "DecisionStatement",
    "evidenceText": "The decision is to go with Option 1 while leaving discussion open for aspects of Option 2 that could be adopted within the constraints of Option 1.",
    "decisionSummary": "The decision is to go with Option 1 while leaving discussion open for aspects of Option 2 that could be adopted within the constraints of Option 1",
@@ -4538,6 +4532,11 @@
    "id": "adr_konflux-ci_architecture__0001-pipeline-service-phase-1"
   },
   {
+   "type": "Topic",
+   "topicName": "independent pipeline service",
+   "id": "topic_konflux-ci_architecture__independent_pipeline_service"
+  },
+  {
    "type": "ADR",
    "fileName": "0009-pipeline-service-via-operator.md",
    "title": "9. Pipeline Service via Operator",
@@ -4558,8 +4557,8 @@
   },
   {
    "type": "ContextStatement",
-   "evidenceText": "App Studio initially ran on a single cluster and provisioned [Tekton](https://tekton.dev) controllers. With the migration to [kcp](https://github.com/kcp-dev/kcp), controllers need to either a) be made \"kcp aware\", or b) run on all workload clusters, targeting the same kcp `APIExport`. App Studio could build this on their own, however other services and teams beyond App Studio need the ability to run Tekton pipelines.",
-   "contextDescription": "App Studio initially ran on a single cluster and provisioned [Tekton](https://tekton.dev) controllers. With the migration to [kcp](https://github.com/kcp-dev/kcp), controllers need to either a) be made \"kcp aware\", or b) run on all workload clusters, targeting the same kcp `APIExport`. App Studio could build this on their own, however other services and teams beyond App Studio need the ability to run Tekton pipelines.",
+   "evidenceText": "App Studio initially ran on a single cluster and provisioned [Tekton](https://tekton.dev) controllers.\nWith the migration to [kcp](https://github.com/kcp-dev/kcp), controllers need to either a) be made \"kcp aware\", or b) run on all workload clusters, targeting the same kcp `APIExport`.\nApp Studio could build this on their own, however other services and teams beyond App Studio need the ability to run Tekton pipelines.\n\nTekton code utilizes libraries that are not simple to refactor and make \"kcp aware.\"\nFurthermore, Tekton is an upstream project with a wide, active community.\nAdding kcp-aware changes would require upstream acceptance, or require us to fork Tekton and apply our \"kcp aware\" patches.",
+   "contextDescription": "App Studio initially ran on a single cluster and provisioned [Tekton](https://tekton.dev) controllers.\nWith the migration to [kcp](https://github.com/kcp-dev/kcp), controllers need to either a) be made \"kcp aware\", or b) run on all workload clusters, targeting the same kcp `APIExport`.\nApp Studio could build this on their own, however other services and teams beyond App Studio need the ability to run Tekton pipelines.\n\nTekton code utilizes libraries that are not simple to refactor and make \"kcp aware.\"\nFurthermore, Tekton is an upstream project with a wide, active community.\nAdding kcp-aware changes would require upstream acceptance, or require us to fork Tekton and apply our \"kcp aware\" patches.",
    "id": "adr_konflux-ci_architecture__0001-pipeline-service-phase-1_contexto1"
   },
   {
@@ -4569,7 +4568,7 @@
    "id": "adr_konflux-ci_architecture__0001-pipeline-service-phase-1_decision1"
   },
   {
-   "type": "NegativeConsequenceStatement",
+   "type": "NeutralConsequenceStatement",
    "evidenceText": "Other services use an APIBinding to execute `PipelineRuns` (and access Tekton APIs) in kcp.",
    "consequenceDescription": "Other services use an APIBinding to execute `PipelineRuns` (and access Tekton APIs) in kcp.",
    "id": "adr_konflux-ci_architecture__0001-pipeline-service-phase-1_cons1"
@@ -4593,7 +4592,7 @@
    "id": "adr_konflux-ci_architecture__0001-pipeline-service-phase-1_cons4"
   },
   {
-   "type": "NegativeConsequenceStatement",
+   "type": "NeutralConsequenceStatement",
    "evidenceText": "`Ingress` support on kcp comes from an add-on capability - the [kcp Global Load Balancer Controller](https://github.com/kcp-dev/kcp-glbc).",
    "consequenceDescription": "`Ingress` support on kcp comes from an add-on capability - the [kcp Global Load Balancer Controller](https://github.com/kcp-dev/kcp-glbc).",
    "id": "adr_konflux-ci_architecture__0001-pipeline-service-phase-1_cons5"
@@ -4641,13 +4640,13 @@
    "id": "adr_konflux-ci_architecture__0009-pipeline-service-via-operator_cons1"
   },
   {
-   "type": "NegativeConsequenceStatement",
+   "type": "NeutralConsequenceStatement",
    "evidenceText": "The Tekton Pruner needs to be disabled in Konflux using the appropriate operator configuration. This is done under the assumption that Results will be responsible for pruning resources. Eventually the operator should automate this setting if `Results` is deployed and configured to prune resources.",
    "consequenceDescription": "The Tekton Pruner needs to be disabled in Konflux using the appropriate operator configuration. This is done under the assumption that Results will be responsible for pruning resources. Eventually the operator should automate this setting if `Results` is deployed and configured to prune resources.",
    "id": "adr_konflux-ci_architecture__0009-pipeline-service-via-operator_cons2"
   },
   {
-   "type": "NegativeConsequenceStatement",
+   "type": "NeutralConsequenceStatement",
    "evidenceText": "Pipelines as Code should use an appropriate URL to HAC when interacting with SCM services, such as the GitHub [Checks API](https://docs.github.com/en/rest/guides/getting-started-with-the-checks-api?apiVersion=2022-11-28).",
    "consequenceDescription": "Pipelines as Code should use an appropriate URL to HAC when interacting with SCM services, such as the GitHub [Checks API](https://docs.github.com/en/rest/guides/getting-started-with-the-checks-api?apiVersion=2022-11-28).",
    "id": "adr_konflux-ci_architecture__0009-pipeline-service-via-operator_cons3"
@@ -4665,7 +4664,7 @@
    "id": "adr_konflux-ci_architecture__0009-pipeline-service-via-operator_cons5"
   },
   {
-   "type": "NegativeConsequenceStatement",
+   "type": "NeutralConsequenceStatement",
    "evidenceText": "The version of the deployed operator needs to be configurable via ArgoCD. This is should be doable by using `kustomize` to patch the `CatalogSource` and `ImageContentSourcePolicy`.",
    "consequenceDescription": "The version of the deployed operator needs to be configurable via ArgoCD. This is should be doable by using `kustomize` to patch the `CatalogSource` and `ImageContentSourcePolicy`.",
    "id": "adr_konflux-ci_architecture__0009-pipeline-service-via-operator_cons6"
@@ -4675,6 +4674,7 @@
    "fileName": "0031-sprayproxy.md",
    "title": "31. Sprayproxy",
    "registrationDate": "2023-10-25",
+   "lastUpdateDate": "2023-10-24",
    "id": "adr_konflux-ci_architecture__0031-sprayproxy"
   },
   {
@@ -4683,8 +4683,16 @@
    "id": "rd_0009-pipeline-service-via-operator__0031-sprayproxy__por_0009-pipeline-service-via-operator"
   },
   {
+   "type": "Topic",
+   "topicName": "multi-cluster webhook proxy",
+   "id": "topic_konflux-ci_architecture__multi-cluster_webhook_proxy"
+  },
+  {
    "type": "ADR",
    "fileName": "0039-workspace-deprecation.md",
+   "title": "39. Workspace Deprecation",
+   "registrationDate": "2025-08-27",
+   "lastUpdateDate": "2024-09-22",
    "id": "adr_konflux-ci_architecture__0039-workspace-deprecation"
   },
   {
@@ -4711,16 +4719,87 @@
    "id": "adr_konflux-ci_architecture__0031-sprayproxy_decision1"
   },
   {
-   "type": "NegativeConsequenceStatement",
+   "type": "NeutralConsequenceStatement",
    "evidenceText": "Each Konflux customer is onboarded to one cluster which means a pipeline on that particular cluster will be triggered as a result of the request. By \"blindly\" forwarding the request to all clusters, requests are also sent to clusters where they won't have effect and are discarded.",
    "consequenceDescription": "Each Konflux customer is onboarded to one cluster which means a pipeline on that particular cluster will be triggered as a result of the request. By \"blindly\" forwarding the request to all clusters, requests are also sent to clusters where they won't have effect and are discarded.",
    "id": "adr_konflux-ci_architecture__0031-sprayproxy_cons1"
   },
   {
-   "type": "NegativeConsequenceStatement",
+   "type": "PositiveConsequenceStatement",
    "evidenceText": "Sprayproxy performs the same type of request verification as does PaC. The reason for doing that is we do not forward invalid requests to multiple clusters, but it also means extra workload. Operationally both services use the same shared secret, so when rotating the secret it only has to be done in a single place.",
    "consequenceDescription": "Sprayproxy performs the same type of request verification as does PaC. The reason for doing that is we do not forward invalid requests to multiple clusters, but it also means extra workload. Operationally both services use the same shared secret, so when rotating the secret it only has to be done in a single place.",
    "id": "adr_konflux-ci_architecture__0031-sprayproxy_cons2"
+  },
+  {
+   "type": "RelationshipStatement",
+   "evidenceText": "Supersedes [ADR 31. Sprayproxy]",
+   "id": "rd_0039-workspace-deprecation__0031-sprayproxy__por_0039-workspace-deprecation"
+  },
+  {
+   "type": "StatusStatement",
+   "declaredStatusLiteral": "Implemented",
+   "evidenceText": "Implemented",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_status"
+  },
+  {
+   "type": "ContextStatement",
+   "evidenceText": "The purpose of this ADR is to revisit the workspace concept, understand the purpose\nof it, and offer an alternative implementation based on native Kubernetes APIs\nand other successful cloud native open source projects.\n\n\nToday, Workspaces are an important concept in the Konflux user experience. The user onboards into a workspace of their own. A team member of theirs may add them to a team workspace. As a platform administrator, if you hear about a user having trouble, you'll ask them what workspace they're working in.\n\nA Workspace is an abstraction of a namespace. Each workspace has a single namespace\nwhich backs it.\n\nWorkspaces are required by [kubesaw] for providing a transparent multi-cluster communication for us. A user's workspace may be allocated to one cluster or another - but our proxy layer keeps the user blissfully unaware of this. Workspaces can be placed on clusters either automatically (using [kubesaw] mechanisms) or manually by a platform administrator.\n\nWorkspace roles give a way to describe who has what rights in the workspace.\n\nWorkspaces happen to be our mechanism for managing quota - a fact inherited from the [kubesaw] stack.",
+   "contextDescription": "The purpose of this ADR is to revisit the workspace concept, understand the purpose\nof it, and offer an alternative implementation based on native Kubernetes APIs\nand other successful cloud native open source projects.\n\n\nToday, Workspaces are an important concept in the Konflux user experience. The user onboards into a workspace of their own. A team member of theirs may add them to a team workspace. As a platform administrator, if you hear about a user having trouble, you'll ask them what workspace they're working in.\n\nA Workspace is an abstraction of a namespace. Each workspace has a single namespace\nwhich backs it.\n\nWorkspaces are required by [kubesaw] for providing a transparent multi-cluster communication for us. A user's workspace may be allocated to one cluster or another - but our proxy layer keeps the user blissfully unaware of this. Workspaces can be placed on clusters either automatically (using [kubesaw] mechanisms) or manually by a platform administrator.\n\nWorkspace roles give a way to describe who has what rights in the workspace.\n\nWorkspaces happen to be our mechanism for managing quota - a fact inherited from the [kubesaw] stack.",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_contexto1"
+  },
+  {
+   "type": "DecisionStatement",
+   "evidenceText": "We will remove the Workspace abstraction from Konflux and use standard Kubernetes namespaces\ndirectly for providing a place for users to run their pipelines and store their configurations\nand secrets.",
+   "decisionSummary": "Remove the Workspace abstraction from Konflux and use standard Kubernetes namespaces",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_decision1"
+  },
+  {
+   "type": "PositiveConsequenceStatement",
+   "evidenceText": "By removing the Workspace abstraction, and delegating namespace management tasks to other open source tools, the Konflux developers will have more attention for developing features related to to Konflux' core mission.",
+   "consequenceDescription": "By removing the Workspace abstraction, and delegating namespace management tasks to other open source tools, the Konflux developers will have more attention for developing features related to to Konflux' core mission.",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons1"
+  },
+  {
+   "type": "PositiveConsequenceStatement",
+   "evidenceText": "Operating Konflux will become easier for users who already familiar with Kubernetes built in resources such as namespaces.",
+   "consequenceDescription": "Operating Konflux will become easier for users who already familiar with Kubernetes built in resources such as namespaces.",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons2"
+  },
+  {
+   "type": "PositiveConsequenceStatement",
+   "evidenceText": "Konflux operators (people who run Konflux) can use their preferred way to manage namespaces on their clusters without the need to learn about a new concept (they might already use tools such as `ArgoCD`, `Kyverno`, `Gatekeepr`), or\nwriting code for extending the Workspace abstraction.",
+   "consequenceDescription": "Konflux operators (people who run Konflux) can use their preferred way to manage namespaces on their clusters without the need to learn about a new concept (they might already use tools such as `ArgoCD`, `Kyverno`, `Gatekeepr`), or\nwriting code for extending the Workspace abstraction.",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons3"
+  },
+  {
+   "type": "PositiveConsequenceStatement",
+   "evidenceText": "Konflux integrates with other open source cloud native tools, which can improve Konflux fit in the the cloud native apps ecosystem.",
+   "consequenceDescription": "Konflux integrates with other open source cloud native tools, which can improve Konflux fit in the the cloud native apps ecosystem.",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons4"
+  },
+  {
+   "type": "NeutralConsequenceStatement",
+   "evidenceText": "Konflux doesn't have a dependency on [kubesaw].",
+   "consequenceDescription": "Konflux doesn't have a dependency on [kubesaw].",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons5"
+  },
+  {
+   "type": "NeutralConsequenceStatement",
+   "evidenceText": "With the single-cluster commitment, Sprayproxy is no longer needed.",
+   "consequenceDescription": "With the single-cluster commitment, Sprayproxy is no longer needed.",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons6"
+  },
+  {
+   "type": "NegativeConsequenceStatement",
+   "evidenceText": "Organizations operating multiple Konflux clusters should now register a separate GitHub Application for each cluster, rather than using Sprayproxy to fan out requests from a single application.",
+   "consequenceDescription": "Organizations operating multiple Konflux clusters should now register a separate GitHub Application for each cluster, rather than using Sprayproxy to fan out requests from a single application.",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons7"
+  },
+  {
+   "type": "PositiveConsequenceStatement",
+   "evidenceText": "The Pipeline Service architecture has simplified to focus on single-cluster deployments.",
+   "consequenceDescription": "The Pipeline Service architecture has simplified to focus on single-cluster deployments.",
+   "id": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons8"
   },
   {
    "type": "Repository",
@@ -4736,6 +4815,11 @@
    "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt"
   },
   {
+   "type": "Topic",
+   "topicName": "in-repo secrets management",
+   "id": "topic_ministryofjustice_offender-management-architecture-decisions__in-repo_secrets_management"
+  },
+  {
    "type": "StatusStatement",
    "declaredStatusLiteral": "Accepted",
    "evidenceText": "Accepted",
@@ -4743,8 +4827,8 @@
   },
   {
    "type": "ContextStatement",
-   "evidenceText": "The recommended way of managing application config needed at runtime on the cloud platform is to use Kubernetes secrets. These can be created manually using kubectl on the command line to apply config files, or as part of a deployment process.",
-   "contextDescription": "The recommended way of managing application config needed at runtime on the cloud platform is to use Kubernetes secrets. These can be created manually using kubectl on the command line to apply config files, or as part of a deployment process.",
+   "evidenceText": "The recommended way of managing application config needed at runtime on the\ncloud platform is to use Kubernetes secrets. These can be created manually\nusing kubectl on the command line to apply config files, or as part of a\ndeployment process.\n\nWe want to manage as much of our application config as possible in\nversion-controlled code, so that we can see when config was changed and so\nthat we can easily reproduce changes and rebuild environments.\n\nThe team are used to using [git-crypt](https://www.agwa.name/projects/git-crypt/)\nto encrypt files containing secrets from their work on Visit someone in prison,\nbut that service is hosted on a different platform which means that the secrets\nare in a private repo, separate from the application. It's easy to forget to\nupdate config at the right time when it's managed separately from the\napplication, and that has resulted in production outages in the past on that\nservice.\n\nIf we use git-crypt to encrypt secrets files in public repos rather than\nprivate ones, the risk associated with accidentally pushing secrets in\nunencrypted files is increased. If we take this approach, we would want to make\nit easier to avoid doing that rather than relying only on people being careful.\n\nWe are using kubectl for deploying. Some other teams are using helm, which has\nsupport for templating so that values for config files can be kept separately\nfrom the structure of the configuration. Unless we start using templating of\nsome kind in our config files, we will need to keep the whole files containing\nKubernetes secrets definitions private instead of just the secret values.",
+   "contextDescription": "The recommended way of managing application config needed at runtime on the\ncloud platform is to use Kubernetes secrets. These can be created manually\nusing kubectl on the command line to apply config files, or as part of a\ndeployment process.\n\nWe want to manage as much of our application config as possible in\nversion-controlled code, so that we can see when config was changed and so\nthat we can easily reproduce changes and rebuild environments.\n\nThe team are used to using [git-crypt](https://www.agwa.name/projects/git-crypt/)\nto encrypt files containing secrets from their work on Visit someone in prison,\nbut that service is hosted on a different platform which means that the secrets\nare in a private repo, separate from the application. It's easy to forget to\nupdate config at the right time when it's managed separately from the\napplication, and that has resulted in production outages in the past on that\nservice.\n\nIf we use git-crypt to encrypt secrets files in public repos rather than\nprivate ones, the risk associated with accidentally pushing secrets in\nunencrypted files is increased. If we take this approach, we would want to make\nit easier to avoid doing that rather than relying only on people being careful.\n\nWe are using kubectl for deploying. Some other teams are using helm, which has\nsupport for templating so that values for config files can be kept separately\nfrom the structure of the configuration. Unless we start using templating of\nsome kind in our config files, we will need to keep the whole files containing\nKubernetes secrets definitions private instead of just the secret values.",
    "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_contexto1"
   },
   {
@@ -4760,7 +4844,7 @@
    "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_cons1"
   },
   {
-   "type": "NegativeConsequenceStatement",
+   "type": "NeutralConsequenceStatement",
    "evidenceText": "Our production config will be entirely managed in code, making it easier to rebuild environments if we need to. Our only manually-created config will be CircleCI envvars.",
    "consequenceDescription": "Our production config will be entirely managed in code, making it easier to rebuild environments if we need to. Our only manually-created config will be CircleCI envvars.",
    "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_cons2"
@@ -4776,6 +4860,215 @@
    "evidenceText": "We need to remain aware that git-crypt does not fully support removing users who no longer need access, and that in any case secrets should be rotated if possible after someone has left the team.",
    "consequenceDescription": "We need to remain aware that git-crypt does not fully support removing users who no longer need access, and that in any case secrets should be rotated if possible after someone has left the team.",
    "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_cons4"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "git-crypt in public application repos",
+   "evidenceText": "We will keep the Kubernetes secrets definitions which are related to our applications in the public application repos, encrypted with git-crypt.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt1"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "git-crypt in a private secrets repo",
+   "evidenceText": "separating out secrets into a private repo, using git-crypt there instead.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt2"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "Manually created Kubernetes secrets",
+   "evidenceText": "creating Kubernetes secrets manually from the command line, using config files committed in the application repo without secret values or encryption - so the secret values would be generated as needed and only stored in the relevant namespace.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt3"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "CircleCI envvars with templating",
+   "evidenceText": "storing secret values in CircleCI envvars, to be used when creating Kubernetes secrets during deployment, using templating in our secrets files.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt4"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "External secrets store",
+   "evidenceText": "using another secrets store to manage our secrets, probably instead of using Kubernetes secrets.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt5"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "This would increase the likelihood of us not updating the config when it's needed, leading to production outages.",
+   "argumentDescription": "This would increase the likelihood of us not updating the config when it's needed, leading to production outages.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg1"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "This would mean that our Kubernetes secrets could not be deployed as part of our automated pipeline but would need to be manually updated, and the manual workflow for updating a single value in a secret with multiple data values would be more complex.",
+   "argumentDescription": "This would mean that our Kubernetes secrets could not be deployed as part of our automated pipeline but would need to be manually updated, and the manual workflow for updating a single value in a secret with multiple data values would be more complex.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg2"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "We would need to be careful to not accidentally commit the values in the secrets files after deploying them.",
+   "argumentDescription": "We would need to be careful to not accidentally commit the values in the secrets files after deploying them.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg3"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "CircleCI has no concept of environments (all envvars for a project are available to all jobs) so all of our test and build steps would have access to production secrets, and we would need to define an approach to namespacing CircleCI envvars for different environments.",
+   "argumentDescription": "CircleCI has no concept of environments (all envvars for a project are available to all jobs) so all of our test and build steps would have access to production secrets, and we would need to define an approach to namespacing CircleCI envvars for different environments.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg4"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "Even so, envvars needed for running tests, building and pushing images, running deployments and running applications in different environments would all live together in one list, which would make that list more confusing than it already is.",
+   "argumentDescription": "Even so, envvars needed for running tests, building and pushing images, running deployments and running applications in different environments would all live together in one list, which would make that list more confusing than it already is.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg5"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "This would add another external dependency for our applications and would have the same challenges around either managing secrets values manually (thereby losing the ability to automate processes) or finding somewhere to manage version-controlled secrets from, and having another place to coordinate changes to required config with application deploys.",
+   "argumentDescription": "This would add another external dependency for our applications and would have the same challenges around either managing secrets values manually (thereby losing the ability to automate processes) or finding somewhere to manage version-controlled secrets from, and having another place to coordinate changes to required config with application deploys.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg6"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "It could also introduce another system for the team to authenticate with in order to manage secrets.",
+   "argumentDescription": "It could also introduce another system for the team to authenticate with in order to manage secrets.",
+   "id": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg7"
+  },
+  {
+   "type": "Repository",
+   "repositoryName": "remix-run/react-router",
+   "id": "repo_remix-run_react-router"
+  },
+  {
+   "type": "ADR",
+   "fileName": "0016-plan-remove-agnostic-types.md",
+   "title": "Plan: Remove \"Agnostic\" Layer from RouteObject/RouteMatch Types",
+   "registrationDate": "2026-02-19",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types"
+  },
+  {
+   "type": "Topic",
+   "topicName": "route type layer consolidation",
+   "id": "topic_remix-run_react-router__route_type_layer_consolidation"
+  },
+  {
+   "type": "ContextStatement",
+   "evidenceText": "React Router historically maintained a framework-agnostic layer to support multiple UI frameworks. Since we no longer support other frameworks, we can simplify our type hierarchy by removing this abstraction.",
+   "contextDescription": "React Router historically maintained a framework-agnostic layer to support multiple UI frameworks. Since we no longer support other frameworks, we can simplify our type hierarchy by removing this abstraction.",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_contexto1"
+  },
+  {
+   "type": "ProblemStatement",
+   "evidenceText": "The two-layer structure adds complexity:",
+   "problemDescription": "The two-layer structure adds complexity:",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_problema1"
+  },
+  {
+   "type": "DecisionStatement",
+   "evidenceText": "**Selected Approach**: Rename and Merge (Alternative 1, now main proposal)",
+   "decisionSummary": "Consolidate the agnostic and React route type layers by renaming the Agnostic* types (Rename and Merge)",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_decision1"
+  },
+  {
+   "type": "JustificationStatement",
+   "evidenceText": "Achieves goal of removing agnostic layer completely",
+   "justificationDescription": "Achieves goal of removing agnostic layer completely",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion1"
+  },
+  {
+   "type": "JustificationStatement",
+   "evidenceText": "**Non-breaking** - `Agnostic*` types are not in public API",
+   "justificationDescription": "**Non-breaking** - `Agnostic*` types are not in public API",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion2"
+  },
+  {
+   "type": "JustificationStatement",
+   "evidenceText": "Cleaner - removes confusing \"Agnostic\" prefix entirely",
+   "justificationDescription": "Cleaner - removes confusing \"Agnostic\" prefix entirely",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion3"
+  },
+  {
+   "type": "JustificationStatement",
+   "evidenceText": "Simpler - no deprecated aliases needed since types aren't exported",
+   "justificationDescription": "Simpler - no deprecated aliases needed since types aren't exported",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion4"
+  },
+  {
+   "type": "JustificationStatement",
+   "evidenceText": "Single atomic change is easier to review and test",
+   "justificationDescription": "Single atomic change is easier to review and test",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion5"
+  },
+  {
+   "type": "JustificationStatement",
+   "evidenceText": "Types live in one logical place (`utils.ts`)",
+   "justificationDescription": "Types live in one logical place (`utils.ts`)",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion6"
+  },
+  {
+   "type": "JustificationStatement",
+   "evidenceText": "Reduces ~70 lines of duplicate type definitions in `context.ts`",
+   "justificationDescription": "Reduces ~70 lines of duplicate type definitions in `context.ts`",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion7"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "Rename and Merge (remove Agnostic prefix)",
+   "evidenceText": "Alternative 1: Rename to Remove \"Agnostic\" Prefix",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt1"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "In-Place Consolidation with Aliases",
+   "evidenceText": "2: In-Place Consolidation with Aliases",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt2"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "Standalone React types (no inheritance)",
+   "evidenceText": "make React types standalone (not extending):",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt3"
+  },
+  {
+   "type": "Alternative",
+   "alternativeName": "Gradual Deprecation Path",
+   "evidenceText": "4: Gradual Deprecation Path",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt4"
+  },
+  {
+   "type": "ProArgumentStatement",
+   "evidenceText": "Gradual migration path with deprecated aliases",
+   "argumentDescription": "Gradual migration path with deprecated aliases",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg1"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "Keeps confusing \"Agnostic\" naming, unnecessary since types aren't exported",
+   "argumentDescription": "Keeps confusing \"Agnostic\" naming, unnecessary since types aren't exported",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg2"
+  },
+  {
+   "type": "ProArgumentStatement",
+   "evidenceText": "Minimal code changes",
+   "argumentDescription": "Minimal code changes",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg3"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "Doesn't reduce duplication, doesn't achieve goal",
+   "argumentDescription": "Doesn't reduce duplication, doesn't achieve goal",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg4"
+  },
+  {
+   "type": "ProArgumentStatement",
+   "evidenceText": "Maximum safety, clear migration path",
+   "argumentDescription": "Maximum safety, clear migration path",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg5"
+  },
+  {
+   "type": "ConArgumentStatement",
+   "evidenceText": "Temporary duplication, longer timeline, unnecessary complexity",
+   "argumentDescription": "Temporary duplication, longer timeline, unnecessary complexity",
+   "id": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg6"
   }
  ],
  "links": [
@@ -10594,12 +10887,6 @@
    "key": 0
   },
   {
-   "relation": "hasProblemStatement",
-   "source": "adr_json-schema-org_json-schema-spec__2022-11-stable-spec",
-   "target": "adr_json-schema-org_json-schema-spec__2022-11-stable-spec_problema1",
-   "key": 0
-  },
-  {
    "relation": "hasDecisionStatement",
    "source": "adr_json-schema-org_json-schema-spec__2022-11-stable-spec",
    "target": "adr_json-schema-org_json-schema-spec__2022-11-stable-spec_decision1",
@@ -10852,6 +11139,12 @@
    "key": 0
   },
   {
+   "relation": "hasTopic",
+   "source": "adr_konflux-ci_architecture__0001-pipeline-service-phase-1",
+   "target": "topic_konflux-ci_architecture__independent_pipeline_service",
+   "key": 0
+  },
+  {
    "relation": "targetADR",
    "source": "adr_konflux-ci_architecture__0001-pipeline-service-phase-1",
    "target": "rd_0009-pipeline-service-via-operator__0001-pipeline-service-phase-1__por_0001-pipeline-service-phase-1",
@@ -10939,6 +11232,12 @@
    "relation": "sourceADR",
    "source": "adr_konflux-ci_architecture__0009-pipeline-service-via-operator",
    "target": "rd_0009-pipeline-service-via-operator__0001-pipeline-service-phase-1__por_0001-pipeline-service-phase-1",
+   "key": 0
+  },
+  {
+   "relation": "hasTopic",
+   "source": "adr_konflux-ci_architecture__0009-pipeline-service-via-operator",
+   "target": "topic_konflux-ci_architecture__independent_pipeline_service",
    "key": 0
   },
   {
@@ -11038,6 +11337,12 @@
    "key": 0
   },
   {
+   "relation": "hasTopic",
+   "source": "adr_konflux-ci_architecture__0031-sprayproxy",
+   "target": "topic_konflux-ci_architecture__multi-cluster_webhook_proxy",
+   "key": 0
+  },
+  {
    "relation": "targetADR",
    "source": "adr_konflux-ci_architecture__0031-sprayproxy",
    "target": "rd_0039-workspace-deprecation__0031-sprayproxy__por_0031-sprayproxy",
@@ -11080,6 +11385,12 @@
    "key": 0
   },
   {
+   "relation": "targetADR",
+   "source": "adr_konflux-ci_architecture__0031-sprayproxy",
+   "target": "rd_0039-workspace-deprecation__0031-sprayproxy__por_0039-workspace-deprecation",
+   "key": 0
+  },
+  {
    "relation": "relationType",
    "source": "rd_0009-pipeline-service-via-operator__0031-sprayproxy__por_0009-pipeline-service-via-operator",
    "target": "reltype_relatesTo",
@@ -11098,6 +11409,90 @@
    "key": 0
   },
   {
+   "relation": "hasTopic",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "topic_konflux-ci_architecture__multi-cluster_webhook_proxy",
+   "key": 0
+  },
+  {
+   "relation": "sourceADR",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "rd_0039-workspace-deprecation__0031-sprayproxy__por_0039-workspace-deprecation",
+   "key": 0
+  },
+  {
+   "relation": "declaringADR",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "rd_0039-workspace-deprecation__0031-sprayproxy__por_0039-workspace-deprecation",
+   "key": 1
+  },
+  {
+   "relation": "hasStatusStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_status",
+   "key": 0
+  },
+  {
+   "relation": "hasContextStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_contexto1",
+   "key": 0
+  },
+  {
+   "relation": "hasDecisionStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_decision1",
+   "key": 0
+  },
+  {
+   "relation": "hasConsequenceStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons1",
+   "key": 0
+  },
+  {
+   "relation": "hasConsequenceStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons2",
+   "key": 0
+  },
+  {
+   "relation": "hasConsequenceStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons3",
+   "key": 0
+  },
+  {
+   "relation": "hasConsequenceStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons4",
+   "key": 0
+  },
+  {
+   "relation": "hasConsequenceStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons5",
+   "key": 0
+  },
+  {
+   "relation": "hasConsequenceStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons6",
+   "key": 0
+  },
+  {
+   "relation": "hasConsequenceStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons7",
+   "key": 0
+  },
+  {
+   "relation": "hasConsequenceStatement",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation",
+   "target": "adr_konflux-ci_architecture__0039-workspace-deprecation_cons8",
+   "key": 0
+  },
+  {
    "relation": "relationType",
    "source": "rd_0039-workspace-deprecation__0031-sprayproxy__por_0031-sprayproxy",
    "target": "reltype_supersedes",
@@ -11110,9 +11505,27 @@
    "key": 0
   },
   {
+   "relation": "relationType",
+   "source": "rd_0039-workspace-deprecation__0031-sprayproxy__por_0039-workspace-deprecation",
+   "target": "reltype_supersedes",
+   "key": 0
+  },
+  {
+   "relation": "hasNormalizedStatus",
+   "source": "adr_konflux-ci_architecture__0039-workspace-deprecation_status",
+   "target": "status_accepted",
+   "key": 0
+  },
+  {
    "relation": "belongsToRepository",
    "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
    "target": "repo_ministryofjustice_offender-management-architecture-decisions",
+   "key": 0
+  },
+  {
+   "relation": "hasTopic",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "topic_ministryofjustice_offender-management-architecture-decisions__in-repo_secrets_management",
    "key": 0
   },
   {
@@ -11158,9 +11571,303 @@
    "key": 0
   },
   {
+   "relation": "considersAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt1",
+   "key": 0
+  },
+  {
+   "relation": "selectsAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt1",
+   "key": 1
+  },
+  {
+   "relation": "considersAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt2",
+   "key": 0
+  },
+  {
+   "relation": "considersAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt3",
+   "key": 0
+  },
+  {
+   "relation": "considersAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt4",
+   "key": 0
+  },
+  {
+   "relation": "considersAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt5",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg1",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg2",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg3",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg4",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg5",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg6",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg7",
+   "key": 0
+  },
+  {
    "relation": "hasNormalizedStatus",
    "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_status",
    "target": "status_accepted",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt2",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg1",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt3",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg2",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt3",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg3",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt4",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg4",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt4",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg5",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt5",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg6",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_alt5",
+   "target": "adr_ministryofjustice_offender-management-architecture-decisions__0019-manage-runtime-secrets-with-git-crypt_arg7",
+   "key": 0
+  },
+  {
+   "relation": "belongsToRepository",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "repo_remix-run_react-router",
+   "key": 0
+  },
+  {
+   "relation": "hasTopic",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "topic_remix-run_react-router__route_type_layer_consolidation",
+   "key": 0
+  },
+  {
+   "relation": "hasContextStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_contexto1",
+   "key": 0
+  },
+  {
+   "relation": "hasProblemStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_problema1",
+   "key": 0
+  },
+  {
+   "relation": "hasDecisionStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_decision1",
+   "key": 0
+  },
+  {
+   "relation": "hasJustificationStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion1",
+   "key": 0
+  },
+  {
+   "relation": "hasJustificationStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion2",
+   "key": 0
+  },
+  {
+   "relation": "hasJustificationStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion3",
+   "key": 0
+  },
+  {
+   "relation": "hasJustificationStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion4",
+   "key": 0
+  },
+  {
+   "relation": "hasJustificationStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion5",
+   "key": 0
+  },
+  {
+   "relation": "hasJustificationStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion6",
+   "key": 0
+  },
+  {
+   "relation": "hasJustificationStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_justificacion7",
+   "key": 0
+  },
+  {
+   "relation": "considersAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt1",
+   "key": 0
+  },
+  {
+   "relation": "selectsAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt1",
+   "key": 1
+  },
+  {
+   "relation": "considersAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt2",
+   "key": 0
+  },
+  {
+   "relation": "considersAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt3",
+   "key": 0
+  },
+  {
+   "relation": "considersAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt4",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg1",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg2",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg3",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg4",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg5",
+   "key": 0
+  },
+  {
+   "relation": "hasArgumentStatement",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg6",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt2",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg1",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt2",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg2",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt3",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg3",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt3",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg4",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt4",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg5",
+   "key": 0
+  },
+  {
+   "relation": "argumentAlternative",
+   "source": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_alt4",
+   "target": "adr_remix-run_react-router__0016-plan-remove-agnostic-types_arg6",
    "key": 0
   }
  ]

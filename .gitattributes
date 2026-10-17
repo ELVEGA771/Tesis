@@ -1,0 +1,4 @@
+# Ficheros congelados por hash (gold_congelado.json): sin conversion de fin de linea
+Extraccion_ADR/corpus_tesis/anotacion/anotaciones.csv -text
+Extraccion_ADR/corpus_tesis/anotacion/gold_anotado.json -text
+Extraccion_ADR/corpus_tesis/particion.csv -text
