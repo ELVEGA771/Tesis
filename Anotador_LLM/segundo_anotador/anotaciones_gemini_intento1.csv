@@ -1,0 +1,773 @@
+﻿repo;archivo;cadena;elemento;evidencia;valor;elegida;estado_normalizado;polaridad;alternativa;rol;tipo_relacion;adr_nuevo;adr_afectado;nota
+CivicDataLab/up-fiscal-data;001-source.md;;estado;[accepted];;;accepted;;;;;;;
+CivicDataLab/up-fiscal-data;001-source.md;;contexto;Source of data and information to be decided based on the requirements for **OBI: Phase 2** and **HAQ: GEWST** projects at CivicDataLab.;;;;;;;;;;
+CivicDataLab/up-fiscal-data;001-source.md;;driver;Create better underdstanding Uttar Pradesh fiscal data;;;;;;;;;;
+CivicDataLab/up-fiscal-data;001-source.md;;driver;Scrape data to be consumed in machine readable format;;;;;;;;;;
+CivicDataLab/up-fiscal-data;001-source.md;;decision;Explore both platforms to understand the open fiscal data available and techinical requirements.;Explore both platforms (Budget UP and Koshvani) to understand the open fiscal data available and technical requirements;;;;;;;;;"Decisión que adopta dos plataformas descritas en el contexto; no hay lista de alternativas formales."
+CivicDataLab/up-fiscal-data;001-source.md;;tema;;data source;;;;;;;;;
+CivicDataLab/up-fiscal-data;002-koshvani.md;;estado;[deprecated] | [superseded] by [ADR-004];;;superseded;;;;;;;
+CivicDataLab/up-fiscal-data;002-koshvani.md;;relacion;[superseded] by [ADR-004];;;;;;;supersedes;004-receipts.md;002-koshvani.md;
+CivicDataLab/up-fiscal-data;002-koshvani.md;;contexto;Sections of the Koshvani platfrom to be considered in scope for scoping and analysing the data.;;;;;;;;;;
+CivicDataLab/up-fiscal-data;002-koshvani.md;;decision;Explore both sections to identify sub-sections from which data needs to be extracted and analysed.;Explore both Koshvani sections (Expenditure and Receipts) to identify sub-sections from which data needs to be extracted and analysed;;;;;;;;;"Decisión que adopta ambas secciones descritas en el contexto; no hay lista de alternativas formales."
+CivicDataLab/up-fiscal-data;002-koshvani.md;;tema;;analysis scope;;;;;;;;;
+CivicDataLab/up-fiscal-data;004-receipts.md;;estado;[accepted] | [supersedes] [ADR-002];;;accepted;;;;;;;
+CivicDataLab/up-fiscal-data;004-receipts.md;;relacion;[supersedes] [ADR-002];;;;;;;supersedes;004-receipts.md;002-koshvani.md;
+CivicDataLab/up-fiscal-data;004-receipts.md;;contexto;Decision was required on what sub-section to be analysed under Receipts. The requirements for Receipts section in the current scope was discussed.;;;;;;;;;;
+CivicDataLab/up-fiscal-data;004-receipts.md;;driver;Not in the project scope for either of the engagements;;;;;;;;;;
+CivicDataLab/up-fiscal-data;004-receipts.md;;driver;Good to have and can be incorporated at a later date;;;;;;;;;;
+CivicDataLab/up-fiscal-data;004-receipts.md;;decision;Receipts section parked for analysis scope, can be picked up later depending to requirements.;Receipts section parked for analysis scope, can be picked up later depending to requirements;;;;;;;;;
+CivicDataLab/up-fiscal-data;004-receipts.md;;tema;;analysis scope;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;estado;accepted;;;accepted;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;contexto;Within the DfE three programming languages are commonly used for implementation of software: JavaScript, C# and Ruby-on-Rails. Which programming language should we use for this project?;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;problema;Which programming language should we use for this project?;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;driver;The existing team are Ruby developers and they have EYFS sector domain knowledge;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;driver;Ruby appears to be the favoured development language within the DfE;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;driver;The predecessor project, EYFS Reforms, was created using Ruby-on-Rails;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;alternativa;Ruby-on-Rails;;1;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;alternativa;C#/.net core;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;alternativa;JavaScript;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;decision;Chosen option: [Ruby-on-Rails](https://rubyonrails.org), because it enables the delivery of the project with the existing team who have knowledge of the project landscape, challenges and domain knowledge.;Use Ruby-on-Rails as the primary development language and framework;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;justificacion;because it enables the delivery of the project with the existing team who have knowledge of the project landscape, challenges and domain knowledge.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0001-web-framework.md;;tema;;web framework;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;estado;accepted, superseded by [ADR-0011](0011-contentful.md);;;superseded;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;relacion;superseded by [ADR-0011](0011-contentful.md);;;;;;;supersedes;0011-contentful.md;0006-content-storage-strategy.md;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;contexto;How might we introduce/store both module content and assessment content in the application so that it may be navigated through and displayed to the user.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;problema;How might we introduce/store both module content and assessment content in the application so that it may be navigated through and displayed to the user.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;driver;Limited delivery timescales, i.e. 4 sprint private beta development period;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;driver;Navigation structures need to be defined;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;driver;Straightforward to use by Content Editors;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;driver;Limited involvement by Development in the content deployment process ;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;alternativa;Integrate with a commercial CMS, e.g. Contentful;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;alternativa;Adapt the EYFS Reforms CMS;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;alternativa;Create content as a mix of YAML and Markdown and mechanically translate to GDS compliant HTML;;1;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;alternativa;Create GDS compliant HTML by hand;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;decision;Chosen option: Create content as a mix of YAML and Markdown and mechanically translate to GDS compliant HTML.;Create content as a mix of YAML and Markdown and mechanically translate to GDS compliant HTML;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;justificacion;A CMS would not natively support the creation of either questionnaire or navigation content, therefore this data would need to be stored and processed elsewhere.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;justificacion;Any content stored in a CMS would also need to be translated into GDS compliant HTML.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;justificacion;The integration of a CMS would be a non-complex task, as would modifying the EYFS Reforms CMS to support these additional requirements in the timescales we currently have.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;justificacion;Creating GDS compliant HTML directly would require intensive developer support.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;justificacion;Using a text based YAML+Markdown file and building a translation and navigation engine would give the Content Editors a simple structure by which then could create content but, once the engine is developed, minimal developer support would be needed to add extra content.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0006-content-storage-strategy.md;;tema;;content storage;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;estado;accepted;;;accepted;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;contexto;YAML editing workflow proving sub-optimal.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;driver;Editors need non-developer content workflow.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;driver;YAML limits velocity and governance.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;driver;Need authoritative content store with API;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;alternativa;Static YAML;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;alternativa;Git-based CMS;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;alternativa;Contentful;;1;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;alternativa;Sanity;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;alternativa;Strapi;;0;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;decision;Contentful is the mandated CMS for DfE projects.;Use Contentful as the CMS for content storage;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;justificacion;It supports editorial roles and permissions, has operations for content publishing.;;;;;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;consecuencia;Introduces a run-time dependency on the Contentful API.;;;;neutra;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;consecuencia;It has been detailed that Contentful won't send a CSRF token when using the Webhook functionality, so the verification step is skipped in the Webhook Controller.;;;;negativa;;;;;;
+DFE-Digital/early-years-foundation-recovery;0011-contentful.md;;tema;;content storage;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;estado;accepted;;;accepted;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;problema;Which database solution should we use?;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;driver;Rails default for production grade applications;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;driver;Alignment with DfE / GDS Rails pattern;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;driver;Requirement for data integrity (ACID, strong relational modelling);;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;driver;Combination with RSpec for behaviour driven testing;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;driver;Managed Azure PostgreSQL not an option;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;info_adicional;Implicitly considered, not formally evaluated at project inception;;;;;;;;;;criterio acordado (b)
+DFE-Digital/early-years-foundation-reform;0004-database.md;;info_adicional;Security considerations: database access restricted at network level;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;decision;Use PostgreSQL as the primary data store;Use PostgreSQL as the primary data store;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0004-database.md;;info_adicional;Deploy on dedicated VM, and make accessible only from application subnet.;;;;;;;;;;criterio acordado (f)
+DFE-Digital/early-years-foundation-reform;0004-database.md;;tema;;database;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;estado;accepted;;;accepted;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;contexto;"Production had `config.assets.compile = true` from day one, with a comment explaining why: *""govuk css contains fixed paths to assets without digests""*.";;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;driver;Stop using `config.assets.compile = true` in production.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;driver;Keep govuk-frontend upgrades to a `yarn upgrade`.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;driver;Keep digests on `application.css`/`application.js`.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;driver;No new asset host or CDN — keep serving from the Rails app on App Service.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;alternativa;* **Status quo.** Not chosen.;Status quo;0;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;alternativa;* **Override `$govuk-assets-path` and serve govuk assets from `public/`.**;Override $govuk-assets-path and serve govuk assets from public/;1;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;decision;"Override `$govuk-assets-path` to `/govuk-assets/` and have `yarn` postinstall copy govuk-frontend's fonts and images there; the filenames already embed a content hash so cache-busting still works on upgrade.";Override $govuk-assets-path to /govuk-assets/ and serve govuk assets from public/;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0012-asset-pipeline-static-paths.md;;tema;;asset pipeline;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;estado;accepted;;;accepted;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;contexto;The service needs a shared Redis cache for cross-instance caching in production workloads.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;driver;Unblock deployment of shared Redis caching now.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;driver;Avoid further rollout delays caused by blocked Redis Enterprise creation.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;driver;Keep private networking and app cache wiring intact.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;driver;Keep a clear migration path to Azure Managed Redis when available.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;alternativa;* **Continue with Redis Enterprise / AzAPI (`Microsoft.Cache/redisEnterprise`).**;Continue with Redis Enterprise / AzAPI (Microsoft.Cache/redisEnterprise);0;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;argumento;Not chosen: creation path is blocked for new resources in this environment.;;;;negativa;* **Continue with Redis Enterprise / AzAPI (`Microsoft.Cache/redisEnterprise`).**;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;alternativa;* **Migrate immediately to Azure Managed Redis for all environments.**;Migrate immediately to Azure Managed Redis for all environments;0;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;argumento;Not chosen for this change set due to current platform/enablement constraints and need to unblock delivery.;;;;negativa;* **Migrate immediately to Azure Managed Redis for all environments.**;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;alternativa;* **Use classic Azure Cache for Redis (`Microsoft.Cache/Redis`) as a bridge.**;Use classic Azure Cache for Redis (Microsoft.Cache/Redis) as a bridge;1;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;decision;For this implementation, we use classic Azure Cache for Redis via `azurerm_redis_cache` with private endpoint integration.;Use classic Azure Cache for Redis as a bridge;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;justificacion;This unblocks current deployment while preserving private networking and app cache integration.;;;;;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;consecuencia;Unblocks Redis provisioning for staging/production rollout.;;;;positiva;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;consecuencia;Removes dependency on blocked Redis Enterprise creation path.;;;;positiva;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;consecuencia;Uses first-class `azurerm` resource support for Redis.;;;;positiva;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;consecuencia;Keeps current Rails cache integration unchanged (still driven by `REDIS_URL`).;;;;positiva;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;consecuencia;This is an interim bridge, not the target long-term Redis platform.;;;;negativa;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;consecuencia;Classic Azure Cache for Redis has published retirement timelines and should be migrated.;;;;negativa;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;consecuencia;A future migration to Azure Managed Redis is still required.;;;;negativa;;;;;;
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;info_adicional;Create a follow-up infrastructure change to migrate from classic Azure Cache for Redis to Azure Managed Redis when all of the following are true:;;;;;;;;;;criterio acordado (i)
+DFE-Digital/early-years-foundation-reform;0013-classic-azure-cache-for-redis-bridge.md;;tema;;redis cache;;;;;;;;;
+NERC-CEH/datalab;0013-custom-redbird-proxy.md;;fecha;2017-11-04;2017-11-04;;;;;;;;;
+NERC-CEH/datalab;0013-custom-redbird-proxy.md;;estado;Superceded by [14. Use Traefik for Reverse Proxy](0014-use-traefik-for-reverse-proxy.md);;;superseded;;;;;;;
+NERC-CEH/datalab;0013-custom-redbird-proxy.md;;relacion;Superceded by [14. Use Traefik for Reverse Proxy](0014-use-traefik-for-reverse-proxy.md);;;;;;;supersedes;0014-use-traefik-for-reverse-proxy.md;0013-custom-redbird-proxy.md;
+NERC-CEH/datalab;0013-custom-redbird-proxy.md;;contexto;"We need to select a proxy server to proxy requests to services running in the private
+Kubernetes cluster.";;;;;;;;;;
+NERC-CEH/datalab;0013-custom-redbird-proxy.md;;decision;"We have decided to use [RedBird](https://github.com/OptimalBits/redbird) as a reverse
+proxy.";Use RedBird as a reverse proxy;;;;;;;;;
+NERC-CEH/datalab;0013-custom-redbird-proxy.md;;justificacion;"This was selected as it is written in Node.js which we expect our applications
+to be written in and will allow us to extend to support authentication, logging and other
+edge concerns.";;;;;;;;;;
+NERC-CEH/datalab;0013-custom-redbird-proxy.md;;consecuencia;We will need to package the proxy into a Docker container.;;;;neutra;;;;;;
+NERC-CEH/datalab;0013-custom-redbird-proxy.md;;tema;;reverse proxy;;;;;;;;;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;fecha;2017-11-04;2017-11-04;;;;;;;;;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;estado;Superceded by [15. Use Kong for Reverse Proxy](0015-use-kong-for-reverse-proxy.md);;;superseded;;;;;;;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;relacion;Supercedes [13. Custom Redbird Proxy](0013-custom-redbird-proxy.md);;;;;;;supersedes;0014-use-traefik-for-reverse-proxy.md;0013-custom-redbird-proxy.md;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;relacion;Superceded by [15. Use Kong for Reverse Proxy](0015-use-kong-for-reverse-proxy.md);;;;;;;supersedes;0015-use-kong-for-reverse-proxy.md;0014-use-traefik-for-reverse-proxy.md;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;contexto;"The Redbird proxy does not support WebSockets which are required to support the
+interactive notebooks. We have also had problems with the reliability
+of the proxy and have found it difficult to configure.";;;;;;;;;;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;decision;"We have decided to replace the custom Redbird proxy with a [Traefik](https://traefik.io/)
+proxy as this looks easier to configure and claims Web Socket support.";Replace the custom Redbird proxy with a Traefik proxy;;;;;;;;;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;justificacion;as this looks easier to configure and claims Web Socket support.;;;;;;;;;;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;consecuencia;"We need to remove the Redbird proxy code from the repository and DockerHub and write
+Ansible provisioning scripts for installing onto the proxy server.";;;;neutra;;;;;;
+NERC-CEH/datalab;0014-use-traefik-for-reverse-proxy.md;;tema;;reverse proxy;;;;;;;;;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;fecha;2017-11-04;2017-11-04;;;;;;;;;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;estado;Superceded by [36. Replace Kong with Nginx Ingress Controller](0036-replace-kong-with-nginx-ingress-controller.md);;;superseded;;;;;;;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;relacion;Supercedes [14. Use Traefik for Reverse Proxy](0014-use-traefik-for-reverse-proxy.md);;;;;;;supersedes;0015-use-kong-for-reverse-proxy.md;0014-use-traefik-for-reverse-proxy.md;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;relacion;Superceded by [36. Replace Kong with Nginx Ingress Controller](0036-replace-kong-with-nginx-ingress-controller.md);;;;;;;supersedes;0036-replace-kong-with-nginx-ingress-controller.md;0015-use-kong-for-reverse-proxy.md;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;contexto;"The Traefik proxy does not fully support WebSockets causing problems with the Dask
+Dashboard. We have tested using an Nginx proxy and have found that this provides the
+support required but does not provide an API for configuration.";;;;;;;;;;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;decision;"We have decided to use [Kong](https://getkong.org/) for our reverse proxy as it is a
+custom build of Nginx that provides an API.";Use Kong for reverse proxy;;;;;;;;;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;justificacion;"it is a
+custom build of Nginx that provides an API.";;;;;;;;;;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;justificacion;"We have tested with all of our services and
+it appears to meet our needs.";;;;;;;;;;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;consecuencia;"We need to remove the Traefik proxy, replace with Kong and script the configuration of
+the required routes.";;;;neutra;;;;;;
+NERC-CEH/datalab;0015-use-kong-for-reverse-proxy.md;;tema;;reverse proxy;;;;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;fecha;2017-11-04;2017-11-04;;;;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;estado;Accepted;;;accepted;;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;contexto;"One of the aims of the Datalabs project is to provide the climate science community easy
+access to the compute capabilities of JASMIN. In order to do this we need to find a way
+to distribute computationally expensive calculations across a cluster and need to explore
+the available options for doing this.";;;;;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;decision;"We have decided to use [Apache Spark](https://spark.apache.org/) as our first option for
+distributed compute.";Use Apache Spark as first option for distributed compute;;;;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;justificacion;"It has established itself as the successor to Hadoop and provides
+strong integration with interactive notebook technologies such as Jupyter and Zeppelin.";;;;;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;justificacion;Spark also provides support for multiple languages including Scala, Java, Python and R. This makes is a flexible platform that should appeal to many users.;;;;;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;justificacion;"Additionally, Spark provides Streaming and Machine Learning capabilities which may be of
+interest later in the project.";;;;;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;consecuencia;"We will have access to a distributed compute environment that supports many languages
+and will allow us to make better use of the compute power available to us. This
+performance improvement over single machine environments will be a key message to
+entice users away from their desktops and into the Datalabs environment.";;;;positiva;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;consecuencia;"We will need to provide a shared file system to allow datasets to be available to all
+nodes.";;;;neutra;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;consecuencia;"We will need to ensure that the Spark version built into the Zeppelin containers matches
+the version deployed on the cluster.";;;;neutra;;;;;;
+NERC-CEH/datalab;0028-spark-for-distributed-compute.md;;tema;;distributed compute;;;;;;;;;
+NERC-CEH/datalab;0029-dask-for-python-distributed-compute.md;;fecha;2017-11-05;2017-11-05;;;;;;;;;
+NERC-CEH/datalab;0029-dask-for-python-distributed-compute.md;;estado;Accepted;;;accepted;;;;;;;
+NERC-CEH/datalab;0029-dask-for-python-distributed-compute.md;;contexto;"Following a meeting with the Met Office it is clear that their Python users were seeing
+great success using [Dask](https://dask.pydata.org/en/latest/) as their distributed
+compute environment. Dask appears that it could be easier to use than Spark for users
+who already know Python and NumPy.";;;;;;;;;;
+NERC-CEH/datalab;0029-dask-for-python-distributed-compute.md;;decision;We have decided to offer Dask in addition to Spark within the Datalabs platform.;Offer Dask in addition to Spark within the Datalabs platform;;;;;;;;;
+NERC-CEH/datalab;0029-dask-for-python-distributed-compute.md;;justificacion;This enables us to appeal to more users at limited cost.;;;;;;;;;;
+NERC-CEH/datalab;0029-dask-for-python-distributed-compute.md;;consecuencia;We will have to maintain two distributed compute capabilities.;;;;negativa;;;;;;
+NERC-CEH/datalab;0029-dask-for-python-distributed-compute.md;;tema;;distributed compute;;;;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;fecha;2017-11-05;2017-11-05;;;;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;estado;Accepted;;;accepted;;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;relacion;Supercedes [15. Use Kong for Reverse Proxy](0015-use-kong-for-reverse-proxy.md);;;;;;;supersedes;0036-replace-kong-with-nginx-ingress-controller.md;0015-use-kong-for-reverse-proxy.md;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;contexto;"We have reached a point where we need to secure third party web applications that provide
+no security of their own. The Kong proxy does not offer a mechanism for this in the open
+source version and we haven't had and response from our efforts to contact them.";;;;;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;decision;"We have decided the replace the Kong proxy with an Nginx Ingress Controller in the
+Kubernetes cluster and an Nginx load balancer running on the proxy servers.";Replace the Kong proxy with an Nginx Ingress Controller in the Kubernetes cluster and an Nginx load balancer running on the proxy servers;;;;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;justificacion;"This should provide all of the same functionality as Kong and in addition should provide
+a mechanism for token and cookie authentication using the `auth_url` annotation that
+wraps the underlying Nginx `auth_request` module.";;;;;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;consecuencia;We need to create the Ingress controller in the cluster.;;;;neutra;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;consecuencia;"The existing proxies need to be replaced with load balancers (or simple pass through
+proxy if single Ingress Controller).";;;;neutra;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;consecuencia;The existing rules need to be migrated.;;;;neutra;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;consecuencia;"The Infrastructure Service needs to be updated to create Ingress Rules rather than Kong
+API rules.";;;;neutra;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;consecuencia;We need to build a default backend service.;;;;neutra;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;consecuencia;We need to build an authentication service to redirect inbound requests to.;;;;neutra;;;;;;
+NERC-CEH/datalab;0036-replace-kong-with-nginx-ingress-controller.md;;tema;;reverse proxy;;;;;;;;;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;fecha;2019-12-05;2019-12-05;;;;;;;;;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;estado;Accepted;;;accepted;;;;;;;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;relacion;Supercedes [28. Spark for Distributed Compute](0028-spark-for-distributed-compute.md);;;;;;;supersedes;0041-user-driven-dask-and-spark.md;0028-spark-for-distributed-compute.md;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;relacion;Supercedes [29. Dask for Python Distributed Compute](0029-dask-for-python-distributed-compute.md);;;;;;;supersedes;0041-user-driven-dask-and-spark.md;0029-dask-for-python-distributed-compute.md;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;contexto;"Previously we have provisioned centralised Dask & Spark clusters which users can consume
+from notebook environments. However since this decision a number of other options
+have emerged, specifically being able to use the native Kubernetes scheduler as Dask & Spark
+schedulers.";;;;;;;;;;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;decision;"We have decided to collapse the centralised Dask & Spark clusters in favour of writing
+documentation/working with users to provision their own clusters using projects such
+as [Dask Labextension](https://github.com/dask/dask-labextension), which is now supported
+within the Labs environment.";Collapse the centralised Dask & Spark clusters in favour of user-provisioned clusters;;;;;;;;;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;consecuencia;"We will provide first class support for the libraries that are required to spin up Dask
+and Spark clusters from within DataLabs, and decomission the centralised instances of each.";;;;neutra;;;;;;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;consecuencia;"We will need to write documentation and educate the user community in how clusters can
+be provisioned and capacity usage.";;;;neutra;;;;;;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;consecuencia;"We will need to monitor usage of the cluster more closely to ensure that users do not
+use excessive resources.";;;;neutra;;;;;;
+NERC-CEH/datalab;0041-user-driven-dask-and-spark.md;;tema;;distributed compute;;;;;;;;;
+OpenTermsArchive/engine;0001-service-name-and-id.md;;fecha;Date: 2020-10-14;2020-10-14;;;;;;;;;
+OpenTermsArchive/engine;0001-service-name-and-id.md;;contexto;To scale up from 50 to 5,000 services, we need a clear way for choosing the service name and the service ID.;;;;;;;;;;
+OpenTermsArchive/engine;0001-service-name-and-id.md;;decision;1. The service name should be the one used by the service itself, no matter the alphabet.;Adopt naming and ID conventions where service name uses official provider name and service ID is normalized ASCII;;;;;;;;;
+OpenTermsArchive/engine;0001-service-name-and-id.md;;justificacion;at least as long as the database is Git and the filesystem, in order to minimise risk.;;;;;;;;;;
+OpenTermsArchive/engine;0001-service-name-and-id.md;;tema;;service identification;;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;fecha;Date: 2020-11-23;2020-11-23;;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;contexto;We need to be able to regenerate versions from snapshots. As documents is aim to change over time (location or filters) we can't rely on the last version of the declaration to regenerate the version from an old snapshot. So we need a system to keep track of declaration changes, that's what we called declarations and filters versioning.;;;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;alternativa;Option 1: Add an `history` field in service declaration;Add an history field in service declaration;0;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;Everything is in the same file:;;;;positiva;Option 1: Add an `history` field in service declaration;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;Apparent complexity can discourage new contributors;;;;negativa;Option 1: Add an `history` field in service declaration;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;With time, the file can become huge;;;;negativa;Option 1: Add an `history` field in service declaration;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;alternativa;Option 2: Add an `serviceId.history.json` file;Add an serviceId.history.json file;0;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;Service declaration stay small and simple;;;;positiva;Option 2: Add an `serviceId.history.json` file;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;History file is kept close to the service declaration so users might see them;;;;positiva;Option 2: Add an `serviceId.history.json` file;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;Make the discovery of history capacities less easy;;;;negativa;Option 2: Add an `serviceId.history.json` file;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;Increase the probability of forgetting to update history file when making a change in the service discovery;;;;negativa;Option 2: Add an `serviceId.history.json` file;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;alternativa;Option 2A;Option 2A: Add an serviceId.history.json containing only document declarations;1;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;alternativa;Option 3: Add an history service declaration file in `services/history` folder;Add an history service declaration file in services/history folder;0;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;All history updates are reserved to users with the knowledge that might work as gatekeepers;;;;positiva;Option 3: Add an history service declaration file in `services/history` folder;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;argumento;Need to rely on people with knowledge to keep the history;;;;negativa;Option 3: Add an history service declaration file in `services/history` folder;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;decision;[After consulting the community](https://github.com/OpenTermsArchive/engine/issues/156), the options 2A is retained as it hide complexity (compared to Option 1) of the history while increasing its discoverability (compared to Option 3) for contributors who might become more “adventurous”.;Retain Option 2A to store history in a separate serviceId.history.json file containing only document declarations;;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;justificacion;as it hide complexity (compared to Option 1) of the history while increasing its discoverability (compared to Option 3) for contributors who might become more “adventurous”.;;;;;;;;;;
+OpenTermsArchive/engine;0002-service-history.md;;tema;;service history tracking;;;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;fecha;2018-05-16;2018-05-16;;;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;estado;Superseded by [006 - JavaScript browser compatibility](https://github.com/alphagov/govuk-design-system-architecture/blob/main/decision-records/006-javascript-compatibility.md);;;superseded;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;relacion;Superseded by [006 - JavaScript browser compatibility](https://github.com/alphagov/govuk-design-system-architecture/blob/main/decision-records/006-javascript-compatibility.md);;;;;;;supersedes;006-javascript-compatibility.md;001-javascript-for-less-capable-browsers.md;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;tema;;javascript compatibility;;;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;info_adicional;polyfill.io was reported as compromised on 25th June 2024 and we are no longer recommending it as a polyfilling service.;;;;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;contexto;Before GOV.UK Frontend, our projects used jQuery for DOM interactions, events and data manipulation.;;;;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;decision;We’re now writing standard ES5 JavaScript instead, that we polyfill where necessary.;Write standard ES5 JavaScript and polyfill where necessary;;;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;justificacion;This approach ensures that multiple polyfills can be sourced from this service with greater confidence that they’ll work without conflicting with each other.;;;;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;justificacion;We are vendoring these polyfills to avoid any [single point of failure](https://en.wikipedia.org/wiki/Single_point_of_failure) issues that could arise from relying on a CDN.;;;;;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;info_adicional;Any polyfills included in GOV.UK Frontend will be tested to work in supported browsers and devices, including assistive technology.;;;;;;;;;;Politica de pruebas, criterio (s)
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;consecuencia;We’re not forcing projects to include and rely on a specific library;;;;positiva;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;consecuencia;Developers don’t need to know or learn a specific library;;;;positiva;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;consecuencia;The JavaScript code is standard and transferable;;;;positiva;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;consecuencia;It’s very easy to remove the polyfills when older browser support is dropped while keeping the same JavaScript code;;;;positiva;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;consecuencia;Approach can be easily maintained and used by the community;;;;positiva;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;consecuencia;Polyfills are widely maintained by the industry;;;;positiva;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;consecuencia;There are risks modifying globals or native object prototypes;;;;negativa;;;;;;
+alphagov/govuk-design-system-architecture;001-javascript-for-less-capable-browsers.md;;consecuencia;We cannot be sure if our polyfills work with other third party code;;;;negativa;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;fecha;27/06/23;2023-06-27;;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;estado;Accepted;;;accepted;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;tema;;javascript compatibility;;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;decision;"We will publish JavaScript that can be parsed without errors in browsers supporting `<script type=""module"">`.";"Publish JavaScript that can be parsed without errors in browsers supporting <script type=""module"">";;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;alternativa;"We will publish JavaScript that can be parsed without errors in browsers supporting `<script type=""module"">`.";"Publish JavaScript that can be parsed without errors in browsers supporting <script type=""module"">";1;;;;;;;;Regla de la opcion no listada
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;alternativa;"Adding the styling hook using type=""module""";"Adding the styling hook using type=""module""";0;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;argumento;This defeats the purpose of that script, as it needs to run immediately so it prevents flashes of non-interactive styles.;;;;negativa;"Adding the styling hook using type=""module""";;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;alternativa;Publishing our source code;Publishing our source code;0;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;argumento;Due to the more manual nature, it would also be more prone to bugs and regressions.;;;;negativa;Publishing our source code;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;alternativa;Guarding based on newer APIs and letting JavaScript error;Guarding based on newer APIs and letting JavaScript error;0;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;argumento;This would further reduce the amount of features that get transpiled (most notable would be spread `...` and `async/await` if we chose `Promise.prototype.finally`).;;;;positiva;Guarding based on newer APIs and letting JavaScript error;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;argumento;Because of syntax errors, service code bundled with GOV.UK Frontend would not get a chance to be executed at all.;;;;negativa;Guarding based on newer APIs and letting JavaScript error;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;alternativa;Recommending dynamic import of GOV.UK Frontend;Recommending dynamic import of GOV.UK Frontend;0;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;argumento;This complicates the integration for services as it requires more JavaScript knowledge to understand which piece of code will run or not if GOV.UK Frontend fails to parse.;;;;negativa;Recommending dynamic import of GOV.UK Frontend;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;alternativa;Import maps;Import maps;0;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;argumento;It's [not widely supported enough yet](https://caniuse.com/import-maps), but could be a good consideration if we revisit which baseline we want to have in the future.;;;;negativa;Import maps;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;info_adicional;We will revisit this when we want to introduce a new feature that would require polyfills.;;;;;;;;;;Criterio (i) y (r)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;justificacion;In line with our agreed browser support, we want to ensure that the JavaScript for GOV.UK Frontend is only loaded and executed if it is likely to be parsed and executed successfully.;;;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;justificacion;We believe this provides the right balance between engineering effort and performance, whilst maximising the likelihood that regardless of what browser a user is using, they will be able to complete their task.;;;;;;;;;;
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;"As JavaScript will only execute in browsers that support `<script type=""module"">`, our approach requires our components to follow the principles of progressive enhancement to ensure users can still complete their tasks in browsers that don't support it.";;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;"Loading the JavaScript only in browsers where it will execute without errors requires services to use `type=""module""` on their script tags, which we have no control over.";;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;"Some services may need to run code in all browsers (rather than only those supporting `type=""module""`), for example analytics.";;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;We're planning to opt-in to the use of specific modern features only after assessing their impact on the transformed code.;;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;We're not sure of the exact coverage our tools will provide for either checking the use of features or transforming them down to ES 2015.;;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;The tools we plan to use may evolve to only support a more modern baseline than the support of ES modules (similarly to how Rollup stopped supporting Internet Explorer 8 at some point).;;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;By making further transformations of our source code into published code, we potentially provide more room for malicious code to be introduced by our tooling (supply chain attacks).;;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;improves the developer experience, as we provide additional safety guards against using unsupported features;;;;positiva;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;enables us to use a modern syntax, including future features as long as our tooling can transpile it;;;;positiva;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;"Restricting JavaScript to running only on browsers that support `type=""module""` means that it will not run on the oldest browsers, which are likely to be on old, underpowered devices.";;;;positiva;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;This approach pins us to publishing code based on browsers that were released in 2017.;;;;neutra;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;Set up Babel;;;;neutra;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;Update linting to ES2015;;;;neutra;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;006-javascript-compatibility.md;;consecuencia;Performance monitoring;;;;neutra;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;fecha;2023-06-27;2023-06-27;;;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;estado;Accepted;;;accepted;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;tema;;javascript packaging;;;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;decision;We will consolidate all published JavaScript in the [`govuk-frontend` npm package](https://www.npmjs.com/package/govuk-frontend) into a single `govuk` directory.;Consolidate all published JavaScript in the govuk-frontend npm package into a single govuk directory and publish in ES modules, bundled ES modules, and bundled UMD formats;;;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;relacion;as explained in our [**JavaScript browser compatibility** decision](./006-javascript-compatibility.md) we may need to add polyfills or transpilation helpers in future.;;;;;;;relatesTo;007-javascript-file-formats.md;006-javascript-compatibility.md;Referencia explicita a 006
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;info_adicional;decision to restructure `govuk-frontend`](./005-repository-organisation-for-v5.md);;;;;;;;;;Criterio (p): 005 no esta en el corpus
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;justificacion;We can avoid future breaking changes by changing file names and extensions to clearly show:;;;;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;justificacion;Service users can optionally either import `*.bundle.mjs` (ES modules, bundled) or require `*.bundle.js` (UMD, bundled) to include all the polyfills they need, or alternatively import `*.mjs` (ES modules) to use their own bundler.;;;;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;alternativa;We will consolidate all published JavaScript in the [`govuk-frontend` npm package](https://www.npmjs.com/package/govuk-frontend) into a single `govuk` directory.;Consolidate published JavaScript into a single directory and publish as ES modules, ES modules bundled, and UMD bundled;1;;;;;;;;Regla de la opcion no listada
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;alternativa;Using directories for JavaScript formats;Using directories for JavaScript formats;0;;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;argumento;We considered using directories to show different JavaScript formats but preferred file names and extensions:;;;;negativa;Using directories for JavaScript formats;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;alternativa;Using file extension prefixes for JavaScript formats;Using file extension prefixes for JavaScript formats;0;;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;argumento;We considered always using `*.js` file extensions and adding JavaScript formats as prefixes, but preferred using prefixes to clearly show standalone, bundled or minified files instead:;;;;negativa;Using file extension prefixes for JavaScript formats;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;alternativa;Separate CommonJS modules;Separate CommonJS modules;0;;;;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;argumento;That said, we chose not to publish separate `*.cjs` (CommonJS modules) since CommonJS support is still provided by our Universal Module Definition (UMD) bundles.;;;;negativa;Separate CommonJS modules;;;;;
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;consecuencia;Due to poor web server `Content-Type` header support for `*.mjs` files, we've kept the `*.js` extension for our [GitHub release](https://github.com/alphagov/govuk-frontend/releases) JavaScript `govuk-frontend-${version}.min.js` bundle.;;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;consecuencia;We've changed our [GitHub release](https://github.com/alphagov/govuk-frontend/releases) JavaScript `govuk-frontend-${version}.min.js` bundle format from Universal Module Definition (UMD) to ES modules, but there is a risk that service users will still require UMD.;;;;negativa;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;consecuencia;We know that CommonJS compatibility is important for both [Node.js `require('govuk-frontend')` package resolution](https://github.com/alphagov/govuk-frontend/issues/3755) and for test runners that do not support ES modules yet.;;;;neutra;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;consecuencia;Users that follow our [**Add the JavaScript file to your HTML**](https://frontend.design-system.service.gov.uk/importing-css-assets-and-javascript/#add-the-javascript-file-to-your-html) or [**Importing JavaScript**](https://github.com/alphagov/govuk-frontend/blob/main/packages/govuk-frontend/README.md#importing-javascript) documentation will need to replace `govuk/all.js` with `govuk/all.bundle.js`.;;;;neutra;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;consecuencia;Users that directly import/require `govuk/**/*.js` UMD bundles will need to add the `.bundle` extension prefix as `govuk/**/*.bundle.js`.;;;;neutra;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;consecuencia;Users that directly import `govuk-esm/**/*.mjs` ES modules will need to remove the `-esm` directory suffix as `govuk/**/*.mjs`.;;;;neutra;;;;;;Criterio (o)
+alphagov/govuk-design-system-architecture;007-javascript-file-formats.md;;info_adicional;Users that import/require `govuk-frontend` by name are unaffected.;;;;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;estado;In progress;;;proposed;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;fecha;2022-05-28;2022-05-28;;;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;contexto;Most of the forms in our Angular applications use the template driven forms. Lately we have been noticing issues scaling and maintaining these forms. And have begun mixing the use of template-driven with reactive forms.;;;;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;alternativa;**Reactive forms**;Reactive forms;1;;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;alternativa;**Template-driven forms**;Template-driven forms;0;;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;decision;Chosen option: **Reactive forms**, because our needs exceed what template-driven forms are recommended for.;Use Reactive Forms for Angular applications;;;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;justificacion;because our needs exceed what template-driven forms are recommended for.;;;;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;consecuencia;You never need to think which form method to use.;;;;positiva;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;consecuencia;Using only reactive form means we might have some additional boilerplate.;;;;negativa;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;info_adicional;Source: https://angular.io/guide/forms-overview#choosing-an-approach;;;;;;;;;;
+bitwarden/adr;0001-reactive-forms.md;;tema;;form management;;;;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;estado;In progress;;;proposed;;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;fecha;2022-06-02;2022-06-02;;;;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;contexto;We currently use direct file reference across different packages. This had led to everything in the packages being available to any other package across our projects. Which makes it difficult to identity what potential side effects a change might have as they are not isolated to the individual package. Traditionally only a specific subset of a package is exposed as a public module, which provides safety that changes will be internal to the package and ideally covered by it's unit tests.;;;;;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;alternativa;**Direct references**;Direct references;0;;;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;alternativa;**Define public modules using index.ts**;Define public modules using index.ts;1;;;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;decision;Chosen option: **Define a public module using index.ts**.;Define a public module using index.ts;;;;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;consecuencia;The public module is defined.;;;;positiva;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;consecuencia;Imports can be kept cleaner since not every file needs to be manually imported.;;;;positiva;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;consecuencia;Safety in knowing that a change is isolated to the package.;;;;positiva;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;consecuencia;We will have to update `index.ts` files whenever we add a new exported API.;;;;negativa;;;;;;
+bitwarden/adr;0002-public-module-npm-packages.md;;tema;;module architecture;;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;estado;In progress;;;proposed;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;fecha;2022-06-30;2022-06-30;;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;contexto;Many of our components and services are tightly coupled towards the state of different domains. This results in tight coupling and difficulty in modifying the different areas. This has lead to `MessagingService` service being used to synchronize state updates by sending events. While event sourcing is a perfectly valid way of developing software, our current events are empty, which results in the components re-fetching their state manually.;;;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;alternativa;[Observable/Reactive Data Services][observable];Observable/Reactive Data Services;1;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;alternativa;[NGRX](https://ngrx.io/) - Reactive State for Angular (Redux implementation);NGRX;0;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;decision;Chosen option: **Observable data services**, because;Adopt Observable Data Services for Angular;;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;justificacion;Allows us to quickly interate towards a more reactive data model.;;;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;justificacion;Does not require a significant upfront investment.;;;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;justificacion;The work towards a reactive data model will allow us to adopt patterns like NGRX in the future should it be needed.;;;;;;;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Good: Lightweight;;;;positiva;[Observable/Reactive Data Services][observable];;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Good: Can be refactored incrementally;;;;positiva;[Observable/Reactive Data Services][observable];;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Good: Reactive, will notify on changes.;;;;positiva;[Observable/Reactive Data Services][observable];;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Bad: No strict standard, more a set of guidelines.;;;;negativa;[Observable/Reactive Data Services][observable];;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;"Bad: State is split into multiple tiny ""stores""";;;;negativa;[Observable/Reactive Data Services][observable];;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Good: Most popular redux library for Angular;;;;positiva;[NGRX](https://ngrx.io/) - Reactive State for Angular (Redux implementation);;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Good: Decouples components;;;;positiva;[NGRX](https://ngrx.io/) - Reactive State for Angular (Redux implementation);;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Good: Single state which simplifies operations;;;;positiva;[NGRX](https://ngrx.io/) - Reactive State for Angular (Redux implementation);;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Bad: Requires a significant rewrite of the whole state layer;;;;negativa;[NGRX](https://ngrx.io/) - Reactive State for Angular (Redux implementation);;;;;
+bitwarden/adr;0003-observable-data-services.md;;argumento;Bad: Adds complexity and can make it difficult to understand the data flow.;;;;negativa;[NGRX](https://ngrx.io/) - Reactive State for Angular (Redux implementation);;;;;
+bitwarden/adr;0003-observable-data-services.md;;tema;;state management;;;;;;;;;
+cloudfoundry/cloud_controller_ng;0002-using-machinist-for-factories.md;;fecha;2019-03-22;2019-03-22;;;;;;;;;
+cloudfoundry/cloud_controller_ng;0002-using-machinist-for-factories.md;;estado;Superseded by [ADR 0015](0015-using-factory-bot-for-factories.md);;;superseded;;;;;;;
+cloudfoundry/cloud_controller_ng;0002-using-machinist-for-factories.md;;relacion;Superseded by [ADR 0015](0015-using-factory-bot-for-factories.md);;;;;;;supersedes;0015-using-factory-bot-for-factories.md;0002-using-machinist-for-factories.md;
+cloudfoundry/cloud_controller_ng;0002-using-machinist-for-factories.md;;contexto;[machinist][] is a ruby library that makes it easy to create objects for use in test.;;;;;;;;;;
+cloudfoundry/cloud_controller_ng;0002-using-machinist-for-factories.md;;decision;We have reverted the conversion commits, remaining with machinist.;Remain with machinist and revert conversion to factory_bot;;;;;;;;;
+cloudfoundry/cloud_controller_ng;0002-using-machinist-for-factories.md;;consecuencia;"New team members will have to learn machinist,
+whereas rubyists would probably be familiar with factory_bot.";;;;negativa;;;;;;
+cloudfoundry/cloud_controller_ng;0002-using-machinist-for-factories.md;;consecuencia;There will no longer be a state where both machinist and factory_bot are used while converting.;;;;positiva;;;;;;
+cloudfoundry/cloud_controller_ng;0002-using-machinist-for-factories.md;;tema;;test factories;;;;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;fecha;2026-05-23;2026-05-23;;;;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;estado;Accepted (supersedes [ADR 0002](0002-using-machinist-for-factories.md));;;accepted;;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;relacion;supersedes [ADR 0002](0002-using-machinist-for-factories.md);;;;;;;supersedes;0015-using-factory-bot-for-factories.md;0002-using-machinist-for-factories.md;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;contexto;"[ADR 0002](0002-using-machinist-for-factories.md) (2019) decided to keep
+[machinist][machinist] after a partial migration to [factory_bot][factory_bot]
+hit friction with Sequel's mutual-foreign-key associations. Seven years later,
+the situation has shifted:";;;;;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;decision;Replace `machinist` with `factory_bot` as the test-data framework.;Replace machinist with factory_bot as the test-data framework;;;;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;alternativa;Replace `machinist` with `factory_bot` as the test-data framework.;Replace machinist with factory_bot as the test-data framework;1;;;;;;;;regla de la opción no listada
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;alternativa;Stay on `machinist 1.0.6`.;Stay on machinist 1.0.6;0;;;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;alternativa;Upgrade to `machinist 2.0`.;Upgrade to machinist 2.0;0;;;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;alternativa;Adopt a maintained fork of `machinist`.;Adopt a maintained fork of machinist;0;;;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;argumento;"Rejected: unmaintained upstream, dependabot
+  noise, and the risk that some future Ruby/Sequel upgrade silently breaks
+  the gem.";;;;negativa;Stay on `machinist 1.0.6`.;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;argumento;"Rejected: no Sequel adapter, no `Sham`,
+  and `make` no longer persists — the upgrade is effectively a rewrite of
+  every call site for less benefit than moving to `factory_bot`.";;;;negativa;Upgrade to `machinist 2.0`.;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;argumento;"No fork with meaningful
+  activity exists, and adopting one trades one unmaintained dependency for
+  another small one.";;;;negativa;Adopt a maintained fork of `machinist`.;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;consecuencia;"New contributors no longer need to learn `machinist` first; `factory_bot`
+  is the de-facto Ruby standard.";;;;positiva;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;consecuencia;The `machinist 1.0.6` dependency and its dependabot churn are gone.;;;;positiva;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;consecuencia;"`factory_bot` is actively maintained, so most future test-framework
+  upgrades happen via `bundle update` rather than via a custom monkey
+  patch (as `machinist_monkey_patch.rb` had to do).";;;;positiva;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;consecuencia;"Tooling that reasoned about `machinist` blueprints (e.g. spec generators,
+  custom rubocop cops) needs to be updated; none of it lived in this
+  repository.";;;;neutra;;;;;;
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;info_adicional;The patterns below are what made the 2019 friction tractable.;;;;;;;;;;criterio f: sub-decisiones técnicas como info_adicional
+cloudfoundry/cloud_controller_ng;0015-using-factory-bot-for-factories.md;;tema;;test factories;;;;;;;;;
+defenseunicorns/pepr;0011-semantic-release.md;;fecha;2024-07-17;2024-07-17;;;;;;;;;
+defenseunicorns/pepr;0011-semantic-release.md;;estado;Superseded by [22. release-please](./0022-release-please.md);;;superseded;;;;;;;
+defenseunicorns/pepr;0011-semantic-release.md;;relacion;Superseded by [22. release-please](./0022-release-please.md);;;;;;;supersedes;0022-release-please.md;0011-semantic-release.md;
+defenseunicorns/pepr;0011-semantic-release.md;;relacion;[13. Soak Testing](./0013-soak-testing.md);;;;;;;relatesTo;0011-semantic-release.md;0013-soak-testing.md;
+defenseunicorns/pepr;0011-semantic-release.md;;contexto;As described in [10. Automated Releases](./0010-automated-releases.md), Pepr is in need of a tool to help with automatic versioning of project releases.;;;;;;;;;;
+defenseunicorns/pepr;0011-semantic-release.md;;info_adicional;[10. Automated Releases](./0010-automated-releases.md);;;;;;;;;;ADR 0010 no pertenece al corpus de evaluación
+defenseunicorns/pepr;0011-semantic-release.md;;justificacion;"The balance of Pros, the Con-that-isn't-much-of-a-con, and fact that Pepr's sister project, the [Kubernetes Fluent Client (a.k.a. ""the KFC"")](https://github.com/defenseunicorns/kubernetes-fluent-client), is already using the semantic-release tool makes pulling it into Pepr an easy choice.";;;;;;;;;;
+defenseunicorns/pepr;0011-semantic-release.md;;decision;We will pull the semantic-release library into the Pepr project and use it as a core part of our development versioning & package release automation.;Use semantic-release for development versioning and package release automation;;;;;;;;;
+defenseunicorns/pepr;0011-semantic-release.md;;consecuencia;Due to the desire to maintain SLSA 3 compliance within Pepr, the actual publishing of releases (i.e. pushing to NPM) will still occur within the SLSA 3 workflow defined in [10. Automated Releases](./0010-automated-releases.md).;;;;neutra;;;;;;
+defenseunicorns/pepr;0011-semantic-release.md;;consecuencia;However, semantic-release will be used to determine the next version number, generate release notes, and create git tags for each release.;;;;positiva;;;;;;
+defenseunicorns/pepr;0011-semantic-release.md;;tema;;release automation;;;;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;fecha;2026-05-19;2026-05-19;;;;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;estado;Accepted (supersedes [11. semantic-release](./0011-semantic-release.md));;;accepted;;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;relacion;supersedes [11. semantic-release](./0011-semantic-release.md);;;;;;;supersedes;0022-release-please.md;0011-semantic-release.md;
+defenseunicorns/pepr;0022-release-please.md;;contexto;As described in [10. Automated Releases](./0010-automated-releases.md) and [11. semantic-release](./0011-semantic-release.md), Pepr uses semantic-release to automate versioning and publishing.;;;;;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;info_adicional;[10. Automated Releases](./0010-automated-releases.md);;;;;;;;;;ADR 0010 no pertenece al corpus de evaluación
+defenseunicorns/pepr;0022-release-please.md;;decision;We will replace semantic-release with release-please (v5, via `googleapis/release-please-action`) as the release automation tool for Pepr.;Replace semantic-release with release-please as the release automation tool;;;;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;alternativa;We will replace semantic-release with release-please (v5, via `googleapis/release-please-action`) as the release automation tool for Pepr.;release-please;1;;;;;;;;Opción elegida no listada explícitamente en Alternatives considered
+defenseunicorns/pepr;0022-release-please.md;;alternativa;**Keep semantic-release with a staging branch**;Keep semantic-release with a staging branch;0;;;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;argumento;Would add a pre-release flow but increases branch management complexity without the changelog preview benefits of release-please.;;;;negativa;**Keep semantic-release with a staging branch**;;;;;
+defenseunicorns/pepr;0022-release-please.md;;alternativa;**`release-type: node`**;release-type: node;0;;;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;argumento;Would auto-update `package.json` version, but breaks ~20+ files across CI, tests, and scripts that reference `pepr-0.0.0-development.tgz`.;;;;negativa;**`release-type: node`**;;;;;
+defenseunicorns/pepr;0022-release-please.md;;argumento;The cost of updating all consumers outweighs the benefit.;;;;negativa;**`release-type: node`**;;;;;
+defenseunicorns/pepr;0022-release-please.md;;info_adicional;"**`release-type: simple`** — The `node` release type would update `package.json` in the release PR, but Pepr's CI workflows, tests, and scripts depend on `package.json` having `version: ""0.0.0-development""` at build time.";;;;;;;;;;Sub-decisión / diseño clave
+defenseunicorns/pepr;0022-release-please.md;;consecuencia;The `@semantic-release/*` devDependencies are removed from `package.json`.;;;;neutra;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;consecuencia;Two new config files are added: `release-please-config.json` and `.release-please-manifest.json`.;;;;neutra;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;consecuencia;The release workflow (`.github/workflows/release.yml`) is restructured into: `tag-new-version` → `slsa` → `publish` → `build-and-publish-images` / `pack-and-push`.;;;;neutra;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;consecuencia;Merging to `main` no longer immediately releases.;;;;positiva;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;consecuencia;`package.json` remains at `0.0.0-development` in the repository.;;;;neutra;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;consecuencia;The SLSA 3 compliance workflow is preserved.;;;;positiva;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;consecuencia;"The workflow name `""Version Release""` is preserved to maintain the `workflow_run` trigger coupling with `docs.yml`.";;;;neutra;;;;;;
+defenseunicorns/pepr;0022-release-please.md;;tema;;release automation;;;;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;fecha;2022-04-07;2022-04-07;;;;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;estado;Superseded by [ADR019 Use Amazon SES](ADR019-use-amazon-ses.md);;;superseded;;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;relacion;Superseded by [ADR019 Use Amazon SES](ADR019-use-amazon-ses.md);;;;;;;supersedes;ADR019-use-amazon-ses.md;ADR002-use-govuk-notify.md;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;contexto;The initial delivery mechanism of GOV.UK Forms submissions will be via email to the form processors. Additionally, to begin with we will be tackling more simple forms, notably ones without additional supporting documents being required on submission (e.g. attaching a photo).;;;;;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;decision;We have decided to use GOV.UK Notify to send emails to our users for the following reasons;Use GOV.UK Notify to send emails to users;;;;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;justificacion;- It's readily used within government;;;;;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;justificacion;- It has the features we require for early on in our private beta;;;;;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;justificacion;- Easy to integrate with;;;;;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;consecuencia;As a result of this decision, we will need to create a live GOV.UK Notify account and then in the future we can integrate with this to send our emails.;;;;neutra;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;consecuencia;GOV.UK Notify does not support email attachments, we will need to consider how best manage file uploads and whether or not direct email attachments will be required when those forms are being worked on for the platform.;;;;negativa;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;consecuencia;GOV.UK Notify does not support adding reply-to email addresses over the API, though you can specify them per email if they've been added in the web UI.;;;;negativa;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;consecuencia;Data sent in the emails will be stored for 7 days, this should be reflected in any relevant policies.;;;;neutra;;;;;;
+govuk-forms/forms;ADR002-use-govuk-notify.md;;tema;;email delivery;;;;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;fecha;2023-02-27;2023-02-27;;;;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;estado;Superseded by ADR025;;;superseded;;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;relacion;Superseded by ADR025;;;;;;;supersedes;ADR025-remove-papertrail.md;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;contexto;We need way to audit changes to database records to identify what has changed and who made those changes.;;;;;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;decision;Add [PaperTrail](https://github.com/paper-trail-gem/paper_trail) as part of draft/live work so we can start recording;Add PaperTrail gem for auditing and record backup;;;;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;We will be able to identify very easily what attribute on a specific model changed, when it changed and who changed it.;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;By setting it up now, we can double check the data that's being collected and tweak it before surfacing it to our users.;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;We already know that we will need to do some additional work to identify who made the changes as we don't record that now as;;;;negativa;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- We can identify exactly what has changed and when it was changed.;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- We can restore from a specific version of Form/Page.;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- PaperTrail adds call back into all the crud actions create/update/delete so its easy to track those events;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- PaperTrail also accepts custom events an can be manually triggered;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- It's really easy to tell PaperTrail to track a model by including `has :papertrail` to the model that you would like to;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- PaperTrail is very customisable and used a lot within the Rails community for auditing/tracking;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- When we come to versioning and surfacing versions to our users we will already have some details to display;;;;positiva;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- Currently we don't have a means of passing users details between forms-admin and forms-runner.;;;;negativa;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;consecuencia;- Difficult to link associations records together but if we record both Form/Pages, we should at least be able to restore;;;;negativa;;;;;;
+govuk-forms/forms;ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md;;tema;;record auditing;;;;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;fecha;2023-03-27;2023-03-27;;;;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;estado;Accepted;;;accepted;;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;contexto;In [ADR002 Use GOV.UK Notify](ADR002-use-govuk-notify.md) we recognised that;;;;;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;justificacion;Amazon Simple Email Service (SES) addresses the Attachments, Formatting and Security issues outlined above.;;;;;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;justificacion;GOV.UK Forms is in the process of being migrated onto AWS, so using Amazon SES is the obvious choice.;;;;;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;justificacion;GOV.UK Notify uses Amazon SES to send emails, so there is already knowledge and experience within GDS on how to integrate with it.;;;;;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;decision;Use [Amazon SES](https://aws.amazon.com/ses/) directly instead of GOV.UK Notify for sending emails to form processing teams.;Use Amazon SES directly instead of GOV.UK Notify for sending emails to form processing teams;;;;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;consecuencia;* emails sent to processing teams will go via Amazon SES. This includes:;;;;neutra;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;consecuencia;* A `from` email address needs to be chosen and DNS needs to be configured by following the guidance to [Set up government email services securely;;;;neutra;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;consecuencia;* An email template will need to be created;;;;neutra;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;consecuencia;* GOV.UK Forms doesn't yet send email confirmations to members of the public who have completed forms. If / when this functionality is added, we need to decide if GOV.UK Notify is the most appropriate option.;;;;neutra;;;;;;
+govuk-forms/forms;ADR019-use-amazon-ses.md;;tema;;email delivery;;;;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;fecha;2024-02-01;2024-02-01;;;;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;estado;> Accepted;;;accepted;;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;contexto;Previously we added [PaperTrail](ADR013-use-paper-trail-gem-for-auditing-and-record-backups.md) with the intention to support reinstating from previous versions. We are not using it for that at all and we are not certain we're using it for the right models. Note that the previous ADR was added over a year ago.;;;;;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;justificacion;We are not using it for that at all and we are not certain we're using it for the right models.;;;;;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;justificacion;Until we have a need for versioning, we should remove it from our code base to reduce complexity and code rot.;;;;;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;info_adicional;We can easily re-add Papertrail when we get to implementing versioning.;;;;;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;decision;Remove Papertrail and clean up our code and database.;Remove Papertrail and clean up code and database;;;;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;consecuencia;We will not be able to use PaperTrail to change a form from the `live_with_draft` state to the `live` state.;;;;negativa;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;consecuencia;We will not be able to use PaperTrail for audit purposes.;;;;negativa;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;consecuencia;We will need to implement a different way of determining if a user has been upgraded from a trial account to a full account. We currently check versions of a user and display a banner to them on their next login.;;;;negativa;;;;;;
+govuk-forms/forms;ADR025-remove-papertrail.md;;tema;;record auditing;;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;contexto;We already had a service written in JavaScript & TypeScript run with Node.js.;;;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;alternativa;Do nothing: continue using Node.js.;Do nothing: continue using Node.js.;0;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;alternativa;Use Go: a native, simple language we already have a pretty vast amount of experience with.;Use Go: a native, simple language we already have a pretty vast amount of experience with.;1;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;alternativa;Use Rust: a native, complex language that is very, very powerful and has a great ecosystem with strong typing, however is hard to hire for and has little adoption internally.;Use Rust: a native, complex language that is very, very powerful and has a great ecosystem with strong typing, however is hard to hire for and has little adoption internally.;0;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;alternativa;Use Zig: a very new language with little adoption and a small ecosystem, but is close-to-the-metal, and quite similar to C.;Use Zig: a very new language with little adoption and a small ecosystem, but is close-to-the-metal, and quite similar to C.;0;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;decision;We're going for Go:;Use Go;;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;justificacion;We want to adopt features in Linux such as Linux namespaces, which won't work in Node.js.;;;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;justificacion;"We want to continue the service's maintenance without being burdened by it ourselves; the service should be possible to move around. This excludes languages like Rust and Zig.";;;;;;;;;;
+grafana/grafana-image-renderer;0001-language.md;;tema;;programming language;;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;contexto;We need a way to communicate logs with our observability platform.;;;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;alternativa;"Do nothing: don't log; just be a silent black box.";"Do nothing: don't log; just be a silent black box.";0;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;alternativa;Log to stdout: let some other application deal with collecting the logs for us.;Log to stdout: let some other application deal with collecting the logs for us.;1;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;alternativa;Push to OTLP: support standard OpenTelemetry collectors.;Push to OTLP: support standard OpenTelemetry collectors.;0;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;decision;We're going for logging to stdout:;Log to stdout;;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;justificacion;We want to know what's going on: this rules out not logging anything.;;;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;justificacion;We don't want to take on scope that is not necessary.;;;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;justificacion;The ecosystem for scraping logs from platforms like Docker, systemd journalling, and Kubernetes are all very mature, so we'd be reinventing the wheel by pushing ourselves.;;;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;justificacion;If we choose pushing, we would not support the likes of systemd journalling or setups that don't use centralised logging solutions.;;;;;;;;;;
+grafana/grafana-image-renderer;0002-logs.md;;tema;;logging;;;;;;;;;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;fecha;2019-05-13, updated 2023-02-05 (Python version clarification);2023-02-05;;;;;;;;;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;estado;Superseded by [ADR-0020](./0020-minimum-supported-python-version.md);;;superseded;;;;;;;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;relacion;Superseded by [ADR-0020](./0020-minimum-supported-python-version.md);;;;;;;supersedes;0020-minimum-supported-python-version.md;0002-minimum-supported-python-version.md;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;contexto;Home Assistant currently sets the minimum Python requirement to the penultimate minor Python version released upstream.;;;;;;;;;;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;decision;Home Assistant will try to support the latest two released minor upstream Python versions.;Support the latest two released minor upstream Python versions;;;;;;;;;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;consecuencia;- June 1, 2019: Deprecate Python 3.5;;;;neutra;;;;;;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;consecuencia;- August 1, 2019: Adopt that Home Assistant will support the latest 2 minor releases of Python. This means that we drop support for Python 3.5.;;;;neutra;;;;;;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;consecuencia;We have three installation methods that are based on Docker containers (Home Assistant OS, Container, and Supervised), which are maintained and kept up to date by the Home Assistant project.;;;;neutra;;;;;;
+home-assistant/architecture;0002-minimum-supported-python-version.md;;tema;;python version support;;;;;;;;;
+home-assistant/architecture;0020-minimum-supported-python-version.md;;fecha;2023-05-29;2023-05-29;;;;;;;;;
+home-assistant/architecture;0020-minimum-supported-python-version.md;;relacion;Replaces: [ADR-0002](./0002-minimum-supported-python-version.md);;;;;;;supersedes;0020-minimum-supported-python-version.md;0002-minimum-supported-python-version.md;
+home-assistant/architecture;0020-minimum-supported-python-version.md;;estado;Accepted;;;accepted;;;;;;;
+home-assistant/architecture;0020-minimum-supported-python-version.md;;contexto;Home Assistant currently sets the minimum Python requirement to the penultimate minor Python version released upstream.;;;;;;;;;;
+home-assistant/architecture;0020-minimum-supported-python-version.md;;decision;Home Assistant supports a single minor version of Python at a time, with the goal of supporting the latest minor upstream Python version.;Support a single minor version of Python at a time, with the goal of supporting the latest minor upstream Python version;;;;;;;;;
+home-assistant/architecture;0020-minimum-supported-python-version.md;;consecuencia;We have two installation methods that are based on Docker containers (Home Assistant OS and Container), which are maintained and kept up to date by the Home Assistant project.;;;;neutra;;;;;;
+home-assistant/architecture;0020-minimum-supported-python-version.md;;tema;;python version support;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;estado;accepted;;;accepted;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;participante;@relequestual @gregsdennis, @jdesrosiers, @karenetheridge;;;;;;decision-maker;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;fecha;2022-05-19;2022-05-19;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;contexto;"When we changed the specification to use annotations as the context in which
+some keywords behave, we included a clause that allowed implementations which
+didn't use annotations to optimize the processing of `additionalProperties` in
+another way which produces the same effect as the prior behaviour. This section
+created an ambiguity in terms of the resulting output format, but not
+validation.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;problema;"We needed to decide on how to proceed for the patch release of the 2020-12
+version of the specification.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;driver;"The ""patch release"" should not change anything functionally";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;driver;"Annotations as they are, are confusing to users, implementers, and
+  specification editors alike";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;driver;Patch release is behind schedule;;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;driver;There are currently no tests for the output format;;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;driver;"It's hard to see any immediate consensus on changing the annotation based
+  behaviour";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;alternativa;"[Leaving it ""as is"" and do nothing](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1413777)";"Leaving it ""as is"" and do nothing";0;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;alternativa;"[Pick one](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1416683)
+  of the behaviours";Pick one of the behaviours;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;alternativa;[Revert back to draft-07 behaviour](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1453723);Revert back to draft-07 behaviour;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;alternativa;"[Reinterpret how we understand annotation collection](https://github.com/json-schema-org/json-schema-spec/issues/1172#issuecomment-1049686478)
+  to allow reading annotations within the same schema object regardless of
+  assertion results";Reinterpret how we understand annotation collection to allow reading annotations within the same schema object regardless of assertion results;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;alternativa;[Acknowledge and accept that two approaches and results are allowable](https://github.com/json-schema-org/community/issues/161#issue-1173742930);Acknowledge and accept that two approaches and results are allowable;1;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;alternativa;"Redefine annotation collection behaviour and/or how `additionalProperties`
+  works";Redefine annotation collection behaviour and/or how additionalProperties works;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;decision;"Chosen option: ""Acknowledge and accept that two approaches and results are
+allowable""";Acknowledge and accept that two approaches and results are allowable;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;justificacion;"Leaving it ""as is"" will continue to cause confusion";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;justificacion;The change is non-functional which is required for the patch release;;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;justificacion;The patch release is behind schedule;;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;justificacion;Finding consensus of other solutions proved to be difficult;;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;justificacion;"There's no test suite for the output format, so it's not easy to see
+  unintended consequences of a functional change";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;justificacion;"We need to properly re-evaluate annotation collection and how annotations are
+  used by other keywords";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;consecuencia;Patch release can move forward;;;;positiva;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;consecuencia;Validation result is not impacted;;;;positiva;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;consecuencia;Confusion is at least seen and acknowledged;;;;positiva;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;consecuencia;Implementations which pick either approach are seen to be compliant;;;;positiva;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;consecuencia;May have an impact for downstream tools which process full output data;;;;negativa;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;consecuencia;"A test suite (not yet developed) which covers this situation needs to allow
+  for multiple valid answers";;;;negativa;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;argumento;Good, because no functional change;;;;positiva;"[Leaving it ""as is"" and do nothing](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1413777)";;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;argumento;Good, because no impact on downstream tooling;;;;positiva;"[Leaving it ""as is"" and do nothing](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1413777)";;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;argumento;Bad, because leaves a known ambiguity in the specification;;;;negativa;"[Leaving it ""as is"" and do nothing](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1413777)";;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;argumento;Good, because ambiguity is removed;;;;positiva;"[Pick one](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1416683)
+  of the behaviours";;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;argumento;Good, because not many tools will be effected;;;;positiva;"[Pick one](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1416683)
+  of the behaviours";;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;argumento;"Bad, because it can be seen as a functional change (not really allowed for the
+  patch release)";;;;negativa;"[Pick one](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1416683)
+  of the behaviours";;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;argumento;Bad, because it can break existing implementations and downstream tools;;;;negativa;"[Pick one](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1416683)
+  of the behaviours";;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;argumento;Bad, because without a test suite it's hard to see unexpected consequences;;;;negativa;"[Pick one](https://github.com/json-schema-org/community/discussions/57#discussioncomment-1416683)
+  of the behaviours";;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;info_adicional;Issue: [Ambiguous behaviour of additionalProperties when invalid](https://github.com/json-schema-org/json-schema-spec/issues/1172);;;;;;;;;;
+json-schema-org/json-schema-spec;2022-04-08-cref-for-ambiguity-and-fix-later-gh-spec-issue-1172.md;;tema;;additionalproperties behaviour;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;estado;accepted;;;accepted;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;participante;@jdesrosiers @relequestual @awwright @handrews @gregsdennis;;;;;;decision-maker;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;fecha;2022-09-27;2022-09-27;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;contexto;"Currently JSON Schema loosely follows the IETF Internet-Draft (I-D) process for
+spec development and releases but isn't associated with any IETF working group.
+JSON Schema is an individual draft. That means it isn't on a standards track
+with IETF and IETF is not involved nor supports the spec in any way other than
+hosting the canonical version of our I-Ds. Our perceived involvement with IETF
+causes confusion and misunderstanding within our community in the cases where
+our practices and the realities of our situation deviate from a typical IETF
+I-D lifecycle. The thing that makes our situation different than a typical
+I-D is that our ""drafts"" are intended for use in production.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;driver;"IETF's draft versioning system doesn't work for JSON Schema and we stopped
+  using it to version our releases a while ago.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;driver;"The IETF process is optimized for working on a draft until it's done and then
+  disbanding.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;driver;"Since the project resumed activity after the gap following draft-04, every one
+  of our releases is expected to be used in production and will be depended on
+  for many years forward.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;driver;"Under IETF, JSON Schema fits under the category of ""draft"".";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;driver;"Several members of the JSON Schema team have interacted with JSON-related IETF
+  working groups.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;alternativa;"Continue to submit I-Ds, while using our customized process with no intention
+   of pursing standards track RFC status.";Continue to submit I-Ds, while using our customized process with no intention of pursing standards track RFC status;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;alternativa;"Go all-in with IETF and pursue a standards track RFC with the IETF. The
+   approach would be to describe the essential characteristics of evaluating a
+   JSON Schema: the keywords that everybody is guaranteed to support, and any
+   extension mechanisms.";Go all-in with IETF and pursue a standards track RFC with the IETF;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;alternativa;Join W3C and pursue a standards track with them using their process.;Join W3C and pursue a standards track with them using their process;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;alternativa;"Decouple completely from any standards organization and come up with our own
+   specification development lifecycle (SDLC) model inspired by well established
+   projects with an SDLC that more closely meets our needs.";Decouple completely from any standards organization and come up with our own specification development lifecycle (SDLC) model;1;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;decision;"Our decision is to go with Option 4 and decouple from standards organizations
+that don't fit our needs.";Go with Option 4 and decouple completely from standards organizations that do not fit our needs;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;justificacion;"Although we don't have a replacement solution in place yet, we are confident
+that continuing to abuse the IETF I-D process or conforming to a standards
+organization process that doesn't fit our needs is not the way to go.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;info_adicional;"However, we still plan to use the IETF process to register the media types
+defined by JSON Schema with IANA.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;info_adicional;"The decision to not use IETF applies only to the main specification documents
+and not necessarily supporting components we have defined or will define in the
+future.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;consecuencia;"Decoupling from IETF allows us to distance ourselves from the assumptions that
+  people make about JSON Schema because they assume it works like a typical I-D.";;;;positiva;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;consecuencia;"Decoupling from IETF allows us to customize our SDLC model to what works best
+  for JSON Schema.";;;;positiva;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;consecuencia;"If we don't go the standardization route with IETF or W3C, we lose access to
+  their expert review process.";;;;negativa;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;consecuencia;"Not being associated with a recognized standards organization such as IETF,
+  W3C, or IEEE reduces the credibility of JSON Schema in the eyes of some.";;;;negativa;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;consecuencia;"One of the benefits of an RFC is other standards can normatively reference it,
+  and use JSON Schema to define their JSON-based syntaxes.";;;;negativa;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;consecuencia;"Defining our own SDLC process will be a lot of work and none of us have
+  expertise in defining such a process.";;;;negativa;;;;;;
+json-schema-org/json-schema-spec;2022-09-decouple-from-ietf.md;;tema;;specification development process;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;estado;accepted;;;accepted;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;participante;@jdesrosiers @relequestual @awwright @handrews @gregsdennis;;;;;;decision-maker;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;fecha;2022-11-02;2022-11-02;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;contexto;"We've chosen to decouple our process from IETF, so we need to choose a new
+specification development process to replace it.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;driver;"Dropping the ""draft"" label is an important driver of this change.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;driver;The community wants a stable version of JSON Schema.;;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;driver;"There is a need for JSON Schema to continue to evolve to meet evolving
+  needs.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;driver;"There is a demand for custom keywords/vocabularies/dialects and we want to
+  continue to support those use cases.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;driver;"There is a need to ease the burden of implementations supporting multiple
+  versions of JSON Schema.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;alternativa;Option 1 - TC-39 Inspired;Option 1 - TC-39 Inspired;1;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;alternativa;Option 2 - IETF Inspired;Option 2 - IETF Inspired;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;alternativa;Option 3 - Minimal Change;Option 3 - Minimal Change;0;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;decision;"The decision is to go with Option 1 while leaving discussion open for aspects of
+Option 2 that could be adopted within the constraints of Option 1.";Go with Option 1 (TC-39 Inspired) while leaving discussion open for aspects of Option 2 that could be adopted within the constraints of Option 1;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;justificacion;"Option 2 uses an immutable spec where each release replaces the last while
+Option 1 uses a mutable spec. The outcome of having only one current version of
+the spec is achieved with either option, but the mutable spec allows us to
+remove some unnecessary roadblocks in our development processes and allows us to
+release a stable spec much sooner.";;;;;;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;argumento;"Having a mutable spec allows us to make clarifications and bug fixes immediately
+rather than having to wait months or years for the next release to go out.";;;;positiva;Option 1 - TC-39 Inspired;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;argumento;"The downside of a mutable spec is that it can be more difficult for implementers
+and users to track when changes happen.";;;;negativa;Option 1 - TC-39 Inspired;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;argumento;"The benefit of this approach is that it's compatible with the IETF process
+without imposing some of the constraints and perception issues that we had with
+our previous process.";;;;positiva;Option 2 - IETF Inspired;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;argumento;"The main downside of this approach compared to Option 1 is that it will likely
+take quite a while to get to a stable release.";;;;negativa;Option 2 - IETF Inspired;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;argumento;"The benefit of this solution is that we don't have the overhead of defining
+and/or learning a new process.";;;;positiva;Option 3 - Minimal Change;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;argumento;"The problem with this approach is that it doesn't solve the problem
+with the ""draft"" label and doesn't provide the stability the community is
+looking for.";;;;negativa;Option 3 - Minimal Change;;;;;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;relacion;"<https://github.com/jdesrosiers/json-schema-spec/blob/main/adr/2022-09-decouple-from-ietf.md>
+  \- The ADR for the decision to decouple from IETF";;;;;;;relatesTo;2022-11-stable-spec.md;2022-09-decouple-from-ietf.md;
+json-schema-org/json-schema-spec;2022-11-stable-spec.md;;tema;;specification development process;;;;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;fecha;Last Updated: 2023-09-29;2023-09-29;;;;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;estado;Replaced;;;superseded;;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;relacion;Superceded by [ADR-0009](./0009-pipeline-service-via-operator.md);;;;;;;supersedes;0009-pipeline-service-via-operator.md;0001-pipeline-service-phase-1.md;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;contexto;App Studio initially ran on a single cluster and provisioned [Tekton](https://tekton.dev) controllers.;;;;;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;decision;Tekton APIs and services will be provided through a separate, independent service - Pipeline Service.;Provide Tekton APIs and services through a separate, independent Pipeline Service;;;;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;consecuencia;Other services use an APIBinding to execute `PipelineRuns` (and access Tekton APIs) in kcp.;;;;neutra;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;consecuencia;`TaskRun` objects cannot be synced to KCP.;;;;negativa;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;consecuencia;Workload clusters for Pipeline Service need to be directly managed by the Pipeline Service team.;;;;negativa;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;consecuencia;Pipelines as Code (PaC) needs a separate ingress and service configured on KCP, which forwards traffic to PaC on the workload cluster.;;;;neutra;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;consecuencia;Tekton Results can only be accessed on workload clusters.;;;;negativa;;;;;;
+konflux-ci/architecture;0001-pipeline-service-phase-1.md;;tema;;pipeline service deployment;;;;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;fecha;Last Updated: 2023-09-29;2023-09-29;;;;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;estado;Implemented;;;accepted;;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;relacion;"supersedes: [""0001""]";;;;;;;supersedes;0009-pipeline-service-via-operator.md;0001-pipeline-service-phase-1.md;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;relacion;More on SprayProxy [here](0031-sprayproxy.md).;;;;;;;relatesTo;0009-pipeline-service-via-operator.md;0031-sprayproxy.md;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;contexto;kcp is no longer being used as a control plane for Konflux.;;;;;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;decision;All Tekton APIs will be provided using the stock OpenShift Pipelines operator (OSP).;Provide all Tekton APIs using the stock OpenShift Pipelines operator (OSP);;;;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;consecuencia;Tekton Triggers should be disabled in Konflux using the appropriate operator configuration.;;;;neutra;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;consecuencia;The Tekton Pruner needs to be disabled in Konflux using the appropriate operator configuration.;;;;neutra;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;consecuencia;Pipelines as Code should use an appropriate URL to HAC when interacting with SCM services, such as the GitHub [Checks API](https://docs.github.com/en/rest/guides/getting-started-with-the-checks-api?apiVersion=2022-11-28).;;;;neutra;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;consecuencia;Changes to Pipeline components need to be baked into the operator and built rapidly.;;;;negativa;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;consecuencia;"Hot fixes need to be provided on a ""roll forward"" basis.";;;;negativa;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;consecuencia;The version of the deployed operator needs to be configurable via ArgoCD.;;;;neutra;;;;;;
+konflux-ci/architecture;0009-pipeline-service-via-operator.md;;tema;;pipeline service deployment;;;;;;;;;
+konflux-ci/architecture;0031-sprayproxy.md;;fecha;Created: 2023-10-24;2023-10-24;;;;;;;;;
+konflux-ci/architecture;0031-sprayproxy.md;;estado;Replaced;;;superseded;;;;;;;
+konflux-ci/architecture;0031-sprayproxy.md;;relacion;Superseded by [ADR-0039 Workspace Deprecation](0039-workspace-deprecation.html);;;;;;;supersedes;0039-workspace-deprecation.md;0031-sprayproxy.md;
+konflux-ci/architecture;0031-sprayproxy.md;;contexto;Konflux has multiple member (backend) clusters.;;;;;;;;;;
+konflux-ci/architecture;0031-sprayproxy.md;;problema;We need to forward those requests to multiple clusters.;;;;;;;;;;
+konflux-ci/architecture;0031-sprayproxy.md;;decision;Deploy a service (`Sprayproxy`) on the Konflux host (frontend) clusters.;Deploy Sprayproxy on Konflux host clusters to forward webhook requests to multiple member clusters;;;;;;;;;
+konflux-ci/architecture;0031-sprayproxy.md;;consecuencia;Each Konflux customer is onboarded to one cluster which means a pipeline on that particular cluster will be triggered as a result of the request.;;;;negativa;;;;;;
+konflux-ci/architecture;0031-sprayproxy.md;;consecuencia;Sprayproxy performs the same type of request verification as does PaC.;;;;neutra;;;;;;
+konflux-ci/architecture;0031-sprayproxy.md;;tema;;multi-cluster architecture;;;;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;fecha;* Date: 2024-09-22;2024-09-22;;;;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;estado;Implemented;;;accepted;;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;relacion;Supersedes [ADR 31. Sprayproxy](0031-sprayproxy.html);;;;;;;supersedes;0039-workspace-deprecation.md;0031-sprayproxy.md;
+konflux-ci/architecture;0039-workspace-deprecation.md;;contexto;The purpose of this ADR is to revisit the workspace concept, understand the purpose of it, and offer an alternative implementation based on native Kubernetes APIs and other successful cloud native open source projects.;;;;;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;decision;We will remove the Workspace abstraction from Konflux and use standard Kubernetes namespaces directly for providing a place for users to run their pipelines and store their configurations and secrets.;Remove the Workspace abstraction from Konflux and use standard Kubernetes namespaces directly;;;;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;consecuencia;By removing the Workspace abstraction, and delegating namespace management tasks to other open source tools, the Konflux developers will have more attention for developing features related to to Konflux' core mission.;;;;positiva;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;consecuencia;Operating Konflux will become easier for users who already familiar with Kubernetes built in resources such as namespaces.;;;;positiva;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;consecuencia;Konflux operators (people who run Konflux) can use their preferred way to manage namespaces on their clusters without the need to learn about a new concept (they might already use tools such as `ArgoCD`, `Kyverno`, `Gatekeepr`), or writing code for extending the Workspace abstraction.;;;;positiva;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;consecuencia;Konflux integrates with other open source cloud native tools, which can improve Konflux fit in the the cloud native apps ecosystem.;;;;positiva;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;consecuencia;Konflux doesn't have a dependency on [kubesaw].;;;;positiva;;;;;;
+konflux-ci/architecture;0039-workspace-deprecation.md;;tema;;multi-cluster architecture;;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;fecha;2019-01-30;2019-01-30;;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;estado;Accepted;;;accepted;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;tema;;secrets management;;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;contexto;The recommended way of managing application config needed at runtime on the cloud platform is to use Kubernetes secrets. These can be created manually using kubectl on the command line to apply config files, or as part of a deployment process.;;;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;decision;We will keep the Kubernetes secrets definitions which are related to our applications in the public application repos, encrypted with git-crypt.;Keep the Kubernetes secrets definitions related to applications in public application repos, encrypted with git-crypt;;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;alternativa;We will keep the Kubernetes secrets definitions which are related to our applications in the public application repos, encrypted with git-crypt.;Keep Kubernetes secrets definitions in public application repos, encrypted with git-crypt;1;;;;;;;;regla de la opción no listada
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;alternativa;separating out secrets into a private repo, using git-crypt there instead.;;0;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;alternativa;creating Kubernetes secrets manually from the command line, using config files committed in the application repo without secret values or encryption - so the secret values would be generated as needed and only stored in the relevant namespace.;;0;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;alternativa;storing secret values in CircleCI envvars, to be used when creating Kubernetes secrets during deployment, using templating in our secrets files.;;0;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;alternativa;using another secrets store to manage our secrets, probably instead of using Kubernetes secrets.;;0;;;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;argumento;This would increase the likelihood of us not updating the config when it's needed, leading to production outages.;;;;negativa;separating out secrets into a private repo, using git-crypt there instead.;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;argumento;This would mean that our Kubernetes secrets could not be deployed as part of our automated pipeline but would need to be manually updated, and the manual workflow for updating a single value in a secret with multiple data values would be more complex.;;;;negativa;creating Kubernetes secrets manually from the command line, using config files committed in the application repo without secret values or encryption - so the secret values would be generated as needed and only stored in the relevant namespace.;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;argumento;We would need to be careful to not accidentally commit the values in the secrets files after deploying them.;;;;negativa;creating Kubernetes secrets manually from the command line, using config files committed in the application repo without secret values or encryption - so the secret values would be generated as needed and only stored in the relevant namespace.;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;argumento;CircleCI has no concept of environments (all envvars for a project are available to all jobs) so all of our test and build steps would have access to production secrets, and we would need to define an approach to namespacing CircleCI envvars for different environments.;;;;negativa;storing secret values in CircleCI envvars, to be used when creating Kubernetes secrets during deployment, using templating in our secrets files.;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;argumento;Even so, envvars needed for running tests, building and pushing images, running deployments and running applications in different environments would all live together in one list, which would make that list more confusing than it already is.;;;;negativa;storing secret values in CircleCI envvars, to be used when creating Kubernetes secrets during deployment, using templating in our secrets files.;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;argumento;This would add another external dependency for our applications and would have the same challenges around either managing secrets values manually (thereby losing the ability to automate processes) or finding somewhere to manage version-controlled secrets from, and having another place to coordinate changes to required config with application deploys.;;;;negativa;using another secrets store to manage our secrets, probably instead of using Kubernetes secrets.;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;argumento;It could also introduce another system for the team to authenticate with in order to manage secrets.;;;;negativa;using another secrets store to manage our secrets, probably instead of using Kubernetes secrets.;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;info_adicional;We will only add team members who need access to production secrets to the git-crypt setup. The only exception to this is our CircleCI deployment jobs which need to decrypt the secrets to deploy them.;;;;;;;;;;sub-decisión
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;info_adicional;We will define a standard for creating and managing GPG keys and only use keys with the git-crypt setup which meet that standard.;;;;;;;;;;sub-decisión
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;info_adicional;We will set up pre-commit hooks on our repos which contain encrypted secrets to help us use git-crypt well.;;;;;;;;;;sub-decisión
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;info_adicional;We will agree processes for revoking credentials with other relevant teams in case they are accidentally exposed.;;;;;;;;;;sub-decisión
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;info_adicional;If another standard way of managing secrets for applications running on the cloud platform is developed, we will consider using that instead.;;;;;;;;;;revisit trigger
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;consecuencia;We will have fewer places to manage config needed by our applications in production, making it less likely that we forget to make or apply a required config change and so reducing the likelihood of breaking production.;;;;positiva;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;consecuencia;Our production config will be entirely managed in code, making it easier to rebuild environments if we need to.;;;;positiva;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;consecuencia;We will still need to be careful to not commit secrets in unencrypted files in our application repos, or to rename files containing secrets without also updating the corresponding git-crypt config (although pre-commit hooks can help us with this).;;;;negativa;;;;;;
+ministryofjustice/offender-management-architecture-decisions;0019-manage-runtime-secrets-with-git-crypt.md;;consecuencia;We need to remain aware that git-crypt does not fully support removing users who no longer need access, and that in any case secrets should be rotated if possible after someone has left the team.;;;;negativa;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;contexto;React Router historically maintained a framework-agnostic layer to support multiple UI frameworks. Since we no longer support other frameworks, we can simplify our type hierarchy by removing this abstraction.;;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;problema;The two-layer structure adds complexity:;;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;tema;;route types;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;decision;**Selected Approach**: Rename and Merge (Alternative 1, now main proposal);Rename and merge the agnostic types into primary React-aware types, removing the agnostic layer;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;alternativa;Approach: Rename and Merge (Alternative 1);Rename and Merge;1;;;;;;;;Promovida a propuesta principal desde Alternative 1
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;alternativa;Move all types f2: In-Place Consolidation with Aliases;In-Place Consolidation with Aliases;0;;;;;;;;Texto original con errata de edición en el documento
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;alternativa;Alternative 3but make React types standalone (not extending):;Make React types standalone;0;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;alternativa;Alternative 3: Gradual Deprecation Path;Gradual Deprecation Path;0;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;argumento;**Pros**: Gradual migration path with deprecated aliases;;;;positiva;Move all types f2: In-Place Consolidation with Aliases;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;argumento;"**Cons**: Keeps confusing ""Agnostic"" naming, unnecessary since types aren't exported";;;;negativa;Move all types f2: In-Place Consolidation with Aliases;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;argumento;**Pros**: Minimal code changes;;;;positiva;Alternative 3but make React types standalone (not extending):;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;argumento;**Cons**: Doesn't reduce duplication, doesn't achieve goal;;;;negativa;Alternative 3but make React types standalone (not extending):;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;argumento;**Pros**: Maximum safety, clear migration path;;;;positiva;Alternative 3: Gradual Deprecation Path;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;argumento;**Cons**: Temporary duplication, longer timeline, unnecessary complexity;;;;negativa;Alternative 3: Gradual Deprecation Path;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;justificacion;1. ✅ Achieves goal of removing agnostic layer completely;;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;justificacion;2. ✅ **Non-breaking** - `Agnostic*` types are not in public API;;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;justificacion;"3. ✅ Cleaner - removes confusing ""Agnostic"" prefix entirely";;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;justificacion;4. ✅ Simpler - no deprecated aliases needed since types aren't exported;;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;justificacion;5. ✅ Single atomic change is easier to review and test;;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;justificacion;6. ✅ Types live in one logical place (`utils.ts`);;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;justificacion;7. ✅ Reduces ~70 lines of duplicate type definitions in `context.ts`;;;;;;;;;;
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;consecuencia;Accidentally changing public API behavior;;;;negativa;;;;;;Riesgo anotado como consecuencia negativa según criterio (o)
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;consecuencia;**Risk**: Type inference changes in complex generic scenarios;;;;negativa;;;;;;Riesgo anotado como consecuencia negativa según criterio (o)
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;consecuencia;**Risk**: Complex merge conflicts if done across multiple PRs;;;;negativa;;;;;;Riesgo anotado como consecuencia negativa según criterio (o)
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;consecuencia;**Risk**: Missing some `Agnostic*` type references in large codebase;;;;negativa;;;;;;Riesgo anotado como consecuencia negativa según criterio (o)
+remix-run/react-router;0016-plan-remove-agnostic-types.md;;info_adicional;After this refactoring:;Follow-up work after refactoring;;;;;;;;;Sección Follow-up anotada como info_adicional según criterio (i)
