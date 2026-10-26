@@ -1,12 +1,26 @@
 # `Prototipo/pipeline.py` — pipeline de construcción del grafo (A5 + A6)
 
-**Qué es en la tesis.** El sistema propuesto, etapa de construcción. La planificación (§5) lo define como un pipeline **secuencial determinista de cuatro nodos**, no un orquestador dinámico: (1) extracción de evidencia y alternativas → (2) identificación de la decisión y sus relaciones → (3) escritura en el grafo → (4) validación, con un único ciclo de reintento acotado (máximo 3) entre validación y extracción, siguiendo Reflexion (Shinn et al.). Implementado con LangGraph sobre Qwen3-4B-Instruct, que escribe mediante **llamadas a funciones con esquema fijo**.
+**Qué es en la tesis.** El sistema propuesto, etapa de construcción. Es un pipeline **secuencial determinista** en LangGraph, no un orquestador dinámico, sobre Qwen3-4B-Instruct, que escribe mediante **llamadas a funciones con esquema fijo**. Desde el 2026-10-25 sigue la estructura de **KGGen** (Mo et al., 2025, §4.1): primero se extraen las **entidades** a partir del texto y después las **relaciones** a partir del texto y de la lista de entidades. Entre los dos pasos, el código **ancla** cada entidad al texto del ADR, como el Grounder de ODKE+. Al final, un validador decide si hay que **corregir** (reintento acotado a 3, patrón Reflexion).
+
+**Diferencia con la planificación.** La planificación (§5, fase 3) describe 4 nodos: extracción de evidencia y alternativas, identificación de la decisión y sus relaciones, escritura y validación. El pipeline tiene 6 nodos LangGraph:
+- Los dos primeros pasos siguen a KGGen al pie de la letra. La planificación ya los llamaba «análogos» a KGGen.
+- El anclaje y la corrección son nodos propios.
+
+Se eligió así porque cada pieza tiene respaldo directo en un paper:
+
+| Pieza | Paper |
+|---|---|
+| Entidades y luego relaciones | KGGen |
+| Anclaje | ODKE+ (Grounder) |
+| Corrección con retroalimentación | Reflexion |
+| Descomposición en roles | KARMA y MetaGPT |
 
 **Uso:**
 ```
 python pipeline.py --particion desarrollo              # todos los ADR de desarrollo
 python pipeline.py --particion desarrollo --limite 3   # solo los 3 primeros
 python pipeline.py --adr "repo/x|0011-contentful.md"   # uno solo
+python pipeline.py --inspeccionar "repo/x|0011-contentful.md"   # qué dejó cada nodo
 ```
 
 ---
@@ -15,587 +29,483 @@ python pipeline.py --adr "repo/x|0011-contentful.md"   # uno solo
 
 LangGraph modela un programa como un **grafo de estados**:
 
-- **Estado:** un diccionario que viaja de nodo en nodo. Aquí es la clase `Estado` (repo, texto del ADR, llamadas, filas, errores, intentos…).
-- **Nodo:** una función Python que **recibe el estado completo** y **devuelve solo las claves que cambia**. LangGraph mezcla ese diccionario parcial con el estado: cada clave devuelta **reemplaza** a la anterior (no se acumulan listas salvo que se configure). Por eso `nodo_validar` construye el historial nuevo como `historial_viejo + [entrada]` y devuelve la lista entera.
-- **Arista:** dice qué nodo va después. `add_edge(a, b)` es fija; `add_conditional_edges` llama a una función que decide el siguiente nodo según el estado.
-- **`END`:** nodo especial que termina la ejecución.
-- **`compile()`:** valida el grafo (que no haya nodos sueltos, etc.) y devuelve un objeto ejecutable con `.invoke(estado_inicial)`.
+- **Estado.** Un diccionario que viaja de nodo en nodo. Aquí es la clase `Estado`: repo, texto del ADR, entidades, relaciones, filas, errores, intentos…
+- **Nodo.** Una función Python que **recibe el estado completo** y **devuelve solo las claves que cambia**. LangGraph mezcla ese diccionario parcial con el estado, y cada clave devuelta **reemplaza** a la anterior. Por eso `nodo_validar` construye el historial como `historial_viejo + [entrada]` y devuelve la lista entera.
+- **Arista.** Dice qué nodo va después. `add_edge(a, b)` es fija; `add_conditional_edges` llama a una función que decide el siguiente nodo según el estado.
+- **`END`.** Nodo especial que termina la ejecución.
+- **`compile()`.** Valida el grafo y devuelve un objeto ejecutable con `.invoke(estado_inicial, config)`.
+- **Checkpointer.** Si se pasa a `compile()`, guarda el estado después de cada nodo (sección 15).
 
-**Por qué LangGraph y no un bucle `for` normal:** la planificación lo justifica porque el flujo de control queda **declarado** (se ve y se puede dibujar), soporta el ciclo de reintento y tiene checkpointing (guardar el estado tras cada nodo). Un bucle `while` haría lo mismo hoy, pero el grafo declarado es lo que la tesis describe y evalúa. (El checkpointing todavía no está activado; está planificado para S3.)
+Una restricción de LangGraph: **un nodo no puede llamarse igual que una clave del estado**. Por eso los nodos se llaman `extraer_entidades` y `extraer_relaciones`, y las claves `entidades` y `relaciones`.
 
-El flujo de este archivo:
+El flujo (Figura 4.1):
 
 ```
- extraer ──► decidir ──► escribir ──► validar ──┬──► END   (sin errores, o 3 intentos)
-    ▲                                           │
-    └───────────── errores y quedan intentos ───┘
+extraer_entidades ─► anclar ─► extraer_relaciones ─► escribir ─► validar ─┬─► END  (todo bien, o 3 intentos)
+                       ▲                                                   │
+                       └──────────── corregir ◄── pendientes o errores ────┘
 ```
+
+### Ejemplo que se usa en todo el documento
+
+Un ADR dice: *«Considered options: PostgreSQL, MySQL. PostgreSQL is mature. We will use PostgreSQL. Status: Accepted.»*
+
+1. **extraer_entidades.** Qwen registra:
+   - `alternative` PostgreSQL y `alternative` MySQL
+   - `argument` «PostgreSQL is mature» (positivo)
+   - `decision` «We will use PostgreSQL»
+   - `status` «Accepted»
+
+   Cada una lleva su frase copiada del texto.
+2. **anclar.** Comprueba que cada frase está en el ADR y les pone nombre: `alt1`, `alt2`, `arg1`, `dec1`, `sta1`.
+3. **extraer_relaciones.** Qwen, mirando esa lista, dice:
+   - `dec1` elige `alt1`
+   - `arg1` es de `alt1`
+   - `sta1` = accepted
+4. **escribir.** Lo pasa a las filas de la hoja y construye el grafo.
+5. **validar.** Lo revisa. Si algo está mal, **corregir** lo arregla por id. Por ejemplo, «reemplaza `dec1`» o «borra `dec2`».
 
 ---
 
-## 1. Docstring e importaciones (líneas 1–37)
+## 1. Docstring e importaciones (líneas 1–74)
 
-El docstring resume los cuatro nodos y las salidas. Importaciones relevantes:
+El docstring resume los 6 nodos, la cita de KGGen, el idioma de los prompts (inglés), las salidas y el checkpointing. Importaciones relevantes:
 
 ```python
-from typing import TypedDict
-
-import networkx as nx
+import copy
+...
+from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, StateGraph
 
 from comun import CORPUS, DATOS, TESIS, chat, manifiesto, particion, texto_adr
-```
 
-- `TypedDict`: define el tipo del estado (qué claves tiene y de qué tipo). LangGraph lo usa para saber qué claves existen.
-- `networkx`: el grafo NetworkX de la planificación.
-- `StateGraph, END`: las piezas de LangGraph explicadas arriba.
-- De `comun`: rutas, el cliente `chat` de Qwen y las funciones de corpus. `TESIS` se importa pero **no se usa** (se puede borrar).
-
-```python
 sys.path.insert(0, str(CORPUS / "anotacion"))
-from csv_a_grafo import COLUMNAS, adr_id as nodo_adr, construir  # noqa: E402
-from conformidad import VOCABULARIO, comprobar  # noqa: E402  (csv_a_grafo ya lo pone en sys.path)
+from csv_a_grafo import COLUMNAS, SIMPLES, adr_id as nodo_adr, construir  # noqa: E402
+from conformidad import VOCABULARIO, comprobar  # noqa: E402
 ```
 
-- `csv_a_grafo.py` y `conformidad.py` viven en otras carpetas, fuera de un paquete instalable. `sys.path.insert(0, carpeta)` añade la carpeta a la lista de sitios donde Python busca módulos, para poder importarlos.
-- A su vez, `csv_a_grafo.py`, al importarse, añade la carpeta del esquema v1.1 a `sys.path`; por eso la línea siguiente puede importar `conformidad` sin añadir nada más.
-- `# noqa: E402` le dice al linter que no se queje de un import que no está arriba del todo (aquí es inevitable, porque primero hay que tocar `sys.path`).
+- `copy`: para copiar una función de entidad y añadirle el parámetro `replaces` en corregir, sin tocar la original.
+- `SqliteSaver`: el checkpointer (sección 15).
+- `csv_a_grafo.py` y `conformidad.py` viven en otras carpetas. `sys.path.insert` las hace importables. Al importarse, `csv_a_grafo` añade a su vez la carpeta del esquema v1.1.
 - Qué se importa y por qué:
-  - `COLUMNAS`: las 15 columnas de la hoja de anotación.
-  - `adr_id as nodo_adr`: la función que da el **id de nodo** de un ADR (`adr_<repo>__<fichero>`). Se renombra para no confundirla con `comun.adr_id` (`repo|fichero`).
-  - `construir`: la función que convierte filas de la hoja en grafo. **Es la misma que genera el gold.**
-  - `VOCABULARIO`: los individuos de los vocabularios cerrados del esquema (estados normalizados y tipos de relación).
-  - `comprobar`: el validador de A6.
 
-## 2. Vocabularios derivados del esquema (líneas 39–43)
+  | Nombre | Qué es |
+  |---|---|
+  | `COLUMNAS` | Las 15 columnas de la hoja de anotación |
+  | `SIMPLES` | Los elementos «simples» (decisión, contexto…) y su nombre de nodo; sirve para saber qué nodo del grafo corresponde a cada entidad (sección 11.3) |
+  | `adr_id as nodo_adr` | Id de nodo de un ADR (`adr_<repo>__<fichero>`) |
+  | `construir` | Filas → grafo; **la misma función que genera el gold** |
+  | `VOCABULARIO`, `comprobar` | Vocabularios cerrados del esquema y el validador de A6 |
+
+- `TESIS` se importa pero **no se usa**: se puede borrar.
+
+## 2. Constantes y vocabularios (líneas 77–86)
 
 ```python
 MAX_INTENTOS = 3
+UMBRAL_ANCLA = 0.85
 ESTADOS = sorted(s.removeprefix("status_") for s in VOCABULARIO["NormalizedStatus"])
 TIPOS_REL = sorted(s.removeprefix("reltype_") for s in VOCABULARIO["RelationType"])
-POLARIDAD = ["positiva", "negativa", "neutra"]
+POLARIDAD = {"positive": "positiva", "negative": "negativa", "neutral": "neutra"}
 ROLES = ["decision-maker", "consulted", "informed"]
+SENTIDO = ["this_is_source", "this_is_target"]
 ```
 
-- `MAX_INTENTOS = 3`: el máximo de la planificación.
-- `ESTADOS`: se leen **del esquema congelado**, no se escriben a mano. En el esquema son individuos `status_accepted`, `status_superseded`…; se quita el prefijo → `["accepted", "amended", "deprecated", "proposed", "rejected", "superseded"]`. Si el esquema cambiara, las funciones cambiarían solas. Esto materializa la frase de la planificación: «las funciones de escritura salen del esquema».
-- `TIPOS_REL`: igual → `["amends", "relatesTo", "supersedes"]`.
-- `sorted`: orden fijo, para que el prompt sea idéntico en todas las corridas (un conjunto de Python no garantiza orden).
-- `POLARIDAD` y `ROLES`: son los valores que acepta `csv_a_grafo.py` (allí se traducen a las subclases `Pro/Con/NeutralArgumentStatement`, `Positive/Negative/NeutralConsequenceStatement`, `DecisionMaker/Consulted/InformedParticipantStatement`). Se escriben aquí porque en el esquema son subclases, no individuos de un vocabulario.
+- `MAX_INTENTOS = 3` significa 1 extracción + 2 correcciones.
+- `UMBRAL_ANCLA` fue calibrado con `calibrar_ancla.py` (explicación 08).
+- Los estados (6) y los tipos de relación (3) **salen del esquema congelado**, no se escriben a mano. Si el esquema cambiara, las funciones de Qwen cambiarían solas.
+- `POLARIDAD`: Qwen ve los valores en inglés y la hoja los guarda en español.
 
-## 3. Construcción de las funciones para Qwen (líneas 45–54)
-
-**Qué es function calling.** Al modelo se le pasa una lista de funciones con nombre, descripción y parámetros en formato JSON Schema. En vez de responder con texto libre, el modelo devuelve una lista de **llamadas** (`tool_calls`), cada una con el nombre de la función y sus argumentos. Nosotros **no ejecutamos** nada: tratamos esas llamadas como datos estructurados. La ventaja frente a «devuélveme un JSON» es que la estructura la impone el esquema de la función y los modelos están entrenados para respetarlo (por eso la planificación cita el Berkeley Function Calling Leaderboard).
+## 3. Cómo se construyen las funciones para Qwen (líneas 89–101)
 
 ```python
-EV = {"type": "string", "description": "Fragmento COPIADO LITERALMENTE del ADR (sin parafrasear) que respalda este elemento."}
+def _f(funcion, descripcion, **props):      # entidad: siempre con "evidence"
+def _r(funcion, descripcion, **props):      # relación entre entidades: sin evidencia, los extremos son ids
+S = lambda d, enum=None: {...}              # un parámetro de texto, con enum opcional
 ```
 
-El parámetro `evidencia`, común a **todas** las funciones. Es el `evidenceText` del esquema: toda afirmación del grafo guarda el fragmento literal que la respalda, y eso es lo que permite medir la **tasa de nodos no fundamentados** (bloque 1). Las mayúsculas en «COPIADO LITERALMENTE» son deliberadas: el error más común del modelo es parafrasear.
+Cada función es un JSON Schema en el formato de *tools* de Ollama.
+- **`_f`**: toda entidad exige `evidence`, el fragmento copiado del ADR.
+- **`_r`**: una relación entre entidades no lleva evidencia propia; sus extremos son **ids** de entidades ya ancladas, y la evidencia ya está en ellas.
+- **`S(..., enum)`**: restringe el valor a una lista, por ejemplo los ids de las alternativas.
+
+## 4. Las funciones del paso 1, entidades (líneas 103–131)
+
+`HERRAMIENTAS_ENTIDADES` ofrece 12 funciones:
+
+| Función | Parámetros (además de `evidence`) | Elemento de la hoja |
+|---|---|---|
+| `context` | — | contexto |
+| `problem` | — | problema |
+| `decision_driver` | — | driver |
+| `alternative` | `name` | alternativa |
+| `argument` | `polarity` | argumento |
+| `consequence` | `polarity` | consecuencia |
+| `justification` | — | justificación |
+| `confirmation` | — | confirmación |
+| `participant` | `name`, `role` | participante |
+| `additional_information` | — | info_adicional |
+| `decision` | `summary` | decisión |
+| `status` | `literal` | estado |
+
+**Ninguna enlaza con otra entidad.** `argument` ya no dice a qué alternativa pertenece, `decision` no dice cuál eligió y `status` no trae su valor normalizado. Todo eso es una **relación** y va al paso 2, como en KGGen.
+
+Junto a la tabla hay tres constantes:
+- `UNICAS = {"decision", "status"}`: a lo sumo una por ADR (propiedades funcionales del esquema). Se usa en el reintento (sección 9).
+- `PREFIJO`: prefijo del id de cada tipo (`alt`, `arg`, `dec`, `sta`, `rel`…).
+- `ENLACES`: para cada relación de enlace, cuál es su sujeto y cuál su objeto. Por ejemplo, `argument_of` tiene como sujeto un `argument` y como objeto una `alternative`.
+
+## 5. Las funciones del paso 2, relaciones (líneas 139–175)
+
+`herramientas_relaciones(entidades, otros, sujetos, con_adr, reemplazo)` arma **solo las funciones cuyos extremos existen**:
+
+| Función | Parámetros | Se ofrece si… |
+|---|---|---|
+| `chosen_alternative` | `decision` ∈ ids de decisión, `alternative` ∈ ids de alternativa | hay decisión y alternativas |
+| `argument_of` | `argument` ∈ ids de argumento, `alternative` ∈ ids de alternativa | hay argumentos y alternativas |
+| `normalized_status` | `status` ∈ ids de estado, `normalized` ∈ 6 estados | hay un estado |
+| `adr_relation` | `evidence`, `type`, `direction`, `other_adr` ∈ otros ADR del repositorio | el repositorio tiene otros ADR |
+
+- Los `enum` contienen **los ids reales** de ese ADR. En el ejemplo, `alternative` solo puede valer `alt1` o `alt2`. Es la versión en esquema de la instrucción de KGGen: *«Subject and object must be from entities list»*.
+- `sujetos` limita qué entidades se pueden enlazar. En un reintento solo se enlazan las nuevas.
+- `adr_relation` **sí lleva evidencia** (la frase «Superseded by ADR-0011»), y esa evidencia también se ancla.
+- `_reemplaza(herramienta, ids)` añade el parámetro opcional `replaces`; solo se usa en corregir (sección 10).
+
+## 6. Mensaje de sistema y mapeo a la hoja (líneas 178–187)
+
+`SISTEMA` le dice a Qwen tres cosas: que es un extractor de ADR, que registra cada elemento llamando a su función con evidencia literal, y que no llame a la función de un elemento que no está. `ELEMENTO` traduce el nombre de la función al de la columna de la hoja (`argument` → `argumento`), y `FUNCION` hace lo inverso.
+
+## 7. El estado (líneas 190–209)
+
+| Clave | Quién la escribe | Qué es |
+|---|---|---|
+| `repo`, `archivo`, `texto`, `otros`, `registro` | estado inicial | El ADR, los otros ADR de su repositorio y el nombre del registro de llamadas |
+| `crudas` | extraer_entidades, corregir | Llamadas de Qwen **antes** de anclar |
+| `crudas_relaciones` | extraer_relaciones | Llamadas del paso 2 |
+| `entidades` | anclar | Aceptadas, cada una con `id` y evidencia ya literal |
+| `relaciones` | anclar, extraer_relaciones | Enlaces por id y relaciones con otros ADR |
+| `nuevas` | anclar | Ids aceptados en el último anclaje, aún sin enlazar |
+| `ids_usados` | anclar, extraer_relaciones | Todos los ids asignados, también los eliminados, para no reutilizarlos |
+| `pendientes` | anclar, extraer_relaciones | `{llamada, motivo}` que no se aceptaron |
+| `conteo` | anclar, extraer_relaciones | literales, anclados, rescatados, reemplazados, eliminados, pendientes_iniciales |
+| `filas`, `ids_filas`, `grafo` | escribir | La hoja, el id de cada fila y el grafo node-link |
+| `errores`, `historial` | escribir, validar | Mensajes para Qwen e historial por intento |
+| `intentos` | extraer_entidades, corregir | 1, 2 o 3 |
+
+## 8. Paso 1: nodo `extraer_entidades` (líneas 212–234)
 
 ```python
-def _f(funcion, descripcion, **props):
-    req = ["evidencia"] + list(props)
-    return {"type": "function", "function": {"name": funcion, "description": descripcion, "parameters": {
-        "type": "object", "properties": {"evidencia": EV, **props}, "required": req}}}
+def nodo_extraer_entidades(st):
+    msg = chat([{"role": "system", "content": SISTEMA}, {"role": "user", "content": _pedido(st)}],
+               herramientas=HERRAMIENTAS_ENTIDADES, registro=st["registro"],
+               etiqueta=f"entidades|{st['repo']}|{st['archivo']}|1")
+    return {"crudas": _llamadas(msg), "intentos": 1}
 ```
 
-Fábrica de definiciones de función en el formato que espera Ollama (el mismo de OpenAI):
-- `funcion`: el nombre que verá el modelo (`"alternativa"`).
-- `descripcion`: cuándo usarla. **Es el prompt real** de cada elemento; aquí están las reglas de la guía de anotación.
-- `**props`: los parámetros extra (`nombre=...`, `polaridad=...`).
-- `required`: todos los parámetros son obligatorios. Si el modelo pudiera omitir la evidencia, perderíamos la trazabilidad.
-- **Nota histórica:** el primer parámetro se llamaba `nombre` y chocaba con el parámetro `nombre` de `alternativa`; Python lanzaba «got multiple values». Por eso ahora se llama `funcion`.
+- `_pedido(st)` tiene el nombre del ADR, el repositorio y el texto completo.
+- `chat()` (en `comun.py`) llama a Ollama con temperatura 0, semilla 42 y contexto de 16 384, y anota segundos y tokens en `registros/<registro>.jsonl`.
+- `_llamadas(msg)` convierte cada `tool_call` en un diccionario `{argumentos..., "funcion": nombre}`.
+- `_ficha` y `_fichas` (líneas 221–227) muestran una entidad o relación a Qwen como JSON con `id`, `function` y sus campos. Los usan el paso 2 y corregir.
+
+## 9. Nodo `anclar` (líneas 237–413)
+
+### 9.1 La función `anclar(texto, ev)` (líneas 237–270)
+
+No cambió (Figura 4.3b; calibración en la explicación 08):
+1. Si la evidencia está tal cual, devuelve similitud 1.
+2. Si no, busca la ventana de palabras más parecida con `difflib`.
+3. Si la similitud es ≥ 0,85, devuelve ese fragmento literal; si no, `None`.
+
+`_nombra(nombre, ev)` exige que la evidencia de una alternativa contenga al menos la mitad de las palabras de su nombre. Así se evita que la frase de la decisión se use como evidencia de una opción.
+
+### 9.2 `_Registro`: lo aceptado y cómo se modifica (líneas 294–404)
+
+Es una clase auxiliar que usan `anclar` y `extraer_relaciones`. Copia las entidades, las relaciones y el conteo del estado, y ofrece cuatro operaciones:
+
+**`entidad(c)`** procesa una entidad (Figura 4.3):
+1. Ancla la evidencia. Si no se encuentra, la llamada queda **pendiente** con el motivo «the evidence does not appear verbatim (similarity s)».
+2. Si es `alternative` y la evidencia no la nombra, queda pendiente.
+3. Si ya hay una igual (misma función y evidencia), se descarta como duplicado.
+4. **¿Corrige a una registrada?** Ocurre si trae `replaces` con un id de su mismo tipo, o si es una decisión o un estado (`UNICAS`) en un reintento y ya hay exactamente una. En ese caso **se reemplaza conservando el id**, de modo que sus relaciones siguen valiendo.
+5. Si no corrige a nadie, recibe **un id nuevo** (`_nuevo_id`, que nunca reutiliza uno eliminado) y se apunta en `nuevas`.
+
+**`relacion(c)`** procesa una relación (Figura 4.2):
+- Los ids de sus extremos tienen que existir y ser del tipo correcto. Si Qwen escribe `alt9` y no existe, queda pendiente con «'alt9' is not the id of a recorded alternative».
+- Los enlaces son **uno por sujeto**. Un segundo `argument_of` para `arg1` reemplaza al primero, así que no se pueden acumular.
+- `adr_relation` comprueba el tipo, la dirección y que `other_adr` sea un archivo del repositorio. Después ancla su evidencia, que además **debe nombrar al otro ADR** por su número (`_nombra_adr`: «ADR-0011», «[#0012]», «ADR 0015»), y descarta duplicados. Es la misma idea que `_nombra` para las alternativas: una relación *declarada* tiene que mencionar al otro ADR. Sin este control, la primera corrida KGGen inventó un `relatesTo` en casi todos los ADR (precisión de relaciones 0,50).
+
+**`eliminar(id)`** borra una entidad o relación y, **en cascada**, las relaciones que la usan. Si se borra `alt2`, también se borra «`dec1` elige `alt2`».
+
+**`aplicar(crudas)`** sigue este orden: primero `remove`, luego entidades, luego relaciones. Así una relación puede apuntar a lo recién corregido y nunca a lo recién borrado.
+
+### 9.3 El nodo (líneas 407–413)
 
 ```python
-S = lambda d, enum=None: {"type": "string", "description": d, **({"enum": enum} if enum else {})}  # noqa: E731
+def nodo_anclar(st):
+    reg = _Registro(st)
+    reg.aplicar(st["crudas"])
+    if not reg.reintento:
+        reg.conteo["pendientes_iniciales"] = len(reg.pendientes)
+    return {"entidades": ..., "relaciones": ..., "nuevas": ..., "ids_usados": ..., "pendientes": ..., "conteo": ...}
 ```
 
-Atajo para declarar un parámetro de texto. Si se pasa `enum`, el parámetro solo admite esos valores. Es lo que **cierra el vocabulario**: el modelo no puede inventar un estado `"approved"`, tiene que elegir entre los seis del esquema. (Ollama no siempre lo garantiza al 100 %; si llegara un valor fuera de la lista, `construir()` lo rechaza y el validador lo convierte en error de reintento.)
+En el primer intento las `crudas` vienen de extraer_entidades; en un reintento, de corregir. Por eso anclar es también **donde se aplican las correcciones**. Los pendientes se recalculan en cada pasada: un pendiente que corregir no vuelve a enviar se pierde, y al final de los intentos cuenta como descartado.
 
-## 4. Las funciones del nodo 1, extraer (líneas 56–75)
+Conteo:
+
+| Clave | Qué cuenta |
+|---|---|
+| `literales` | Evidencia tal cual, en el primer intento |
+| `anclados` | Evidencia parecida, sustituida por el literal |
+| `rescatados` | Entidades nuevas aceptadas en un reintento |
+| `reemplazados` | Correcciones por id |
+| `eliminados` | Lo borrado por `remove` |
+
+## 10. Paso 2: nodo `extraer_relaciones` (líneas 416–449)
 
 ```python
-HERRAMIENTAS_EXTRAER = [
-    _f("contexto", "Situacion o antecedentes que motivan la decision (seccion Context). Una llamada con el primer parrafo."),
+def nodo_extraer_relaciones(st):
+    inicial = st["intentos"] == 1
+    sujetos = None if inicial else set(nuevas)            # en un reintento, solo lo nuevo
+    if not inicial and hay alternativas nuevas:
+        sujetos |= ids de decision                        # una alternativa nueva puede ser la elegida
+    herr = herramientas_relaciones(...), sin chosen_alternative si ya hay una elegida
+    if not herr:
+        return {"crudas_relaciones": []}                  # nada que enlazar: no se llama a Qwen
+    pedido = texto + entidades con id + (relaciones ya registradas y nuevas) + otros ADR
+             + "Subject and object must be ids from the entities list."
+             + una línea de TAREA por cada función ofrecida
     ...
-]
 ```
 
-Una función por elemento MADR del esquema v1.1 (CQ9–17). Cada descripción traduce una **regla de la guía de anotación** para que el modelo y el anotador humano trabajen con el mismo criterio. Si no, el bloque 1 mediría diferencias de criterio y no errores de extracción.
+`TAREA` dice qué registrar con cada función:
+- `chosen_alternative`: si la decisión adopta una de las alternativas.
+- `argument_of`: para **cada** argumento.
+- `normalized_status`: para **cada** estado.
+- `adr_relation`: **solo** si el texto menciona otro ADR.
 
-| Función | Elemento en la hoja | Clase del esquema | Regla de la guía que recoge |
-|---|---|---|---|
-| `contexto` | `contexto` | `ContextStatement` | (l) solo el primer párrafo |
-| `problema` | `problema` | `ProblemStatement` | — |
-| `criterio` | `driver` | `DecisionDriverStatement` | (l) no deducir drivers sin encabezado |
-| `alternativa(nombre)` | `alternativa` | `Alternative` | (b) sin lista de opciones no hay alternativas; la evidencia debe nombrar la opción |
-| `argumento(alternativa, polaridad)` | `argumento` | `Pro/Con/NeutralArgumentStatement` | (d)(n) ligado a una alternativa concreta y solo si está escrito |
-| `consecuencia(polaridad)` | `consecuencia` | `Positive/Negative/NeutralConsequenceStatement` | (o) riesgos = negativas |
-| `justificacion` | `justificacion` | `JustificationStatement` | (c)(j)(k) «because», «selected as», «we tested» |
-| `confirmacion` | `confirmacion` | `ConfirmationStatement` | (k) verificación continua; casi nunca existe |
-| `participante(nombre, rol)` | `participante` | `DecisionMaker/…ParticipantStatement` | (t) Contributors no cuenta |
-| `info_adicional` | `info_adicional` | `AdditionalInformationStatement` | (f)(i)(r) «revisit if», sub-decisiones |
+Sin estas líneas, Qwen se saltaba `chosen_alternative` (4/6 en la primera corrida). La descripción de `normalized` aclara que el valor es el **vigente**: «accepted, superseded by ADR-0011» se normaliza como `superseded`. Antes salía `accepted`, y «Superseded by ADR 0015» salía `rejected`.
 
-Detalles que salieron de las pruebas del 09-10:
-- La descripción de `argumento` dice «solo si el ADR lo escribe explícitamente… una lista de opciones sin pros ni contras no tiene argumentos». Se añadió porque Qwen **inventaba** pros y contras para el ADR 0011, que solo lista opciones.
-- La de `alternativa` dice «la evidencia debe ser el texto que nombra ESA opción». Qwen citaba la frase de la opción elegida como evidencia de MongoDB.
+- **Primer intento:** se pueden enlazar todas las entidades y se ofrece `adr_relation`.
+- **Reintento:** solo se enlazan las entidades **nuevas** que dejó corregir, y `adr_relation` ya no se ofrece, porque las relaciones con otros ADR se corrigen en corregir. Si no hay nada nuevo que enlazar, el nodo **no llama a Qwen**.
+- Las respuestas pasan por `_Registro.relacion` (sección 9.2), y sus pendientes se suman a los de anclar.
 
-## 5. Las funciones del nodo 2, decidir (líneas 78–92)
+En el ejemplo, Qwen recibe la lista `alt1` PostgreSQL, `alt2` MySQL, `arg1`, `dec1`, `sta1`. Llama a `chosen_alternative(dec1, alt1)`, `argument_of(arg1, alt1)` y `normalized_status(sta1, accepted)`.
+
+## 11. Nodo `escribir` (líneas 499–603)
+
+### 11.1 De entidades y relaciones a filas (líneas 505–539)
+
+`a_filas` devuelve las filas de la hoja (mismo formato que el gold) y, en paralelo, `ids`, el id de cada fila:
+- **alternativa:** `elegida = 1` si su id está en algún `chosen_alternative`.
+- **argumento:** la columna `alternativa` lleva el **nombre** de la alternativa enlazada por `argument_of`, que es lo que `construir()` usa para unir argumento y alternativa. Como el enlace es por id, no hace falta adivinar por parecido de nombres. La versión anterior usaba `_emparejar` y fallaba cuando Qwen escribía el nombre distinto.
+- **estado:** `estado_normalizado` sale de `normalized_status`.
+- **relación:** `direction` decide quién es `adr_nuevo` y quién `adr_afectado`.
+
+### 11.2 `construir(filas)`
+
+`construir(filas)` es el mismo código que el gold (Figura 4.4): comprueba cada fila y crea los nodos y aristas del esquema v1.1. Devuelve el grafo y los problemas por número de fila.
+
+### 11.3 Errores con id (líneas 542–596)
+
+- **`_nodos_de_filas`** reproduce los nombres que `construir()` da a los nodos (`<adr>_alt2`, `<adr>_status`, `rd_...`). Así cada hallazgo del validador sobre un nodo se puede traducir al id de la entidad.
+- **`_para_qwen(origen, msg, ref, entidades)`** reescribe cada mensaje del validador, que está en español y usa columnas o propiedades del esquema, en términos de las funciones de Qwen **y del id afectado**:
+
+| Mensaje del validador | Lo que lee Qwen |
+|---|---|
+| `'hasDecisionStatement' es Functional y tiene 2 valores` | `decision was recorded 2 times (dec1, dec2); an ADR has exactly one decision: remove the extra ones` |
+| `argumento: la columna alternativa no coincide…` | `argument arg2: it is not linked to any recorded alternative; call argument_of for it` |
+| `estado_normalizado '' no valido` / `StatusStatement sin hasNormalizedStatus` | `status sta1: it has no normalized value; call normalized_status for it` |
+| `origen y destino son el mismo ADR` | `adr_relation rel1: an ADR cannot be related to itself` |
+
+El nodo:
 
 ```python
-def herramientas_decidir(otros):
-    return [
-        _f("decision", ...,
-           resumen=S("Resumen de la decision en una frase."),
-           alternativa_elegida=S("Nombre exacto de la alternativa elegida si hay lista de alternativas; cadena vacia si no.")),
-```
-
-- Es una **función** (no una lista fija como `HERRAMIENTAS_EXTRAER`) porque depende de `otros`: la lista de ficheros del mismo repo, distinta para cada ADR.
-- `decision`: exactamente una por ADR (regla del esquema: un ADR tiene una decisión). `alternativa_elegida` se usa para marcar `selectsAlternative` (CQ2).
-
-```python
-        _f("estado", ...,
-           literal=S("Literal tal como aparece, p. ej. 'Accepted', 'Superseded by ADR-0011'."),
-           normalizado=S("Estado normalizado.", ESTADOS)),
-```
-
-CQ3: se guardan **las dos cosas**, el literal (fiel al documento) y el valor normalizado (comparable entre repos). El `enum` restringe el normalizado a los seis estados del esquema.
-
-```python
-        _f("relacion", ...,
-           tipo=S("Tipo de relacion.", TIPOS_REL),
-           sentido=S("'este_es_origen' si ESTE ADR reemplaza/enmienda/relaciona al otro; 'este_es_destino' si el otro reemplaza/enmienda a este.",
-                     ["este_es_origen", "este_es_destino"]),
-           otro_adr=S("Nombre de fichero del otro ADR, elegido de la lista dada.", otros or None)),
-    ]
-```
-
-CQ5–6 y bloque 3. Tres decisiones de diseño:
-1. **`sentido` en vez de pedir «origen» y «destino»:** «Superseded by ADR-0011» (el otro reemplaza a este) y «Supersedes ADR-0006» (este reemplaza al otro) usan el mismo tipo `supersedes` con direcciones opuestas. Preguntar «¿este ADR es el que reemplaza o el reemplazado?» es más fácil para un modelo pequeño que rellenar dos ficheros en el orden correcto.
-2. **`otro_adr` con `enum` = ficheros del repo:** el texto dice «ADR-0011», pero el grafo necesita el **fichero** `0011-contentful.md`. Dándole la lista, el modelo elige entre ficheros que existen en vez de inventar un nombre. `otros or None`: si el repo no tiene otros ADR, no se pone `enum` (un `enum` vacío sería inválido).
-3. **Solo relaciones DECLARADAS:** la descripción lo dice en mayúsculas. Es la distinción de la observación O1 entre **reemplazo documentado** (con evidencia) y contradicción factual (que no se extrae: se detecta después como conflicto en la CQ8).
-
-## 6. Mensaje de sistema (líneas 95–97)
-
-```python
-SISTEMA = ("Eres un extractor de informacion de Architecture Decision Records (ADR). Registras cada elemento "
-           "llamando a la funcion correspondiente. Toda evidencia es una copia literal de un fragmento del ADR. "
-           "Si un elemento no aparece en el ADR, no llamas a su funcion.")
-```
-
-Instrucción general de los dos nodos con LLM. Tres ideas: el rol, que **todo** se registra con funciones (no con texto), y la regla anti-alucinación (si no aparece, no se llama). Va en español, como el resto del prompt; los ADR están en inglés. Es una decisión a declarar y, si quisieras, a probar en desarrollo con un prompt en inglés.
-
-## 7. El estado (líneas 100–111)
-
-```python
-class Estado(TypedDict, total=False):
-    repo: str                    # entrada: repositorio
-    archivo: str                 # entrada: nombre del fichero del ADR
-    texto: str                   # entrada: contenido del ADR
-    otros: list[str]             # entrada: otros ficheros del mismo repo
-    llamadas_extraer: list[dict] # salida del nodo 1
-    llamadas_decidir: list[dict] # salida del nodo 2
-    filas: list[dict]            # salida del nodo 3 (formato hoja de anotación)
-    grafo: dict                  # salida del nodo 3 (grafo en JSON node-link)
-    errores: list[str]           # salida de los nodos 3 y 4; alimenta el reintento
-    intentos: int                # contador del nodo 1
-    historial: list[dict]        # una entrada por intento (nodo 4)
-```
-
-- `total=False`: ninguna clave es obligatoria desde el principio. El estado inicial solo trae las de entrada y las demás aparecen a medida que los nodos las devuelven.
-- **¿Por qué `grafo` es un `dict` y no un objeto NetworkX?** Se guarda en formato node-link (JSON). Así el estado es serializable, que es requisito para el checkpointing de LangGraph, y se puede escribir tal cual a disco.
-
-## 8. Leer las llamadas del modelo (líneas 114–116)
-
-```python
-def _llamadas(msg):
-    return [{**(c["function"].get("arguments") or {}), "funcion": c["function"]["name"]}
-            for c in msg.get("tool_calls") or []]
-```
-
-Ollama devuelve algo como:
-```json
-{"tool_calls": [{"function": {"name": "alternativa", "arguments": {"nombre": "Contentful", "evidencia": "Contentful"}}}]}
-```
-Esta función lo aplana a `{"nombre": "Contentful", "evidencia": "Contentful", "funcion": "alternativa"}`.
-- `msg.get("tool_calls") or []`: si el modelo no llamó a nada, o si hubo error HTTP, devuelve lista vacía.
-- `.get("arguments") or {}`: protege contra llamadas sin argumentos.
-- **El orden importa:** `"funcion"` va **después** de `**argumentos`. Así, si algún argumento se llamara `funcion`, el nombre real de la función prevalece. Este era el **bug del 09-10**: antes la clave era `"nombre"` y estaba **antes**, de modo que el argumento `nombre` de `alternativa` («Static YAML») sobrescribía el nombre de la función. Las alternativas desaparecían sin dar error.
-
-## 9. Nodo 1: extraer (líneas 119–132)
-
-```python
-def nodo_extraer(st: Estado) -> Estado:
-    pedido = f"ADR `{st['archivo']}` del repositorio {st['repo']}:\n\n{st['texto']}"
-```
-
-Primer intento: el pedido es solo el ADR completo con su nombre. Se pasa el **ADR completo**, no fragmentos: el pipeline construye el grafo de un documento a la vez, y el texto más largo (5 399 tokens) cabe en `num_ctx`.
-
-```python
-    if st.get("errores"):
-        previas = json.dumps(st["llamadas_extraer"], ensure_ascii=False)
-        pedido += ("\n\nEn el intento anterior hiciste estas llamadas:\n" + previas +
-                   "\n\nEl validador encontro estos errores:\n- " + "\n- ".join(st["errores"]) +
-                   "\n\nVuelve a hacer TODAS las llamadas: repite sin cambios las correctas y corrige las "
-                   "erroneas: ...")
-```
-
-**Reintento (patrón Reflexion).** Si el estado trae errores, es porque `validar` falló y el flujo volvió aquí. Se añade al pedido:
-1. **Las llamadas anteriores** del modelo. Sin ellas, el modelo empieza de cero y puede «arreglar» un error borrando lo que estaba bien: el 09-10 un reintento pasó la validación **eliminando las 5 alternativas**. El validador premia la omisión, porque lo que no existe no puede estar mal.
-2. **Los errores** en lenguaje natural, uno por línea.
-3. **Instrucciones**: repetir las correctas, corregir las erróneas; si una evidencia no aparece literal, buscar el fragmento exacto o no registrar el elemento.
-
-**Limitación medida:** en desarrollo, este reintento rescató **0 de 17** ADR con errores. Con temperatura 0, el modelo repite las mismas paráfrasis. Es el siguiente punto de trabajo (A6).
-
-```python
-    msg = chat([{"role": "system", "content": SISTEMA}, {"role": "user", "content": pedido}],
-               herramientas=HERRAMIENTAS_EXTRAER, registro="pipeline",
-               etiqueta=f"extraer|{st['repo']}|{st['archivo']}|{st.get('intentos', 0) + 1}")
-    return {"llamadas_extraer": _llamadas(msg), "intentos": st.get("intentos", 0) + 1}
-```
-
-- Llama a Qwen con las funciones del nodo 1; el costo queda en `registros/pipeline.jsonl` con una etiqueta que dice nodo, ADR y número de intento.
-- Devuelve las llamadas nuevas (que **reemplazan** a las del intento anterior) y aumenta `intentos`. El contador vive en este nodo porque cada paso por aquí es, por definición, un intento.
-
-## 10. Nodo 2: decidir (líneas 135–144)
-
-```python
-def nodo_decidir(st: Estado) -> Estado:
-    alts = [c.get("nombre", "") for c in st["llamadas_extraer"] if c["funcion"] == "alternativa"]
-    pedido = (f"ADR `{st['archivo']}` del repositorio {st['repo']}:\n\n{st['texto']}\n\n"
-              f"Alternativas ya registradas: {alts or 'ninguna'}.\n"
-              f"Otros ADR del mismo repositorio: {st['otros'] or 'ninguno'}.\n"
-              "Registra la decision, el estado y las relaciones declaradas con otros ADR.")
-```
-
-- Le pasa al modelo **las alternativas que encontró el nodo 1**, para que `alternativa_elegida` use exactamente uno de esos nombres. Es la dependencia entre nodos que justifica que sean secuenciales: no se puede elegir entre alternativas que todavía no existen.
-- Le pasa los otros ficheros del repo (también restringidos por `enum`).
-- Es una conversación **nueva** (no continúa la del nodo 1): cada nodo tiene un trabajo acotado y un prompt corto, lo que ayuda a un modelo de 4B.
-
-```python
-    msg = chat([...], herramientas=herramientas_decidir(st["otros"]), registro="pipeline",
-               etiqueta=f"decidir|{st['repo']}|{st['archivo']}|{st['intentos']}")
-    return {"llamadas_decidir": _llamadas(msg)}
-```
-
-Solo devuelve sus llamadas. No toca `intentos`.
-
-## 11. Nodo 3: escribir (líneas 147–201)
-
-**Idea clave.** El modelo no escribe en el grafo. Sus llamadas se convierten en **filas con el mismo formato que la hoja de anotación** (`anotaciones.csv`) y se pasan a `construir()`, la función que genera el gold. Consecuencias:
-- Mismos ids de nodo, mismas clases, mismas aristas, mismas comprobaciones: el bloque 1 compara **contenido**, no detalles de implementación.
-- Cualquier regla de construcción (por ejemplo, «el documento que declara la relación debe ser uno de sus extremos») se aplica igual al humano y al modelo.
-
-### 11.1 Fila vacía (líneas 147–150)
-
-```python
-def _fila(st, elemento, ev, **kw):
-    f = dict.fromkeys(COLUMNAS, "")
-    f.update(repo=st["repo"], archivo=st["archivo"], elemento=elemento, evidencia=(ev or "").strip(), **kw)
-    return f
-```
-
-- `dict.fromkeys(COLUMNAS, "")`: una fila con las 15 columnas vacías, igual que una celda vacía de la hoja.
-- Rellena repo, fichero, tipo de elemento y evidencia (sin espacios sobrantes en los extremos), más las columnas específicas que lleguen en `**kw` (`valor`, `polaridad`, `alternativa`…).
-
-### 11.2 Emparejar nombres de alternativa (líneas 153–160)
-
-```python
-def _emparejar(ref: str, nombres: list[str]) -> str:
-    r = ref.strip().lower()
-    for cond in (lambda x: x == r, lambda x: r and (r in x or x in r)):
-        hits = [n for n in nombres if n.strip() and cond(n.strip().lower())]
-        if len(hits) == 1:
-            return hits[0]
-    return ref
-```
-
-**Problema:** el modelo registra la alternativa «Contentful CMS» y luego, en un argumento o en `alternativa_elegida`, escribe «Contentful». `construir()` empareja por texto exacto, así que el argumento quedaría huérfano y daría error.
-
-**Solución determinista, en dos pasadas:**
-1. Igualdad sin distinguir mayúsculas.
-2. Si no hay, que uno contenga al otro («contentful» ⊂ «contentful cms»).
-
-- En cada pasada, solo se acepta si hay **exactamente un** candidato. Si «Option 2» fuera parte de «Option 2A» y de «Option 2B», sería ambiguo y no se adivina.
-- Si no hay coincidencia única, devuelve la referencia original; `construir()` la rechazará y el error volverá al modelo.
-- `r and (...)`: si la referencia está vacía, no empareja con nada (la cadena vacía está contenida en cualquier texto).
-- **¿Es legítimo?** Sí: es normalización de nombres en la escritura, no extracción. No inventa información; solo resuelve a qué alternativa **ya extraída** se refería el modelo. Conviene declararlo en la descripción del nodo 3.
-
-### 11.3 De llamadas a filas (líneas 163–194)
-
-```python
-def a_filas(st: Estado) -> list[dict]:
-    filas = []
-    elegida = next((c.get("alternativa_elegida", "") for c in st["llamadas_decidir"] if c["funcion"] == "decision"), "")
-    nombres_alt = [c.get("nombre", "") for c in st["llamadas_extraer"] if c["funcion"] == "alternativa"]
-    elegida = _emparejar(elegida, nombres_alt) if elegida else ""
-```
-
-- `next(generador, "")`: la `alternativa_elegida` de la **primera** llamada a `decision`, o vacío si no hubo. Si el modelo llamara dos veces a `decision`, se usa la primera para esto (y `construir` generaría dos nodos de decisión, que el validador marca como error).
-- `nombres_alt`: los nombres de todas las alternativas extraídas.
-- La elegida se normaliza contra esos nombres.
-
-```python
-    for c in st["llamadas_extraer"]:
-        n, ev = c["funcion"], c.get("evidencia", "")
-        if n == "alternativa":
-            filas.append(_fila(st, "alternativa", ev, valor=c.get("nombre", ""),
-                               elegida="1" if elegida and c.get("nombre", "").strip() == elegida.strip() else "0"))
-```
-
-Cada alternativa es una fila: `valor` = nombre (pasará a `alternativeName`), `elegida` = `"1"` si coincide con la elegida, si no `"0"`. Es el mismo formato que usa el anotador humano: `construir()` pone la arista `selectsAlternative` cuando ve `"1"`.
-
-```python
-        elif n == "argumento":
-            filas.append(_fila(st, "argumento", ev, polaridad=c.get("polaridad", ""),
-                               alternativa=_emparejar(c.get("alternativa", ""), nombres_alt)))
-        elif n == "consecuencia":
-            filas.append(_fila(st, "consecuencia", ev, polaridad=c.get("polaridad", "")))
-        elif n == "participante":
-            filas.append(_fila(st, "participante", ev, valor=c.get("nombre", ""), rol=c.get("rol", "")))
-        elif n == "criterio":
-            filas.append(_fila(st, "driver", ev))
-        elif n in ("contexto", "problema", "justificacion", "confirmacion", "info_adicional"):
-            filas.append(_fila(st, n, ev))
-```
-
-- `argumento`: polaridad y alternativa (normalizada). `construir()` traduce la polaridad a la subclase y crea `argumentAlternative`.
-- `criterio` se escribe como `driver`, que es el nombre del elemento en la hoja. La función se llama «criterio» porque es más clara para el modelo en el prompt en español.
-- Los elementos simples solo llevan evidencia; `construir()` copia la evidencia también como descripción (`contextDescription`, etc.), igual que en el gold cuando el anotador no rellena `valor`.
-- Si el modelo llamara a una función inexistente, ninguna rama coincide y la llamada se **ignora**. Con function calling no debería ocurrir.
-
-```python
-    for c in st["llamadas_decidir"]:
-        n, ev = c["funcion"], c.get("evidencia", "")
-        if n == "decision":
-            filas.append(_fila(st, "decision", ev, valor=c.get("resumen", "")))
-        elif n == "estado":
-            filas.append(_fila(st, "estado", ev, valor=c.get("literal", ""), estado_normalizado=c.get("normalizado", "")))
-```
-
-- `decision`: `valor` = resumen en una frase (pasa a `decisionSummary`) y `evidencia` = fragmento literal.
-- `estado`: `valor` = literal (`declaredStatusLiteral`) y `estado_normalizado` → arista `hasNormalizedStatus`.
-
-```python
-        elif n == "relacion":
-            este, otro = st["archivo"], c.get("otro_adr", "")
-            nuevo, afect = (este, otro) if c.get("sentido") == "este_es_origen" else (otro, este)
-            filas.append(_fila(st, "relacion", ev, tipo_relacion=c.get("tipo", ""), adr_nuevo=nuevo, adr_afectado=afect))
-    return filas
-```
-
-Traduce `sentido` a las columnas de la hoja:
-- `este_es_origen` («Supersedes 0006»): este ADR es el **nuevo**, el otro el **afectado**.
-- `este_es_destino` («Superseded by 0011»): el otro es el nuevo, este el afectado.
-
-`construir()` crea entonces un `RelationshipStatement` con `sourceADR` = nuevo, `targetADR` = afectado y `declaringADR` = este ADR. Esto conserva **quién declara** la relación (CQ5: ¿lo declaran los dos documentos o solo uno?).
-
-### 11.4 El nodo (líneas 197–201)
-
-```python
-def nodo_escribir(st: Estado) -> Estado:
-    filas = a_filas(st)
+def nodo_escribir(st):
+    filas, ids = a_filas(st)
     G, problemas, _ = construir(filas)
-    errores = [f"{filas[i]['elemento']}: {p}" for i, p in problemas]
-    return {"filas": filas, "grafo": nx.node_link_data(G, edges="links"), "errores": errores}
+    errores = [_para_qwen(filas[i]["elemento"], p, ids[i], st["entidades"]) for i, p in problemas]
+    return {"filas": filas, "ids_filas": ids, "grafo": ..., "errores": errores}
 ```
 
-- `construir(filas)` devuelve: el grafo (esquema v1.1 + individuos de este ADR), los **problemas de fila** (`[(índice, mensaje)]`) y el conjunto de ADR empezados (no se usa aquí, por eso `_`).
-- Qué detecta `construir()` como problema de fila: elemento desconocido, fila sin evidencia, estado o polaridad fuera del vocabulario, relación con un ADR que no existe en el repo o cuyo declarante no es uno de sus extremos, argumento cuya alternativa no coincide con ninguna.
-- Qué añade sin que el modelo lo extraiga: el título del ADR (del propio fichero) y `registrationDate` (de `fechas_git.csv`). Las fechas **no las extrae el LLM**: es una decisión de diseño previa, porque la fecha es metadato de git, no contenido del documento.
-- Los problemas se convierten en mensajes «elemento: problema» que el validador acumula y, si hay reintento, verá el modelo.
-- `node_link_data`: convierte el grafo a un diccionario JSON (lista de nodos y lista de aristas `links`).
+## 12. Nodo `validar` (líneas 606–627)
 
-## 12. Nodo 4: validar (líneas 204–229)
+1. `comprobar(G, corpus)` revisa el esquema, las aristas (dominio, rango, funcionales, disjuntas), los obligatorios, la integridad referencial y la fundamentación (Figura 4.5).
+2. Se quedan los hallazgos de severidad *error* de **este** ADR (nodos de su id o `rd_`). Cada uno se pasa a su id (`_nodos_de_filas`) y se traduce con `_para_qwen`.
+3. Si no hay ninguna fila `decision`: «missing decision: call the decision function exactly once».
+   Si el texto tiene una línea o sección `Status` (`DECLARA_ESTADO`, una expresión regular) y no hay fila `estado`: «missing status: … call status». En la llamada de 12 funciones, Qwen a veces se salta el estado; este aviso lo recupera en el reintento.
+4. Se quitan los mensajes repetidos. Al `historial` se añade: intento, errores, `crudas`, `crudas_relaciones`, pendientes, número de elementos, entidades, relaciones y fundamentadas.
 
-### 12.1 Soporte de las alternativas (líneas 204–212)
+Se eliminó `_soporte`, que comprobaba que la evidencia de cada alternativa la nombrara. Era redundante: anclar ya no acepta una alternativa que no se nombra.
+
+## 13. Decisión de continuar y nodo `corregir` (líneas 452–496 y 630–631)
 
 ```python
-def _soporte(G):
-    out = []
-    for n, d in G.nodes(data=True):
-        if d.get("type") == "Alternative":
-            nombre, ev = (d.get("alternativeName") or "").lower(), (d.get("evidenceText") or "").lower()
-            if nombre and nombre not in ev:
-                out.append(f"alternativa '{d.get('alternativeName')}': la evidencia no la nombra; cita el texto que describe esa opcion")
-    return out
+def _siguiente(st):
+    return "corregir" if (st["pendientes"] or st["errores"]) and st["intentos"] < MAX_INTENTOS else END
 ```
 
-**Por qué existe:** la retroalimentación del 05-10 pide «comprobar que el fragmento literal respalda la relación extraída, especialmente al distinguir alternativas consideradas de decisiones adoptadas». `conformidad.py` solo comprueba que la evidencia **existe** en el ADR. En la primera prueba, Qwen dio para la alternativa MongoDB la evidencia «Chosen option: PostgreSQL…», que existe en el ADR pero no respalda a MongoDB.
+**`herramientas_corregir(st)`** ofrece:
+- **Solo las funciones de entidad con un problema**: un pendiente de esa función o un error que la nombra (`_menciona`). Llevan `replaces` opcional (enum de los ids de su tipo).
+  - Si la decisión registrada está bien, Qwen ni siquiera ve `decision`.
+  - Es lo que hace que el reintento **corrija** en vez de volver a extraer. En `kggen3` corregir todavía recibía todas las funciones, y en home-assistant 0003 agregó drivers, alternativas y argumentos que nadie había pedido y que luego no pudo enlazar.
+- **Las relaciones**, con los enums de los ids actuales. `adr_relation` también lleva `replaces`.
+- **`remove(id)`**, con todos los ids registrados.
 
-**Regla:** el nombre de la alternativa tiene que aparecer dentro de su evidencia (sin distinguir mayúsculas).
+**`nodo_corregir`** arma el pedido:
+1. Texto del ADR.
+2. Entidades y relaciones registradas **con su id** («no las repitas»).
+3. Cada pendiente con su problema y la instrucción de copiar un fragmento continuo y exacto.
+4. Los errores del validador.
+5. «Para corregir, `replaces` = id; para borrar, `remove`; no añadas una segunda copia».
 
-**Limitación:** si el modelo abrevia o reformula el nombre («switch to factory_bot» frente a «Use factory_bot»), la regla da un **falso positivo**. En desarrollo quedó como error final en 10 alternativas; hay que revisarlas antes de decidir si se relaja (por ejemplo, exigir solo que comparta palabras clave con la evidencia).
+Después:
+- Las llamadas a funciones **no ofrecidas se ignoran**.
+- Devuelve `crudas` (las correcciones) e `intentos + 1`, y el grafo vuelve a **anclar**.
 
-### 12.2 El nodo (líneas 215–229)
+**Por qué este diseño (Figura 4.5).**
+- *Antes del 2026-10-25*, corregir solo podía **añadir**. Cuando Qwen volvía a llamar a `decision`, había una decisión más en cada intento: remix-run 0003 y 0012 pasaron de 3 a 4 y a 5 decisiones, y cloudfoundry 0005 acabó con 2. Esos eran 3 de los errores finales de desarrollo.
+- *Ahora* hay tres salvaguardas:
+  1. Se corrige **por id**: `replaces` y `remove`.
+  2. `decision` y `status` reemplazan a la registrada en un reintento.
+  3. Solo se ofrecen las funciones de lo que tiene un problema; si la decisión está bien, `decision` ni se ofrece.
+- Sigue el patrón de **Reflexion** (Shinn et al., 2023): un evaluador dice si pasó, la retroalimentación vuelve al generador y hay un máximo de intentos. La diferencia es que aquí la retroalimentación **la escribe el código** (el validador y el anclaje), no otro LLM. Así no depende de que un modelo de 4B diagnostique su propio error.
+- Ninguno de los trabajos revisados acumula resultados entre intentos:
+  - Reflexion rehace la trayectoria completa.
+  - KARMA y ODKE+ descartan lo que falla.
 
-```python
-def nodo_validar(st: Estado) -> Estado:
-    G = nx.node_link_graph(st["grafo"], directed=True, multigraph=True, edges="links")
-    hallazgos, met = comprobar(G, CORPUS / "adr")
-```
+  Reemplazar o eliminar por id es coherente con ellos.
 
-- Reconstruye el grafo NetworkX desde el JSON del estado (dirigido y multigrafo, como el esquema).
-- `comprobar()` es el validador de A6, con los tres mecanismos de la planificación:
-  1. **esquema:** tipos, dominios y rangos, vocabularios cerrados, propiedades funcionales (por ejemplo, dos `selectsAlternative`);
-  2. **integridad referencial:** cada relación con exactamente un origen, un destino, un declarante y un tipo; cada `Statement` colgando de un ADR;
-  3. **fundamentación:** el `evidenceText` aparece en el ADR de origen, tras normalizar espacios y mayúsculas.
-- Devuelve `hallazgos` (objetos con `severidad`, `tipo`, `nodo`, `mensaje`) y `met` (con `grounded_ok` y `grounded_total`).
+Una versión todavía anterior pedía rehacer **todas** las llamadas en cada reintento y rescató 0 de 17 ADR, porque Qwen volvía a parafrasear las mismas evidencias. Por eso corregir recibe solo lo pendiente y los errores.
 
-```python
-    propio = nodo_adr(st["repo"], st["archivo"])
-    errores = list(st.get("errores", []))
-    errores += [f"{h.tipo}: {h.mensaje}" for h in hallazgos
-                if h.severidad == "error" and (h.nodo.startswith(propio) or h.nodo.startswith("rd_"))]
-```
-
-- `errores` empieza con los problemas de fila que dejó el nodo 3 (`list(...)` hace una copia para no modificar la lista del estado).
-- Se añaden solo los hallazgos de severidad **error** (los avisos, como «sin tema», no bloquean) y solo los que afectan a **este** ADR: nodos cuyo id empieza por el id del ADR (`adr_x__0011…_alt1`, `_decision1`…) o relaciones (`rd_…`).
-- **Por qué filtrar:** si el ADR declara una relación con otro ADR, `construir()` crea un nodo mínimo para ese otro ADR (sin decisión). El validador se quejaría de que a **ese** ADR le falta la decisión, pero no es culpa de este, y el modelo no puede arreglarlo.
-
-```python
-    if not any(f["elemento"] == "decision" for f in st["filas"]):
-        errores.append("falta la decision: llama exactamente una vez a la funcion decision")
-    errores += _soporte(G)
-```
-
-- Comprobación explícita de la regla «todo ADR tiene una decisión», con un mensaje que le dice al modelo **qué hacer**. También cubre el caso de error HTTP, en el que no hay llamadas.
-- Se añaden los errores de soporte de las alternativas.
+## 14. Montaje del grafo LangGraph (líneas 634–649)
 
 ```python
-    hist = st.get("historial", []) + [{"intento": st["intentos"], "errores": errores,
-                                       "n_elementos": len(st["filas"]),
-                                       "llamadas": st["llamadas_extraer"] + st["llamadas_decidir"],
-                                       "fundamentadas": f"{met['grounded_ok']}/{met['grounded_total']}"}]
-    return {"errores": errores, "historial": hist}
-```
-
-**El historial guarda cada intento**, no solo el último:
-- `n_elementos`: cuántos elementos produjo el intento. Si baja entre intentos, el reintento está «arreglando» borrando, y eso se puede medir y reportar.
-- `llamadas`: lo que dijo el modelo, para depurar después.
-- `fundamentadas`: por ejemplo `14/19`.
-
-Devuelve `errores`, que **reemplaza** la lista anterior en el estado. Eso es lo que verá `_siguiente` y, si hay reintento, `nodo_extraer`.
-
-## 13. Decisión de continuar (líneas 232–233)
-
-```python
-def _siguiente(st: Estado) -> str:
-    return "extraer" if st["errores"] and st["intentos"] < MAX_INTENTOS else END
-```
-
-- Hay errores **y** van menos de 3 intentos → vuelve a `extraer`.
-- Si no → termina.
-- Si al tercer intento sigue habiendo errores, **termina igualmente** y guarda el grafo con sus errores. No se descarta nada: los nodos no fundamentados que queden cuentan en la tasa del bloque 1. Ocultarlos inflaría la métrica.
-
-## 14. Montaje del grafo LangGraph (líneas 236–247)
-
-```python
-def construir_pipeline():
+def construir_pipeline(checkpointer=None):
     g = StateGraph(Estado)
-    g.add_node("extraer", nodo_extraer)
-    g.add_node("decidir", nodo_decidir)
+    g.add_node("extraer_entidades", nodo_extraer_entidades)
+    g.add_node("anclar", nodo_anclar)
+    g.add_node("extraer_relaciones", nodo_extraer_relaciones)
     g.add_node("escribir", nodo_escribir)
     g.add_node("validar", nodo_validar)
-    g.set_entry_point("extraer")
-    g.add_edge("extraer", "decidir")
-    g.add_edge("decidir", "escribir")
+    g.add_node("corregir", nodo_corregir)
+    g.set_entry_point("extraer_entidades")
+    g.add_edge("extraer_entidades", "anclar")
+    g.add_edge("anclar", "extraer_relaciones")
+    g.add_edge("extraer_relaciones", "escribir")
     g.add_edge("escribir", "validar")
-    g.add_conditional_edges("validar", _siguiente, {"extraer": "extraer", END: END})
-    return g.compile()
+    g.add_conditional_edges("validar", _siguiente, {"corregir": "corregir", END: END})
+    g.add_edge("corregir", "anclar")
+    return g.compile(checkpointer=checkpointer)
 ```
 
-Es la traducción directa del diagrama de la planificación:
-- `StateGraph(Estado)`: grafo cuyo estado tiene la forma de `Estado`.
-- Cuatro nodos con nombre.
-- Entrada en `extraer`.
-- Tres aristas fijas: la secuencia es siempre la misma (pipeline **determinista**, no orquestador; la planificación lo justifica porque un orquestador LLM añadiría variabilidad sin aportar enrutamiento útil).
-- Una arista condicional desde `validar`: `_siguiente` devuelve `"extraer"` o `END`, y el diccionario traduce ese valor al nodo destino.
-- **Nota:** el reintento vuelve a `extraer` y, por tanto, también repite `decidir`. Es coherente (la alternativa elegida depende de las alternativas extraídas), pero cuesta una llamada más por intento.
+- Seis nodos: tres llaman a Qwen (`extraer_entidades`, `extraer_relaciones`, `corregir`) y tres son código (`anclar`, `escribir`, `validar`).
+- Las aristas son fijas y el único ciclo es el reintento: el pipeline es **determinista**, no un orquestador.
+- El reintento va de `corregir` a `anclar` y **pasa otra vez por `extraer_relaciones`**, para enlazar lo nuevo. No repite `extraer_entidades`.
 
-## 15. Programa principal (líneas 250–282)
+## 15. Checkpointing y programa principal (líneas 652–751)
+
+### 15.1 Qué es el checkpointing
+
+Cada vez que un nodo termina, LangGraph escribe una **foto del estado** (un *checkpoint*) en una base SQLite. Las fotos de un mismo ADR forman un **hilo** (`thread_id`). Sirve para las dos cosas que pide la planificación (fase 3):
+
+1. **Reanudar** sin repetir trabajo. Si la corrida se corta en mitad de un ADR (Ollama caído, corte de luz), al volver a correr retoma desde el último nodo terminado.
+2. **Depurar.** Con `--inspeccionar` se ve qué dejó cada nodo y en qué etapa nació un error.
 
 ```python
-    ap.add_argument("--particion", choices=["desarrollo", "prueba"], default="desarrollo")
-    ap.add_argument("--limite", type=int)
-    ap.add_argument("--adr", help="repo|archivo.md para correr uno solo")
+def checkpointer(particion_sufijo: str) -> SqliteSaver:
+    (DATOS / "checkpoints").mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DATOS / "checkpoints" / f"{particion_sufijo}.sqlite", check_same_thread=False)
+    return SqliteSaver(conn)
+
+def config_adr(repo, archivo):
+    return {"configurable": {"thread_id": f"{repo}|{archivo}"}, "recursion_limit": 40}
 ```
 
-- Por defecto corre **desarrollo**. Hay que pedir `prueba` explícitamente: es una protección para no ejecutar sobre prueba por descuido mientras se ajustan prompts.
-- `--limite N`: solo los N primeros (pruebas rápidas).
-- `--adr`: uno concreto, con la clave `repo|fichero`.
+- Hay una base por partición (y por `--sufijo`). Está dentro de `datos/`, que no se sube al repositorio: el estado contiene el texto de los ADR, y 41 de ellos no se pueden redistribuir (O3).
+- Un hilo por ADR, con la clave `repo|archivo`.
+- `recursion_limit: 40` es una red de seguridad. El máximo real es 15 pasos: 5 nodos en el primer intento, más 2 reintentos × 5 nodos (corregir, anclar, extraer_relaciones, escribir, validar).
 
-```python
-    part = particion()
-    objetivos = [r for r in manifiesto() if part[f"{r['repo']}|{r['filename']}"] == args.particion]
-    if args.adr:
-        objetivos = [r for r in manifiesto() if f"{r['repo']}|{r['filename']}" == args.adr]
-    objetivos = objetivos[:args.limite] if args.limite else objetivos
+### 15.2 Correr un ADR
+
+`correr_adr` mira la última foto del hilo (`get_state`):
+
+| Caso | Cómo se reconoce | Qué hace |
+|---|---|---|
+| Se cortó a medias | `previo.next` no está vacío | `invoke(None, cfg)`: sigue desde ese nodo con el estado guardado |
+| Terminó, pero el programa murió antes de escribir el JSON | sin nodos pendientes y con `historial` | devuelve ese estado sin llamar a Qwen |
+| Nunca se corrió (o `--rehacer`) | hilo vacío | estado inicial (con `entidades` y `relaciones` vacías) desde `extraer_entidades` |
+
+- `--rehacer` borra antes el hilo (`delete_thread`).
+- Devuelve también `reanudado`, que se guarda en el resumen.
+
+### 15.3 Inspeccionar un ADR
+
+```
+python pipeline.py --particion desarrollo --inspeccionar "repo|archivo.md"
 ```
 
-Selecciona los ADR del manifiesto que caen en la partición pedida. Con `--adr` se ignora la partición. El orden es el del manifiesto, así que dos corridas procesan los ADR en el mismo orden.
+Ejemplo con Qwen simulado. En el primer intento hay una entidad inventada, un id inexistente y dos decisiones; en el segundo, corregir borra `dec2`, reemplaza `dec1` y enlaza `arg2`:
 
-```python
-    app = construir_pipeline()
-    sal = DATOS / "grafos" / args.particion
-    sal.mkdir(parents=True, exist_ok=True)
-    (DATOS / "corridas").mkdir(exist_ok=True)
+```
+paso  1  extraer_entidades  intento=1  crudas=9  entidades=0  relaciones=0  pendientes=0  filas=0  errores=0
+paso  2  anclar             intento=1  crudas=9  entidades=8  relaciones=0  pendientes=1  filas=0  errores=0
+paso  3  extraer_relaciones intento=1  crudas=9  entidades=8  relaciones=3  pendientes=2  filas=0  errores=0
+paso  4  escribir           intento=1  crudas=9  entidades=8  relaciones=3  pendientes=2  filas=8  errores=1
+           - argument arg2: it is not linked to any recorded alternative; call argument_of for it
+paso  5  validar            intento=1  crudas=9  entidades=8  relaciones=3  pendientes=2  filas=8  errores=2
+           - argument arg2: it is not linked to any recorded alternative; call argument_of for it
+           - decision was recorded 2 times (dec1, dec2); an ADR has exactly one decision: remove the extra ones
+paso  6  corregir           intento=2  crudas=4  ...
+paso  7  anclar             intento=2  crudas=4  entidades=8  relaciones=4  pendientes=0  ...
+paso  8  extraer_relaciones intento=2  ...   (nada nuevo que enlazar: no llama a Qwen)
+paso  9  escribir           intento=2  ...  errores=0
+paso 10  validar            intento=2  ...  errores=0
+siguiente: fin
 ```
 
-Compila el pipeline **una vez** y crea las carpetas de salida.
+La foto de cada paso es el estado **después** de ese nodo. Para saber qué produjo un nodo, se compara su línea con la anterior.
 
-```python
-    for r in objetivos:
-        otros = sorted(x["filename"] for x in manifiesto() if x["repo"] == r["repo"] and x["filename"] != r["filename"])
-```
+### 15.4 Programa principal
 
-Los otros ADR del mismo repo, para el `enum` de `otro_adr`. Se ordenan para que el prompt sea idéntico entre corridas. Solo del **corpus** (no del repo real en GitHub): una relación con un ADR fuera del corpus no puede enlazarse. La guía, regla (p), lo trata como info adicional.
+- `--particion` vale `desarrollo` por defecto. `prueba` hay que pedirla explícitamente.
+- `--limite N` corre solo los N primeros; `--adr` corre uno concreto.
+- `--sufijo` separa las salidas de una variante: grafos, corridas, registro y checkpoints. La versión KGGen se corrió con `--sufijo kggen`.
+- `--inspeccionar` no corre nada.
 
-```python
-        t0 = time.perf_counter()
-        fin = app.invoke({"repo": r["repo"], "archivo": r["filename"], "texto": texto_adr(r["repo"], r["filename"]),
-                          "otros": otros, "intentos": 0, "errores": []}, {"recursion_limit": 25})
-        seg = time.perf_counter() - t0
-```
+El bucle por ADR (Figura 4.0):
+1. Salta los que ya tienen grafo, salvo con `--rehacer`.
+2. Llama a `correr_adr`.
+3. Escribe `datos/grafos/<partición>/<adr>.json` con filas, grafo e historial.
+4. Añade una línea a `datos/corridas/<partición>.jsonl` con intentos, segundos, `reanudado`, errores finales, elementos, el conteo y los descartados.
+5. Imprime OK/ERR.
 
-- `invoke` ejecuta el grafo desde el estado inicial hasta `END` y devuelve el estado final.
-- `errores: []` al inicio: así el primer `extraer` no entra en modo reintento.
-- `recursion_limit: 25`: LangGraph corta si se ejecutan más de 25 pasos, como red de seguridad contra bucles. El máximo real es 3 intentos × 4 nodos = 12 pasos.
-- `seg`: tiempo total del ADR (todas las llamadas y validaciones).
+## 16. Resultados en desarrollo (2026-10-25)
 
-```python
-        nombre = nodo_adr(r["repo"], r["filename"])
-        (sal / f"{nombre}.json").write_text(json.dumps({"filas": fin["filas"], "grafo": fin["grafo"],
-                                                         "historial": fin["historial"]}, ensure_ascii=False, indent=1),
-                                           encoding="utf-8")
-```
+Bloque 1 sobre los 10 ADR anotados de desarrollo (`evaluar_b1.py --variante ...`) y costo sobre los 24:
 
-Un JSON por ADR en `datos/grafos/<partición>/` con: las filas (legibles, mismo formato que la hoja), el grafo (lo que lee `evaluar_b1.py`) y el historial de intentos. Se **sobrescribe** si el ADR se vuelve a correr.
+| | Anterior (`desarrollo`) | KGGen v1 (`_kggen`) | v2 (`_kggen2`) | v3 (`_kggen3`) | **v4 (`_kggen4`, vigente)** |
+|---|---|---|---|---|---|
+| Decisión F1 | 1,00 | 1,00 | 1,00 | 1,00 | **1,00** |
+| Alternativas F1 | 0,94 | 0,94 | 0,94 | 0,96 | **0,96** |
+| Relaciones F1 | 1,00 | 0,67 | 1,00 | 1,00 | **1,00** |
+| Alternativa elegida | 5/6 | 4/6 | 6/6 | 6/6 | **6/6** |
+| Estado normalizado | 7/7 | 4/7 | 5/7 | 7/7 | **7/7** |
+| No fundamentados | 0 % | 0 % | 0 % | 0 % | **0 %** |
+| ADR con errores finales (de 24) | 3 | 0 | 0 | 1 | **0** |
+| Segundos por ADR | 28,0 | 14,2 | 17,5 | 17,7 | **15,2** |
+| Intentos medios | 1,67 | 1,25 | 1,33 | 1,50 | 1,71 |
 
-```python
-        res = {"adr": f"{r['repo']}|{r['filename']}", "intentos": fin["intentos"], "segundos": round(seg, 1),
-               "errores_finales": fin["errores"], "elementos": len(fin["filas"])}
-        with open(DATOS / "corridas" / f"{args.particion}.jsonl", "a", encoding="utf-8") as fh:
-            fh.write(json.dumps(res, ensure_ascii=False) + "\n")
-```
+Qué cambió en cada versión:
 
-Una línea de resumen por ADR en `datos/corridas/<partición>.jsonl`, en modo **append**. Si vuelves a correr un ADR, quedan dos líneas suyas; para una corrida limpia, borra antes el fichero (es lo que se hizo el 09-10 con `rm -f`).
-
-```python
-        print(f"{'OK ' if not fin['errores'] else 'ERR'} {r['filename']:<55} intentos={fin['intentos']} "
-              f"{len(fin['filas'])} elementos {seg:.0f}s" + (f"  {fin['errores'][:2]}" if fin["errores"] else ""))
-```
-
-Progreso en pantalla: OK/ERR, fichero, intentos, elementos, segundos y los dos primeros errores si los hay.
-
-## 16. Resumen de lo medido el 09-10 (desarrollo)
-
-| Qué | Valor |
+| Versión | Cambio |
 |---|---|
-| ADR válidos al final | 7/24, todos en el primer intento |
-| Rescatados por el reintento | 0/17 |
-| Tiempo medio por ADR | ~49 s |
-| Bloque 1 (9 ADR anotados) | decisión F1 0.89 · alternativas F1 0.96 · elegida 5/5 · estado 7/7 · relaciones F1 0.80 · no fundamentados 12.1 % |
+| Anterior | extraer → decidir → anclar, con enlaces por nombre. Los 3 errores eran decisiones acumuladas por el reintento |
+| v1 | Estructura KGGen: entidades → anclar → relaciones por id; corregir por id |
+| v2 | `_nombra_adr`, aviso «missing status» y líneas `TAREA` en el pedido del paso 2 |
+| v3 | Descripción del estado normalizado vigente |
+| v4 | Corregir solo recibe las funciones con un problema |
 
-Pendientes de este archivo: rediseñar el reintento (por elemento fallido), asignación de tema (CQ4/CQ8), activar el checkpointing y quitar el import de `TESIS`.
+Todos estos ajustes se hicieron en **desarrollo**; prueba no se ha tocado.
+
+Pendientes de este archivo: asignación de tema (CQ4/CQ8) y quitar el import de `TESIS`.

@@ -1,5 +1,7 @@
 # Versiones usadas en las corridas del 2026-10-09 (Python 3.13, CUDA 12.4)
 langgraph==1.2.14
+langgraph-checkpoint==4.3.0
+langgraph-checkpoint-sqlite==3.1.2   # checkpointing del pipeline (anadido el 2026-10-25)
 networkx==3.5
 chromadb==1.5.9
 sentence-transformers==6.1.0

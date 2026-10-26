@@ -18,7 +18,7 @@ import sys
 
 import networkx as nx
 
-from comun import CORPUS, DATOS, particion, texto_adr
+from comun import CORPUS, DATOS, REGISTROS, particion, texto_adr
 
 sys.path.insert(0, str(CORPUS / "anotacion"))
 from csv_a_grafo import adr_id as nodo_adr  # noqa: E402
@@ -72,6 +72,7 @@ def prf(tp, np_, ng):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--particion", default="desarrollo")
+    ap.add_argument("--variante", default="", help="sufijo de las salidas del pipeline, p. ej. _u085")
     args = ap.parse_args()
     gold = _g(json.load(open(CORPUS / "anotacion" / "gold_anotado.json", encoding="utf-8")))
     part = particion()
@@ -84,7 +85,7 @@ def main():
         a = nodo_adr(repo, archivo)
         if p != args.particion or not _out(gold, a, "hasDecisionStatement"):
             continue
-        f = DATOS / "grafos" / args.particion / f"{a}.json"
+        f = DATOS / "grafos" / f"{args.particion}{args.variante}" / f"{a}.json"
         if not f.exists():
             print("sin corrida:", clave)
             continue
@@ -130,13 +131,39 @@ def main():
         fund_tot += met["grounded_total"]
         filas.append((archivo, len(dp), len(dg), len(ap_), len(ag)))
 
-    print(f"Bloque 1 · particion {args.particion} · {len(filas)} ADR anotados")
+    print(f"Bloque 1 · particion {args.particion}{args.variante} · {len(filas)} ADR anotados")
     for k, (tp, np_, ng) in acc.items():
         p, r, f1 = prf(tp, np_, ng)
         print(f"  {k:<12} P={p:.2f} R={r:.2f} F1={f1:.2f}  (tp={tp}, pred={np_}, gold={ng})")
     print(f"  alternativa elegida correcta: {elegida_ok}/{elegida_n}")
     print(f"  estado normalizado correcto:  {estado_ok}/{estado_n}")
     print(f"  tasa de nodos no fundamentados: {1 - fund_ok / fund_tot if fund_tot else 0:.3f} ({fund_tot - fund_ok}/{fund_tot})")
+    costo(args.particion, args.variante)
+
+
+def costo(part, variante=""):
+    """Costo de construir el grafo (todos los ADR de la particion, anotados o no) y efecto del anclaje (A6)."""
+    f = DATOS / "corridas" / f"{part}{variante}.jsonl"
+    if not f.exists():
+        return
+    ultimas = {}
+    for linea in open(f, encoding="utf-8"):
+        r = json.loads(linea)
+        ultimas[r["adr"]] = r                       # la ultima corrida de cada ADR
+    rs = list(ultimas.values())
+    llamadas = [json.loads(x) for x in open(REGISTROS / f"pipeline{variante}.jsonl", encoding="utf-8")]
+    claves = set(ultimas)
+    toks = [(x["tokens_entrada"] or 0, x["tokens_salida"] or 0) for x in llamadas
+            if "|".join(x["etiqueta"].split("|")[1:3]) in claves]
+    n = len(rs)
+    print(f"Costo de construccion · {n} ADR")
+    print(f"  segundos por ADR: media {sum(r['segundos'] for r in rs) / n:.1f}, total {sum(r['segundos'] for r in rs) / 60:.1f} min")
+    print(f"  intentos medios {sum(r['intentos'] for r in rs) / n:.2f}; ADR con errores finales: {sum(1 for r in rs if r['errores_finales'])}")
+    print(f"  tokens (todas las llamadas registradas de estos ADR): entrada {sum(t[0] for t in toks)}, salida {sum(t[1] for t in toks)}")
+    if "literales" in rs[0]:
+        s = {k: sum(r.get(k, 0) for r in rs) for k in ("literales", "anclados", "pendientes_iniciales", "rescatados", "descartados")}
+        print(f"  evidencias: literales {s['literales']}, ancladas por codigo {s['anclados']}, pendientes tras el 1er intento "
+              f"{s['pendientes_iniciales']}, rescatadas por el reintento {s['rescatados']}, descartadas al final {s['descartados']}")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ Un documento por archivo. Cada uno copia el código por bloques y explica **qué
 | 2 | [02_particion.md](02_particion.md) | `corpus_tesis/particion.py` | Separa desarrollo y prueba por repositorio (retroalimentación del 05-10, punto 2) |
 | 3 | [03_fechas_git.md](03_fechas_git.md) | `corpus_tesis/fechas_git.py` | Fecha de registro de cada ADR desde git y licencias (observaciones O1 y O3) |
 | 4 | [04_rag.md](04_rag.md) | `Prototipo/rag.py` | Línea base RAG vectorial plana (A7) |
-| 5 | [05_pipeline.md](05_pipeline.md) | `Prototipo/pipeline.py` | Pipeline LangGraph de 4 nodos con reintento (A5 + A6) |
+| 5 | [05_pipeline.md](05_pipeline.md) | `Prototipo/pipeline.py` | Pipeline LangGraph de 6 nodos al estilo KGGen (entidades → anclar → relaciones), con corrección por id y checkpointing (A5 + A6) |
 | 6 | [06_evaluar_b1.md](06_evaluar_b1.md) | `Prototipo/evaluar_b1.py` | Bloque 1: fidelidad de construcción del grafo frente al gold |
 | 7 | [07_consultas.md](07_consultas.md) | `esquema_v1_1/consultas.py` | Las CQ1–8 como funciones: la condición «grafo» y las respuestas esperadas |
 
