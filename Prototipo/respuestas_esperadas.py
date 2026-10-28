@@ -49,6 +49,13 @@ def instantes():
             for r in csv.DictReader(open(EVIDENCIA, encoding="utf-8")) if r["nivel"] in ("E1", "E2")}
 
 
+def anotados(G):
+    """ADR anotados del gold. csv_a_grafo crea un nodo vacio para el ADR destino de una relacion
+    aunque no este en la hoja (p. ej. pepr 0013-soak-testing, citado por 0011); ese no cuenta.
+    Mismo criterio que evaluar_b1: tener decision anotada."""
+    return [a for a in C.adrs(G) if C._out(G, a, "hasDecisionStatement")]
+
+
 def _repo(G, a):
     r = C._out(G, a, "belongsToRepository")
     return G.nodes[r[0]]["repositoryName"] if r else None
@@ -79,7 +86,7 @@ def generar(G):
                     "bloque": bloque, "cq": cq, "pregunta": pregunta, "esperada": esperada,
                     "respaldo": sorted(_f(G, x) for x in respaldo), "repo": _repo(G, a), "abstencion": abstencion})
 
-    for a in C.adrs(G):
+    for a in anotados(G):
         est = C.cq3_estado(G, a)
         if est["normalizado"]:
             q(a, 2, "CQ3", f"What is the current status of {_desc(G, a)}?", est["normalizado"], [a])
@@ -115,7 +122,7 @@ def generar(G):
           f"about {v['tema']}?", [_f(G, vig)], miembros)
 
     # bloque 2 · CQ2: conjunto de alternativas consideradas (al final, para no renumerar las anteriores)
-    for a in C.adrs(G):
+    for a in anotados(G):
         alts = [x["alternativa"] for x in C.cq2_alternativas(G, a)]
         q(a, 2, "CQ2", f"Which alternatives (options) were considered in {_desc(G, a)}?",
           sorted(nombre_corto(x) for x in alts) if alts else "none", [a], abstencion=not alts)
@@ -123,12 +130,15 @@ def generar(G):
     # bloque 3 · CQ5P: deteccion de la relacion de reemplazo entre un par de ADR (yes/no)
     pares = {(p["nuevo"], p["reemplazado"]) for p in sup}
     por_repo = {}
-    for a in C.adrs(G):
+    for a in anotados(G):
         por_repo.setdefault(_repo(G, a), []).append(a)
     relacionados = {frozenset(x) for x in pares}
+    sin_relacion = set()   # (nuevo, otro) ya preguntados: si B reemplaza a dos ADR, el segundo par toma otro ADR
     for nuevo, viejo in sorted(pares):
         candidatos = [x for x in sorted(por_repo[_repo(G, viejo)], key=lambda x: _f(G, x))
-                      if x not in (nuevo, viejo) and frozenset((nuevo, x)) not in relacionados]
+                      if x not in (nuevo, viejo) and frozenset((nuevo, x)) not in relacionados
+                      and (nuevo, x) not in sin_relacion]
+        sin_relacion.update((nuevo, x) for x in candidatos[:1])
         casos = [(nuevo, viejo, "yes"), (viejo, nuevo, "no")] + ([(nuevo, candidatos[0], "no")] if candidatos else [])
         for b, a, esp in casos:
             q(a, 3, "CQ5P", f"In the {_repo(G, a)} repository, does the ADR {_f(G, b)} supersede the ADR "
@@ -153,7 +163,7 @@ def generar_porque(G):
     de decision del gold, que solo cuentan en la variante amplia de la puntuacion."""
     part = particion()
     out = []
-    for a in C.adrs(G):
+    for a in anotados(G):
         alts, el = C._out(G, a, "considersAlternative"), C._out(G, a, "selectsAlternative")
         otras = [x for x in alts if x not in el]
         if not el or not otras:

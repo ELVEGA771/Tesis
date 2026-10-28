@@ -9,9 +9,7 @@ sustituye a una segunda persona y asi se declara en la tesis. El acuerdo con el
 gold congelado lo calcula acuerdo.py.
 
 A ciegas: recibe guia_anotacion.md + criterios_anotacion.md y el texto de los
-ADR. No recibe la hoja del gold, ni las relaciones precargadas del ground truth,
-ni las sugerencias automaticas del anotador, ni la cadena de cada ADR.
-Una llamada por repositorio, con todos sus ADR del subconjunto, para que pueda
+ADR. Una llamada por repositorio, con todos sus ADR del subconjunto, para que pueda
 dar el mismo tema a los que tratan lo mismo y declarar relaciones entre ellos.
 
 Como el anotador humano veia en vivo si una evidencia era literal, cada

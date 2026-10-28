@@ -11,7 +11,10 @@ respuesta y presupuesto de contexto B; solo cambia como se arma el contexto:
 
   rag         rag.recuperar(): fragmentos por seccion de los ADR de la particion, por similitud,
               hasta llenar B.
+              La cabecera de cada fragmento lleva la fecha de registro de git (la misma
+              que ve el grafo), para que la representacion sea la unica variable.
   rag_repo    igual, pero solo con fragmentos del repositorio que nombra la pregunta.
+  *_sin_fecha ablacion: rag y rag_repo sin la fecha de registro en la cabecera.
   grafo       (plano) union de los grafos del pipeline de la particion (datos/grafos/<particion>/).
               Cada ADR se serializa como una ficha (decision, estado, fecha de registro,
               alternativas y relaciones declaradas). Semillas: las fichas mas parecidas a la
@@ -304,8 +307,19 @@ def _n_fragmentos(repos):
     return len(rag._col().get(where={"repo": {"$in": list(repos)}}, include=[])["ids"])
 
 
-def contexto_rag(pregunta, part, por_repo=False):
-    """por_repo=True: mismo filtro por repositorio que la condicion jerarquico."""
+@lru_cache
+def fechas_registro():
+    """{(repo, fichero): fecha del primer commit} (fechas_git.csv), la misma fecha que llevan las fichas del grafo."""
+    import csv
+    from comun import CORPUS
+    return {(r["repo"], r["filename"]): r["fecha_registro"]
+            for r in csv.DictReader(open(CORPUS / "fechas_git.csv", encoding="utf-8"))}
+
+
+def contexto_rag(pregunta, part, por_repo=False, con_fecha=True):
+    """por_repo=True: mismo filtro por repositorio que la condicion jerarquico.
+    con_fecha=True: la cabecera de cada fragmento lleva la fecha de registro de git, que el grafo
+    tambien ve; sin ella el RAG no puede responder las CQ7 cuyo ADR no escribe la fecha (ablacion)."""
     import rag
     repos = _repos(part)
     if por_repo and (r := repo_de(pregunta, part)):
@@ -314,7 +328,8 @@ def contexto_rag(pregunta, part, por_repo=False):
     r = rag._col().query(query_embeddings=[q], n_results=50, where={"repo": {"$in": repos}})
     piezas, total, usados = [], 0, []
     for doc, meta in zip(r["documents"][0], r["metadatas"][0]):
-        pieza = f"[{meta['repo']}/{meta['filename']} · {meta['seccion']}]\n{doc}"
+        fecha = f" · registered: {fechas_registro().get((meta['repo'], meta['filename'])) or 'unknown'}" if con_fecha else ""
+        pieza = f"[{meta['repo']}/{meta['filename']} · {meta['seccion']}{fecha}]\n{doc}"
         t = n_tokens(pieza) + 2
         if total + t > B:
             continue
@@ -325,7 +340,10 @@ def contexto_rag(pregunta, part, por_repo=False):
 
 
 CONTEXTO = {"rag": contexto_rag, "rag_repo": lambda p, part: contexto_rag(p, part, por_repo=True),
-            "grafo": contexto_grafo, "jerarquico": contexto_jerarquico}
+            "grafo": contexto_grafo, "jerarquico": contexto_jerarquico,
+            # ablacion: el RAG sin la fecha de registro en la cabecera
+            "rag_sin_fecha": lambda p, part: contexto_rag(p, part, con_fecha=False),
+            "rag_repo_sin_fecha": lambda p, part: contexto_rag(p, part, por_repo=True, con_fecha=False)}
 
 
 # --- respuesta y puntuacion --------------------------------------------------------
