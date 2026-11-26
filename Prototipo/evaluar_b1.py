@@ -73,8 +73,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--particion", default="desarrollo")
     ap.add_argument("--variante", default="", help="sufijo de las salidas del pipeline, p. ej. _u085")
+    ap.add_argument("--referencia", default=str(CORPUS / "anotacion" / "gold_anotado.json"),
+                    help="grafo de referencia; por defecto el gold congelado (sensibilidad: el de Gemini)")
     args = ap.parse_args()
-    gold = _g(json.load(open(CORPUS / "anotacion" / "gold_anotado.json", encoding="utf-8")))
+    gold = _g(json.load(open(args.referencia, encoding="utf-8")))
     part = particion()
     acc = {k: [0, 0, 0] for k in ("decision", "alternativa", "relacion")}
     elegida_ok = elegida_n = estado_ok = estado_n = 0

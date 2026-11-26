@@ -41,15 +41,17 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent / "Prototipo"))  # comun.py y evaluar_b1.py
-from comun import CORPUS, texto_adr  # noqa: E402
+from comun import CORPUS, particion, texto_adr  # noqa: E402
 
 sys.path.insert(0, str(CORPUS / "anotacion"))
 from csv_a_grafo import COLUMNAS, construir, escribir_hoja, fechas_manifiesto  # noqa: E402
 from conformidad import comprobar  # noqa: E402
 
-SALIDA = AQUI / "segundo_anotador"
+SALIDA = AQUI / "segundo_anotador"                       # v1: guia + criterios (anotacion del 17-10)
+SALIDA_CODEBOOK = AQUI / "segundo_anotador_codebook"     # v1.2: guia + criterios + codebook
 GUIA = CORPUS / "anotacion" / "guia_anotacion.md"
 CRITERIOS = CORPUS / "anotacion" / "criterios_anotacion.md"
+CODEBOOK = CORPUS / "anotacion" / "codebook.md"
 MODELO = "gemini-3.8-flash"
 OPCIONES = {"temperature": 0, "seed": 42, "max_output_tokens": 32768}
 CORRECCIONES = 2
@@ -105,15 +107,33 @@ alternativa del mismo ADR a la que pertenece.
 {criterios}
 """
 
+# v1.2: se anade el codebook (misma parte operativa que recibe Qwen en Prototipo/pipeline.py). SISTEMA queda
+# igual para que la v1 se pueda reproducir con --sin-codebook y conserve su SHA-256.
+SISTEMA_CODEBOOK = SISTEMA + """
+=== CODEBOOK (prevalece sobre la guia y los criterios en las categorias que define) ===
+Las categorias del codebook corresponden a estos valores de la columna elemento: context = contexto, problem = problema, decision = decision, justification = justificacion, additional_information = info_adicional, consequence = consecuencia, argument = argumento, decision_driver = driver, participant = participante, confirmation = confirmacion. Una entrada del codebook es una fila.
+
+{codebook}
+"""
+
+
+def codebook() -> str:
+    """Parte operativa del codebook (desde «## General rules»), igual que en pipeline.codebook()."""
+    t = CODEBOOK.read_text(encoding="utf-8")
+    return t[t.index("## General rules"):].strip()
+
 
 def sha(texto: str) -> str:
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
 
-def subconjunto() -> dict[str, list[str]]:
+def subconjunto(part: str | None = None) -> dict[str, list[str]]:
+    """ADR del subconjunto por repositorio; con part, solo los de esa particion."""
     por_repo: dict[str, list[str]] = {}
+    p = particion() if part else {}
     for r in csv.DictReader(open(CORPUS / "anotacion_subset.csv", encoding="utf-8")):
-        por_repo.setdefault(r["repo"], []).append(r["filename"])
+        if not part or p[f"{r['repo']}|{r['filename']}"] == part:
+            por_repo.setdefault(r["repo"], []).append(r["filename"])
     return {k: sorted(v) for k, v in sorted(por_repo.items())}
 
 
@@ -195,7 +215,13 @@ def main():
     ap.add_argument("--modelo", default=MODELO)
     ap.add_argument("--solo", help="anota solo este repositorio (prueba)")
     ap.add_argument("--rehacer", action="store_true", help="vuelve a llamar aunque exista la respuesta guardada")
+    ap.add_argument("--sin-codebook", action="store_true",
+                    help="v1 (guia + criterios), en segundo_anotador/; por defecto v1.2 con codebook, en "
+                         "segundo_anotador_codebook/")
+    ap.add_argument("--particion", choices=("desarrollo", "prueba"),
+                    help="anota solo los ADR de esa particion (ajustar con desarrollo antes de tocar prueba)")
     args = ap.parse_args()
+    salida = SALIDA if args.sin_codebook else SALIDA_CODEBOOK
     if not any(os.environ.get(v) for v in ("GEMINI_API_KEY", "GOOGLE_API_KEY")):
         sys.exit('Falta la clave. En PowerShell: $env:GEMINI_API_KEY = "..."')
 
@@ -205,41 +231,44 @@ def main():
         attempts=6, initial_delay=5, max_delay=120, http_status_codes=[408, 429, 500, 502, 503, 504])))
 
     guia, criterios = GUIA.read_text(encoding="utf-8"), CRITERIOS.read_text(encoding="utf-8")
-    sistema = SISTEMA.format(guia=guia, criterios=criterios)
-    (SALIDA / "respuestas").mkdir(parents=True, exist_ok=True)
+    cb = "" if args.sin_codebook else codebook()
+    sistema = (SISTEMA.format(guia=guia, criterios=criterios) if args.sin_codebook
+               else SISTEMA_CODEBOOK.format(guia=guia, criterios=criterios, codebook=cb))
+    (salida / "respuestas").mkdir(parents=True, exist_ok=True)
     fechas = fechas_manifiesto()
-    repos = subconjunto()
+    repos = subconjunto(args.particion)
     if args.solo:
         repos = {args.solo: repos[args.solo]}
 
     for repo, archivos in repos.items():
-        f = SALIDA / "respuestas" / (repo.replace("/", "__") + ".json")
+        f = salida / "respuestas" / (repo.replace("/", "__") + ".json")
         if f.exists() and not args.rehacer:
             print(f"  {repo}: ya anotado (usa --rehacer para repetir)")
             continue
         res = anotar_repo(cliente, types, args.modelo, sistema, repo, archivos, fechas)
         f.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
 
-    (SALIDA / "corrida.json").write_text(json.dumps({
+    (salida / "corrida.json").write_text(json.dumps({
         "fecha": date.today().isoformat(), "modelo": args.modelo, **OPCIONES,
-        "correcciones_max": CORRECCIONES, "sdk_google_genai": genai.__version__,
+        "correcciones_max": CORRECCIONES, "sdk_google_genai": genai.__version__, "particion": args.particion,
         "sha256_guia": sha(guia), "sha256_criterios": sha(criterios), "sha256_sistema": sha(sistema),
+        **({} if args.sin_codebook else {"sha256_codebook": sha(cb)}),
     }, indent=1), encoding="utf-8")
-    juntar(fechas)
+    juntar(fechas, salida, args.particion)
 
 
-def juntar(fechas):
+def juntar(fechas, salida=SALIDA, part=None):
     """Une las respuestas guardadas en la hoja y el grafo del anotador automatico."""
-    todos = subconjunto()
+    todos = subconjunto(part)
     for nombre, cual in (("anotaciones_gemini_intento1.csv", 0), ("anotaciones_gemini.csv", -1)):
         filas, faltan = [], []
         for repo in todos:
-            f = SALIDA / "respuestas" / (repo.replace("/", "__") + ".json")
+            f = salida / "respuestas" / (repo.replace("/", "__") + ".json")
             if not f.exists():
                 faltan.append(repo)
                 continue
             filas += json.load(open(f, encoding="utf-8"))["intentos"][cual]["filas"]
-        escribir_hoja(filas, SALIDA / nombre)
+        escribir_hoja(filas, salida / nombre)
         G, problemas, _ = construir(filas, fechas)
         hallazgos, met = comprobar(G, CORPUS / "adr")
         errores = [h for h in hallazgos if h.severidad == "error"]
@@ -248,7 +277,7 @@ def juntar(fechas):
               + (f" | faltan {len(faltan)} repositorios" if faltan else ""))
         if cual == -1:
             data = nx.node_link_data(G, edges="links")
-            (SALIDA / "gemini_anotado.json").write_text(json.dumps(data, indent=1, ensure_ascii=False),
+            (salida / "gemini_anotado.json").write_text(json.dumps(data, indent=1, ensure_ascii=False),
                                                         encoding="utf-8")
 
 

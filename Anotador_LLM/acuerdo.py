@@ -105,7 +105,11 @@ def main():
     ap.add_argument("--intento", choices=("final", "1"), default="final")
     ap.add_argument("--particion", choices=("desarrollo", "prueba"))
     ap.add_argument("--con-ejemplos", action="store_true", help="incluye los dos ADR resueltos en la guia")
+    ap.add_argument("--codebook", action="store_true", help="mide la v1.2 (segundo_anotador_codebook/)")
     args = ap.parse_args()
+    global SALIDA
+    if args.codebook:
+        SALIDA = AQUI / "segundo_anotador_codebook"
     hoja = SALIDA / ("anotaciones_gemini.csv" if args.intento == "final" else "anotaciones_gemini_intento1.csv")
     H = _g(json.load(open(CORPUS / "anotacion" / "gold_anotado.json", encoding="utf-8")))
     M, _, _ = construir(leer_hoja(hoja))

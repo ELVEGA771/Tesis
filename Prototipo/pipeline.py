@@ -100,25 +100,45 @@ def _r(funcion, descripcion, **props):
 
 S = lambda d, enum=None: {"type": "string", "description": d, **({"enum": enum} if enum else {})}  # noqa: E731
 
+# Descripciones resumidas del codebook (Extraccion_ADR/corpus_tesis/anotacion/codebook.md, v1.2): definicion y
+# unidad de cada categoria. El codebook completo va en el mensaje de sistema (SISTEMA).
+# Version anterior a este cambio: pipeline_2026-11-20_pre_codebook.py.bak (la que congela zep_congelado.json).
 HERRAMIENTAS_ENTIDADES = [
-    _f("context", "Situation or background that motivates the decision (Context section). One call with the first paragraph."),
-    _f("problem", "Question or problem that the decision solves, if it is stated."),
-    _f("decision_driver", "Decision driver: criterion or force used to choose. Only if there is a drivers section."),
+    _f("context", "Current situation or background that motivates the decision. One call: the first paragraph of the "
+       "Context section. A statement of need ('We need a way to ...') is context. If the section is only a question, "
+       "do not call this function (use problem)."),
+    _f("problem", "What the decision must resolve, stated explicitly as a question ('Which ...?', 'How might we ...?') "
+       "or as a difficulty of the current situation ('X does not support Y'). One call per question or difficulty. It "
+       "may lie inside the context paragraph. A statement of need is context, not problem. If none is stated, do not "
+       "call this function."),
+    _f("decision_driver", "Criterion listed under a Decision Drivers heading (or Drivers, Decision Criteria, Forces). "
+       "One call per list item. Do not infer drivers from other sections."),
     _f("alternative", "One option that was considered (Considered Options list or described options). One call per option. "
        "If there is no list of options, do not call this function. The evidence must be the text that names THAT option.",
        name=S("Short name of the option as it appears in the ADR.")),
     _f("argument", "Pro or con of ONE specific alternative, only if the ADR states it explicitly (Pros and Cons "
-       "of the Options, Good/Bad, or advantages described next to the option). A list of options without pros or cons has no arguments.",
+       "of the Options, Good/Bad, or advantages described next to the option). One call per pro or con. A list of options "
+       "without pros or cons has no arguments. Reasoning inside the decision section is justification, not argument.",
        polarity=S("positive = pro, negative = con, neutral.", list(POLARIDAD))),
-    _f("consequence", "What changes or what it costs because the decision was made (Consequences, Risks, Implications).",
+    _f("consequence", "What changes, improves or costs because the decision was made, including risks. Every item under "
+       "a Consequences heading (or Risks, Implications, Outcomes) is a consequence. One call per list item or paragraph; "
+       "never join several list items in one evidence.",
        polarity=S("positive, negative (includes risks) or neutral.", list(POLARIDAD))),
-    _f("justification", "Reason why the option was chosen (because..., selected as...), including prior evidence (we tested...)."),
-    _f("confirmation", "Mechanism to continuously verify compliance with the decision (Confirmation section). It almost never exists."),
-    _f("participant", "Person or team that decides, is consulted or is informed (Deciders, Consulted, Informed). Not Contributors.",
+    _f("justification", "Why the option was chosen: reasons, prior evidence ('we tested ...') and reasoning against the "
+       "other options inside the decision section. One call per reason. A reason written in the decision sentence "
+       "('Chosen option: X, because ...') is also recorded here, with the 'because ...' fragment as evidence."),
+    _f("confirmation", "Mechanism to continuously verify compliance with the decision (Confirmation section). It almost "
+       "never exists. Evidence gathered before choosing is justification; a test policy is additional_information."),
+    _f("participant", "Person or team that decides, is consulted or is informed (Deciders, Consulted, Informed). Not "
+       "Contributors. One call per person or team; the evidence is the name only, never the whole line.",
        name=S("Name or username of the participant."), role=S("Role.", ROLES)),
-    _f("additional_information", "Additional information: conditions to revisit the decision (we will revisit if...), "
-       "sub-decisions, links or notes that are none of the above."),
-    _f("decision", "The decision adopted, in one sentence (Decision, Decision Outcome, We will...). Exactly one call.",
+    _f("additional_information", "Everything the ADR adds about the adopted decision that is not the decision sentence, "
+       "a reason or an effect: sub-decisions and details of how it is carried out (scope, parameters, rollout steps, "
+       "policies), clarifying examples, conditions to revisit it, notes on how the options were considered, references "
+       "and links. One call per sentence or list item; a block of link references is one call."),
+    _f("decision", "The main choice adopted by the ADR. Exactly one call. The evidence is ONE sentence that states the "
+       "choice ('Chosen option: ...', 'We will ...', 'Decision: ...'), never a paragraph: the reasons, effects and "
+       "details that follow it are recorded with justification, consequence and additional_information.",
        summary=S("Summary of the decision in one sentence.")),
     _f("status", "Declared status of the ADR (Status line or section, e.g. 'Status: Accepted'). Almost every ADR declares one: "
        "one call, with that line as evidence.",
@@ -179,9 +199,26 @@ def _reemplaza(herramienta, ids):
     return herramienta
 
 
-SISTEMA = ("You are an information extractor for Architecture Decision Records (ADR). You record each element by "
-           "calling the corresponding function. Every evidence is a verbatim copy of a fragment of the ADR. "
-           "If an element does not appear in the ADR, you do not call its function.")
+CODEBOOK = CORPUS / "anotacion" / "codebook.md"
+
+
+def codebook():
+    """Parte operativa del codebook (desde «## General rules»): la misma que recibe Gemini."""
+    t = CODEBOOK.read_text(encoding="utf-8")
+    return t[t.index("## General rules"):].strip()
+
+
+SISTEMA_BASE = ("You are an information extractor for Architecture Decision Records (ADR). You record each element by "
+                "calling the corresponding function. Every evidence is a verbatim copy of a fragment of the ADR. "
+                "If an element does not appear in the ADR, you do not call its function.")
+# Codebook v1.3 (2026-11-22): el codebook define las categorias de las entidades y no dice nada de las relaciones,
+# asi que solo lo reciben las llamadas que deciden categorias (extraer_entidades y corregir). extraer_relaciones
+# recibe SISTEMA_BASE (la v1). Motivo, aislado en desarrollo con las mismas entidades: con el codebook en el sistema,
+# Qwen invertia la direccion de DFE 0006 «superseded by 0011» (4/5 declaraciones bien); sin el, 5/5.
+# Version anterior: pipeline_2026-11-22_pre_relaciones_sin_codebook.py.bak (v1.2, codebook en las tres llamadas).
+SISTEMA = (SISTEMA_BASE + "\n\nFollow the codebook below. Each category of the codebook is the function of the same "
+           "name, and one entry is one call.\n\n=== CODEBOOK ===\n" + codebook())
+SISTEMA_RELACIONES = SISTEMA_BASE
 
 # funcion que ve Qwen -> elemento (columna de la hoja de anotacion, igual que en el gold)
 ELEMENTO = {"context": "contexto", "problem": "problema", "decision_driver": "driver", "alternative": "alternativa",
@@ -457,7 +494,7 @@ def nodo_extraer_relaciones(st: Estado) -> Estado:
               + f"Other ADRs in the same repository: {st['otros'] or 'none'}.\n\n"
               "Record the relations by calling the functions. Subject and object must be ids from the entities list.\n"
               + "\n".join(TAREA[h["function"]["name"]] for h in herr))
-    msg = chat([{"role": "system", "content": SISTEMA}, {"role": "user", "content": pedido}],
+    msg = chat([{"role": "system", "content": SISTEMA_RELACIONES}, {"role": "user", "content": pedido}],
                herramientas=herr, registro=st["registro"],
                etiqueta=f"relaciones|{st['repo']}|{st['archivo']}|{st['intentos']}")
     crudas = _llamadas(msg)

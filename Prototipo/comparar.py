@@ -341,6 +341,8 @@ def contexto_rag(pregunta, part, por_repo=False, con_fecha=True):
 
 CONTEXTO = {"rag": contexto_rag, "rag_repo": lambda p, part: contexto_rag(p, part, por_repo=True),
             "grafo": contexto_grafo, "jerarquico": contexto_jerarquico,
+            # recuperacion al estilo de Zep (busqueda + reordenamiento + constructor); rediseno del 2026-11-11
+            "zep": lambda p, part: __import__("recuperar_zep").contexto(p, part),
             # ablacion: el RAG sin la fecha de registro en la cabecera
             "rag_sin_fecha": lambda p, part: contexto_rag(p, part, con_fecha=False),
             "rag_repo_sin_fecha": lambda p, part: contexto_rag(p, part, por_repo=True, con_fecha=False)}
@@ -413,7 +415,10 @@ def acierto(q, ans):
     if q["cq"] in ("CQ3", "CQ7"):
         return str(ans).strip().lower().replace(" ", "_") == esp
     if esp == "none":
-        return isinstance(ans, str) and ans.strip().lower() == "none" or ans == []
+        # "none", [] o ["none"]: Qwen suele devolver la abstencion dentro de una lista. Aceptar ["none"]
+        # es una correccion del 2026-11-11, posterior a la corrida de prueba; resumen() informa las dos cifras.
+        vals = [ans] if isinstance(ans, str) else ans
+        return isinstance(vals, list) and all(isinstance(x, str) and x.strip().lower() == "none" for x in vals)
     return _ficheros(ans) == _ficheros(esp)
 
 
@@ -506,6 +511,11 @@ def resumen(part, consultas="protocolo"):
         rs = [json.loads(l) for l in open(f, encoding="utf-8")]
         vig = {q["id"]: q["pregunta"] for q in map(json.loads, open(DATOS / CONSULTAS[consultas][0], encoding="utf-8"))}
         rs = list({r["id"]: r for r in rs if vig.get(r["id"]) == r.get("pregunta", vig.get(r["id"]))}.values())
+        # se vuelve a puntuar la respuesta guardada con acierto() actual; el campo "acierto" del fichero
+        # conserva la puntuacion con la que se corrio (antes de aceptar ["none"])
+        original = sum(r["acierto"] for r in rs)
+        for r in rs:
+            r["acierto"] = acierto(r, r["respuesta"])
         print(f"\n{cond.upper()} · {part} · {consultas} · {len(rs)} consultas")
         grupos = {}
         for r in rs:
@@ -525,7 +535,8 @@ def resumen(part, consultas="protocolo"):
             print(f"  CQ5P deteccion de reemplazo: P={P:.2f} R={Rc:.2f} F1={2 * P * Rc / (P + Rc) if P + Rc else 0:.2f}")
         tp = sum(len(set(r["citados"]) & set(r["respaldo"])) for r in rs)
         npred, ngold = sum(len(r["citados"]) for r in rs), sum(len(r["respaldo"]) for r in rs)
-        print(f"  total exactitud {sum(r['acierto'] for r in rs)}/{len(rs)} = {sum(r['acierto'] for r in rs) / len(rs):.2f}")
+        print(f"  total exactitud {sum(r['acierto'] for r in rs)}/{len(rs)} = {sum(r['acierto'] for r in rs) / len(rs):.2f}"
+              f"  (puntuacion de la corrida, sin aceptar [\"none\"]: {original}/{len(rs)})")
         print(f"  trazabilidad (ADR citados vs respaldo): P={tp / npred if npred else 0:.2f} R={tp / ngold if ngold else 0:.2f}")
         print(f"  respaldo presente en el contexto: {sum(r['respaldo_en_contexto'] for r in rs)}/{ngold}")
         print(f"  latencia media: recuperacion {st.mean(r['seg_recuperacion'] for r in rs):.2f}s, "
