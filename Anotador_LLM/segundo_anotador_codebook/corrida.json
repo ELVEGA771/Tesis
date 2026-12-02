@@ -1,0 +1,14 @@
+{
+ "fecha": "2026-11-21",
+ "modelo": "gemini-3.8-flash",
+ "temperature": 0,
+ "seed": 42,
+ "max_output_tokens": 32768,
+ "correcciones_max": 2,
+ "sdk_google_genai": "2.24.0",
+ "particion": null,
+ "sha256_guia": "2310a28be890a15e05203725d286c6288e2079509eacd60a416c951510366735",
+ "sha256_criterios": "b759ceb16aa3ad22f6c88ac505904c7096112ceff06c13269fd57ebb6048a910",
+ "sha256_sistema": "dd446eceb39e8d0cf1af2e905b54afedbeb89380675e0d114b485c8928a58f02",
+ "sha256_codebook": "19cbbfb3173e78a0e1fbce03628ebede043864105ae2b1acc346ff095cf5946d"
+}

@@ -1,0 +1,26 @@
+{
+ "congelado": "2026-11-22T18:48:01-05:00",
+ "antes_de_prueba": true,
+ "condiciones": {
+  "pipeline_v13": "pipeline.py con codebook v1.2 en extraer_entidades y corregir; extraer_relaciones con el SISTEMA de la v1 (codebook v1.3). Salida datos/grafos/prueba_codebook_v13. Correccion del fallo 1 pedida por el tutor el 2026-11-20; se reporta junto a la v1 (configuracion fijada), que sigue siendo el grafo titular.",
+  "zep_v2": "titular de la recuperacion corregida (congelado el 2026-11-21, ver zep_v2_congelado.json); en prueba sobre el grafo v1 y sobre el grafo v1.3.",
+  "zep_v3": "ABLACION predeclarada (S3, subgrafo de los ADR nombrados) sobre el grafo v1; no reemplaza a zep_v2 aunque salga mejor.",
+  "gemma4_26b": "ABLACION de modelo predeclarada: mismo contexto zep_v2 (grafo v1) y mismo pipeline v1.3 con adaptador multiturno; se corre DESPUES de las corridas de Qwen."
+ },
+ "desarrollo": {
+  "pipeline_v13": "decision 1.00, alternativa 0.92, relacion 1.00, elegida 5/6, estado 7/7, justificacion 0.25, problema 0.36",
+  "zep_v3": "protocolo 35/43 igual que zep_v2 (grafo v1), ninguna pregunta distinta; juicio y porque iguales",
+  "gemma": "pipeline: justificacion 0.86, problema 0.73, relacion 0.00 (omite type); respuestas zep_v2 grafo v1: 39/43"
+ },
+ "sha256": {
+  "pipeline.py": "588d86d41910b1de301a1774de142db9fa6085dcecd75bef515cf21f7c3e03f3",
+  "recuperar_zep_v3.py": "db5ab19fe79fc2ae3e551282fb19378d16d00c67ba0d132faff3e6217c2d9616",
+  "recuperar_zep_v2.py": "4fece03a259a1229822d32bd39d6436a3012b2a07e3e9fa0dad019ce91dea3ae",
+  "recuperar_zep.py": "254414c3630ac89d78008b07e412a45cd5b8892802e47a03a5d5c21acff4a5fb",
+  "comparar.py": "12ec82738f2f3c159ec1cdbecba078b784c7d5d1c628dea411276852b0d78cfa",
+  "comun.py": "af455d1654697edab5cc8f85032490a52a813a6951a24bba86e5e06c97682c14",
+  "preguntas_juicio.py": "d7abed764aa61fa9e66f002c5f5c747f0d9a5c8aea616272c5b5f7bd49a7ef39",
+  "asignar_tema.py": "0e2fc589fcb3c96ecea8c28d6a462ce1b6cef895aa218fb2145f02421bedd4c3",
+  "../Extraccion_ADR/corpus_tesis/anotacion/codebook.md": "2fe0cab4a09505e7b7b24bc391026a1a1c54136573711d8a5c829970adff2693"
+ }
+}

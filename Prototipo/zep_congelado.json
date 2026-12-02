@@ -1,0 +1,30 @@
+{
+ "congelado": "2026-11-15T21:42:57-05:00",
+ "condicion": "zep (unica condicion de grafo para la comparacion final; plano y jerarquico quedan como primer diseno)",
+ "parametros": {
+  "K": 20,
+  "RRF_K": 60,
+  "SEMILLAS": 3,
+  "SALTOS": 3,
+  "B": 2048
+ },
+ "ajustado_con": "desarrollo (43 consultas, 3 corridas el 2026-11-11; 6 de porque el 2026-11-15)",
+ "desarrollo": {
+  "protocolo": "35/43",
+  "porque_elegida": "6/6",
+  "porque_razones_citadas": 0.35,
+  "porque_R_coseno": 0.72
+ },
+ "prueba_antes_de_congelar": "ninguna corrida de la condicion zep; sin temas de prueba",
+ "sha256": {
+  "recuperar_zep.py": "254414c3630ac89d78008b07e412a45cd5b8892802e47a03a5d5c21acff4a5fb",
+  "asignar_tema.py": "0e2fc589fcb3c96ecea8c28d6a462ce1b6cef895aa218fb2145f02421bedd4c3",
+  "comparar.py": "12ec82738f2f3c159ec1cdbecba078b784c7d5d1c628dea411276852b0d78cfa",
+  "comun.py": "af455d1654697edab5cc8f85032490a52a813a6951a24bba86e5e06c97682c14",
+  "rag.py": "1ccdce4b7345d08b6ddd571132a7ff29785456e35e00896b809cd5da4b87025b",
+  "pipeline.py": "2866c92fb39ae8c5bf680d1dc095d1fbfd0b4db9e7ed14f37122347b50a24a07",
+  "datos/consultas_protocolo.jsonl": "5baefa90332a6275004d631f2288bab54fb9d54a672cb45b2fbbc29e594311b0",
+  "datos/consultas_porque.jsonl": "d8bce62bba6718e842b7bf8e9575cbbf2e4b80fe1fd947185fa4a5acf59a8b32",
+  "datos/temas/desarrollo.json": "6932b0c4d2e15c2c2973df95b6320e814d2ace11905b26920fec426fece9e60b"
+ }
+}

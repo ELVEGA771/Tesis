@@ -1,0 +1,23 @@
+{
+ "congelado": "2026-11-15T23:27:05-05:00",
+ "que": "preguntas de juicio (CQK, 26 desarrollo + 127 prueba) y su puntuacion; corridas en desarrollo una vez, sin ajustes",
+ "prueba_antes_de_congelar": "ninguna corrida de las CQK",
+ "sha256": {
+  "preguntas_juicio.py": "d7abed764aa61fa9e66f002c5f5c747f0d9a5c8aea616272c5b5f7bd49a7ef39",
+  "variantes_porque.py": "71bd6c521524e6b31f8c86c60113731a0e1b139b783d755e23ab1aa911e7add3",
+  "puntuar_porque_semantico.py": "2481c0fb70df50059406250741b1dd3358cc4b9dd156ffb5a0ca8e7ee2950dc1",
+  "datos/consultas_juicio.jsonl": "404afa80de893e23969fa32f64964090cce858be84e63d5932660abc7b50a980",
+  "datos/consultas_porque_repo.jsonl": "f5e84f64f01e7b21e3508c08a7b934e43df2ab718ac86006a90af6132a4b6982",
+  "datos/consultas_porque_adr.jsonl": "c9316d1f5e5ee59f5eef321a2bac134a2c50390b29fc298844acbf992d935f20",
+  "recuperar_zep.py": "254414c3630ac89d78008b07e412a45cd5b8892802e47a03a5d5c21acff4a5fb",
+  "comparar.py": "12ec82738f2f3c159ec1cdbecba078b784c7d5d1c628dea411276852b0d78cfa"
+ },
+ "cambios_posteriores": [
+  {
+   "fecha": "2026-11-16",
+   "fichero": "preguntas_juicio.py",
+   "sha256_anterior": "9c73101076aa793219bf02a8ca34ac4bb8c7370c47bb5de4142e315fc8995b8b",
+   "motivo": "cache lru en cita(), solo velocidad; preguntas y puntuacion sin cambios (cifras de desarrollo identicas)"
+  }
+ ]
+}

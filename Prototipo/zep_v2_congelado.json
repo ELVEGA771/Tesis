@@ -1,0 +1,33 @@
+{
+ "congelado": "2026-11-21T21:31:28-05:00",
+ "condicion": "zep_v2 (v2 de zep: S1 ausencias en la ficha del ADR + S2 reordenador por distancia al ADR designado, Zep 3.2); corrige el fallo 2 del 2026-11-20",
+ "parametros": {
+  "K": 20,
+  "RRF_K": 60,
+  "SEMILLAS": 3,
+  "SALTOS": 3,
+  "B": 2048,
+  "FICHA": true
+ },
+ "ajustado_con": "desarrollo, 3 corridas el 2026-11-21: v2a ausencias como hechos 33/43; v2b ausencias en la ficha 35/43 (porque 5/6); v2c centro designado (esta)",
+ "desarrollo": {
+  "protocolo": "35/43 (igual que zep v1, ninguna pregunta distinta)",
+  "porque": "6/6, razones citadas 0.41 (v1 0.35)",
+  "juicio": "en contexto 0.88, R cita 0.66 (v1 0.90, 0.67)"
+ },
+ "limitacion_declarada": "con el grafo del codebook, CQ2-153 sigue fallando: el contexto contiene la ausencia y los hechos propios primero, pero Qwen copia las alternativas del ADR vecino (techo del modelo; RGB, Joren et al.)",
+ "prueba_antes_de_congelar": "ninguna corrida con Qwen de zep_v2; solo composicion del contexto (sin generar respuestas)",
+ "sha256": {
+  "recuperar_zep_v2.py": "4fece03a259a1229822d32bd39d6436a3012b2a07e3e9fa0dad019ce91dea3ae",
+  "recuperar_zep.py": "254414c3630ac89d78008b07e412a45cd5b8892802e47a03a5d5c21acff4a5fb",
+  "asignar_tema.py": "0e2fc589fcb3c96ecea8c28d6a462ce1b6cef895aa218fb2145f02421bedd4c3",
+  "comparar.py": "12ec82738f2f3c159ec1cdbecba078b784c7d5d1c628dea411276852b0d78cfa",
+  "comun.py": "af455d1654697edab5cc8f85032490a52a813a6951a24bba86e5e06c97682c14",
+  "rag.py": "1ccdce4b7345d08b6ddd571132a7ff29785456e35e00896b809cd5da4b87025b",
+  "preguntas_juicio.py": "d7abed764aa61fa9e66f002c5f5c747f0d9a5c8aea616272c5b5f7bd49a7ef39",
+  "datos/consultas_protocolo.jsonl": "5baefa90332a6275004d631f2288bab54fb9d54a672cb45b2fbbc29e594311b0",
+  "datos/consultas_porque.jsonl": "d8bce62bba6718e842b7bf8e9575cbbf2e4b80fe1fd947185fa4a5acf59a8b32",
+  "datos/consultas_juicio.jsonl": "404afa80de893e23969fa32f64964090cce858be84e63d5932660abc7b50a980",
+  "datos/temas/desarrollo.json": "6932b0c4d2e15c2c2973df95b6320e814d2ace11905b26920fec426fece9e60b"
+ }
+}
