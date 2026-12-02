@@ -14,15 +14,15 @@ Dos adaptadores de INTERFAZ para gemma4 en Ollama (no cambian la tarea ni lo que
      antes de que el pipeline la vea. Lleva la misma informacion; Qwen sigue con su interfaz (type + direction), que
      tambien se ajusto en desarrollo (v1.3). En la prueba aislada del 22-11 esta interfaz dio a gemma4 5 de 5.
 
-Uso: python -u pipeline_otro_modelo.py <modelo> <sufijo> [particion] [filtro_adr]
-     python pipeline_otro_modelo.py --probar-adaptador     (comprueba la traduccion sin llamar al modelo)"""
+Uso (desde Prototipo/): python -u ejecutar.py pipeline_otro_modelo <modelo> <sufijo> [particion] [filtro_adr]
+     python ejecutar.py pipeline_otro_modelo --probar-adaptador     (comprueba la traduccion sin llamar al modelo)"""
 import copy
 import json
 import os
 import sys
 
-PROTO = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, PROTO)
+PROTO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))     # Prototipo/ (este script esta en ablaciones/)
+sys.path[:0] = [PROTO] + [os.path.join(PROTO, c) for c in ("construccion", "recuperacion", "evaluacion")]
 os.chdir(PROTO)
 
 SEGUIR = ("recorded. Make the next call for the next entry; when every element of the ADR is recorded, "

@@ -2,3 +2,5 @@
 Extraccion_ADR/corpus_tesis/anotacion/anotaciones.csv -text
 Extraccion_ADR/corpus_tesis/anotacion/gold_anotado.json -text
 Extraccion_ADR/corpus_tesis/particion.csv -text
+Prototipo/evaluacion/comparar.py -text
+Prototipo/evaluacion/preguntas_juicio.py -text

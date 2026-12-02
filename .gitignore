@@ -35,3 +35,10 @@ Ontologia/outputs/run_*/
 Ontologia/outputs/esquema_cq10/
 Ontologia/outputs/esquema_v1_1_provisional/
 Extraccion_ADR/competency_questions*.md
+
+# Explicaciones del codigo para el autor: quedan en local; lo que explica el metodo
+# esta en el documento final
+Prototipo/explicaciones/
+Ontologia/EXPLICACION_PROYECTO.md
+Ontologia/CQbyCQ.md
+Ontologia/README.md
